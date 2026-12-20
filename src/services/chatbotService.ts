@@ -146,7 +146,7 @@ export class ChatbotService {
 
     if (has(m, ['process', 'how do you work', 'how does it work', 'steps', 'method'])) {
       return reply(
-        'Four steps: Map, Build, Approve, Launch. We shadow one workflow, build in weekly demos you can click, your team approves real outputs, then we launch with monitoring and logs. Scope and price are fixed in writing before work starts, and we reply within 1 business day.',
+        'Four steps: Map, Build, Approve, Launch. We shadow one workflow, build in weekly demos you can click, your team approves real outputs, then we launch with monitoring and logs. Scope and price are fixed in writing before work starts.',
         [
           { label: 'About BrijTech', to: '/about' },
           { label: 'Book a call', to: CALENDLY, external: true },
@@ -184,7 +184,7 @@ export class ChatbotService {
 
     if (has(m, ['human', 'person', 'talk to', 'speak', 'call', 'book', 'meeting', 'contact', 'email', 'phone'])) {
       return reply(
-        `You can book a free 30 minute call, email ${SITE_FACTS.email}, or use the contact form. We reply within 1 business day and work worldwide with daily overlap with your working day.`,
+        `You can book a free 30 minute call, email ${SITE_FACTS.email}, or use the contact form. We work worldwide with daily overlap with your working day.`,
         [
           { label: 'Book a call', to: CALENDLY, external: true },
           { label: 'WhatsApp us', to: WHATSAPP, external: true },
@@ -197,7 +197,7 @@ export class ChatbotService {
 
     if (has(m, ['where', 'location', 'based', 'country', 'timezone', 'time zone', 'remote'])) {
       return reply(
-        'BrijTech is remote first and works worldwide, with daily overlap with your working day. Pricing is in USD and we reply within 1 business day.',
+        'BrijTech is remote first and works worldwide, with daily overlap with your working day. Pricing is in USD.',
         [{ label: 'About BrijTech', to: '/about' }],
         ['Book a call', 'Start a project'],
       );
@@ -245,7 +245,7 @@ export class ChatbotService {
       'Services (no published starting prices, every engagement quoted after a free audit):',
       services,
       'Pages: /services, /showcase, /pricing with ROI calculator, /work with illustrative examples, /blog, /careers, /contact. Agent builder is at /#builder. Free Automation Audit checklist and two week Agent Pilot are at /#pilot.',
-      'Process: Map, Build, Approve, Launch. Reply within 1 business day.',
+      'Process: Map, Build, Approve, Launch.',
       `Contact: ${SITE_FACTS.email}, WhatsApp ${WHATSAPP}, LinkedIn ${LINKEDIN}, book a call at ${CALENDLY}.`,
       'Never invent clients, testimonials, statistics, certifications, team size or guarantees. Work examples are illustrative.',
       'Never use emojis. Never use em dashes or en dashes. Use commas, colons or periods.',
@@ -296,7 +296,7 @@ export class ChatbotService {
     }
 
     return reply(
-      'I can help with services, pricing, timelines, process, careers and booking a call. For anything specific, send the team a short brief and we reply within 1 business day.',
+      'I can help with services, pricing, timelines, process, careers and booking a call. For anything specific, send the team a short brief.',
       [
         { label: 'All services', to: '/services' },
         { label: 'Pricing and ROI', to: '/pricing' },

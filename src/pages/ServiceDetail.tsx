@@ -169,7 +169,7 @@ const ServiceDetail: React.FC = () => {
             <h2 className="mt-4 font-display text-4xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-5xl">
               Before<br /><span className="font-serif font-normal normal-case italic tracking-normal text-signal">you ask.</span>
             </h2>
-            <p className="mt-5 max-w-xs text-ink/70">{s.scopeLabel}. {s.timeline}. Reply within 1 business day.</p>
+            <p className="mt-5 max-w-xs text-ink/70">{s.scopeLabel}. {s.timeline}.</p>
           </div>
           <div className="lg:col-span-8">
             <FaqAccordion faqs={s.faqs} idPrefix={`svc-${s.slug}`} />

@@ -135,7 +135,7 @@ const Chatbot: React.FC = () => {
     trackEvent('chat_lead', { source: 'chatbot' });
     const summary = `Project brief from chat. Build: ${finalLead.build}. Timeline: ${finalLead.timeline}. Budget: ${finalLead.budget}.`;
     botReply({
-      text: `Here is your brief. Build: ${finalLead.build}. Timeline: ${finalLead.timeline}. Budget: ${finalLead.budget}. Send it to the team and we reply within 1 business day. Nothing is sent until you submit the contact form.`,
+      text: `Here is your brief. Build: ${finalLead.build}. Timeline: ${finalLead.timeline}. Budget: ${finalLead.budget}. Send it to the team. Nothing is sent until you submit the contact form.`,
       links: [{ label: 'Send this to BrijTech', to: `/contact?message=${encodeURIComponent(summary)}` }],
       // conversion: lead brief completed in chat
       suggestions: ['What does it cost?', 'Book a call'],

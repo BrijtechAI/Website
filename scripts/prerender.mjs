@@ -44,9 +44,9 @@ const NAV = [
 
 const ROUTES = [
   { path: '/', og: 'home', title: 'BrijTech · AI Agents, Automation & Software, Worldwide',
-    description: 'Remote first AI and software studio building agents, automation, web and mobile products worldwide. USD pricing, reply within 1 business day.',
+    description: 'Remote first AI and software studio building agents, automation, web and mobile products worldwide. USD pricing, quoted after a free audit.',
     h1: 'We build AI agents, automations and products that do the work.',
-    body: 'BrijTech is a remote first AI first development studio working worldwide. We build AI agents, automation, custom software, web and mobile apps, cloud and DevOps, UI/UX and data products. Start with a free Automation Audit checklist or a two week Agent Pilot, fixed scope and quoted in writing. Quoted after a free audit, reply within 1 business day.' },
+    body: 'BrijTech is a remote first AI first development studio working worldwide. We build AI agents, automation, custom software, web and mobile apps, cloud and DevOps, UI/UX and data products. Start with a free Automation Audit checklist or a two week Agent Pilot, fixed scope and quoted in writing. Quoted after a free audit.' },
   { path: '/about', og: 'about', title: 'About BrijTech · Remote First Software Studio',
     description: 'BrijTech is a remote first studio working with clients worldwide on AI, web and mobile products, with daily overlap across your working day.',
     h1: 'One team, working worldwide.',
@@ -80,9 +80,9 @@ const ROUTES = [
     h1: 'Build agents with us.',
     body: 'Open remote roles at BrijTech across engineering, design and product. Each role on the careers page has a direct apply link by email.' },
   { path: '/contact', og: 'contact', title: 'Contact BrijTech · Book a Free Consultation',
-    description: 'Contact BrijTech about your AI, web or mobile project. We work with clients across time zones and reply within 1 business day.',
+    description: 'Contact BrijTech about your AI, web or mobile project. We work with clients across time zones.',
     h1: 'Tell us what to automate.',
-    body: 'Email support@brijtech.in, call or WhatsApp +91 9782174123, or book a free 30 minute consultation. We reply within 1 business day and work worldwide with daily overlap with your working day.' },
+    body: 'Email support@brijtech.in, call or WhatsApp +91 9782174123, or book a free 30 minute consultation. We work worldwide with daily overlap with your working day.' },
   { path: '/privacy', og: 'privacy', title: 'Privacy Policy · BrijTech',
     description: 'How BrijTech collects, uses and protects personal information.',
     h1: 'Privacy policy.', body: 'How BrijTech collects, uses and protects personal information on brijtech.in and in client projects.' },
@@ -163,7 +163,7 @@ function render(route) {
       <h2 style="margin-top:36px">Services</h2>
       <ul style="line-height:1.7">${serviceLinks}</ul>
       <p style="margin-top:32px"><a href="/contact" style="color:#ff6a13;font-weight:700">Start a project</a> · <a href="/pricing" style="color:#111">Pricing</a> · <a href="/showcase" style="color:#111">Agentic showcase</a></p>
-      <p style="color:#555">Email support@brijtech.in · Call or WhatsApp +91 9782174123 · Reply within 1 business day · Working worldwide</p>
+      <p style="color:#555">Email support@brijtech.in · Call or WhatsApp +91 9782174123 · Working worldwide</p>
     </div>`;
   html = html.replace('<div id="root"></div>', `<div id="root">${content}</div>`);
   return html;

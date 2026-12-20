@@ -205,7 +205,7 @@ def main():
         ("pricing", "Pricing, fixed scope", "FIXED SCOPE", "known price."),
         ("blog", "Blog", "NOTES ON AGENTS", "and software."),
         ("careers", "Careers", "BUILD AGENTS", "with us."),
-        ("contact", "Contact, reply in 1 business day", "TELL US WHAT", "to automate."),
+        ("contact", "Contact", "TELL US WHAT", "to automate."),
         ("privacy", "Privacy policy", "PRIVACY", "policy."),
         ("terms", "Terms of service", "TERMS", "of service."),
         ("cookies", "Cookie policy", "COOKIE", "policy."),

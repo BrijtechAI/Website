@@ -90,7 +90,7 @@ export const SERVICES: Service[] = [
       { q: 'What does a typical build cost?', a: 'Custom software is quoted after scoping, with most first releases scoped as an MVP in the 8 to 16 week range. Fixed scope, known price.' },
     ],
     seoTitle: 'Custom Software Development · BrijTech',
-    seoDescription: 'Custom platforms, portals and internal systems from BrijTech, quoted after scoping. Remote first studio working worldwide, reply within 1 business day.',
+    seoDescription: 'Custom platforms, portals and internal systems from BrijTech, quoted after scoping. Remote first studio working worldwide.',
   },
   {
     slug: 'web-mobile-apps', n: '04', title: 'Web & Mobile', serif: 'people keep', dark: true,

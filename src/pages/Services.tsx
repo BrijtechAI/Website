@@ -110,7 +110,7 @@ const Services: React.FC = () => {
         kicker="Services, AI first, end to end"
         title="Everything,"
         serif="AI first."
-        body="AI agents and automation first, with custom software, web, mobile, cloud and design in house. Six practices, one team, fixed scope pricing in USD, reply within 1 business day."
+        body="AI agents and automation first, with custom software, web, mobile, cloud and design in house. Six practices, one team, fixed scope pricing in USD."
       >
         <div className="mt-8 flex flex-wrap gap-3">
           <Link to="/pricing" className="group inline-flex items-center gap-2 bg-ink px-6 py-3.5 font-kicker text-[12px] uppercase tracking-[0.12em] text-paper transition-colors hover:bg-signal hover:text-ink">

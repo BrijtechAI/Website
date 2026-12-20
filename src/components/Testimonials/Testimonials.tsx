@@ -13,7 +13,7 @@ const steps = [
     icon: Search,
     title: '1. Discovery call',
     description:
-      'A free 30 minute call to understand your product, timeline and budget. We reply within 1 business day and tell you honestly if we are not the right fit.',
+      'A free 30 minute call to understand your product, timeline and budget. We tell you honestly if we are not the right fit.',
   },
   {
     icon: PenTool,
@@ -84,7 +84,6 @@ const Testimonials: React.FC = () => {
           >
             Book a Free Consultation
           </Link>
-          <p className="text-sm text-gray-600 dark:text-gray-400 mt-3">We reply within 1 business day.</p>
         </div>
       </div>
     </section>

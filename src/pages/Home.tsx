@@ -162,7 +162,7 @@ function Hero() {
                 See services <ArrowDown className="h-4 w-4" />
               </Link>
             </div>
-            <p className="mt-5 font-kicker text-[11px] uppercase tracking-[0.16em] text-ink/55">Quoted after a free audit · Reply within 1 business day</p>
+            <p className="mt-5 font-kicker text-[11px] uppercase tracking-[0.16em] text-ink/55">Quoted after a free audit</p>
           </div>
           <div className="lg:col-span-7"><AgentConsole /></div>
         </div>
@@ -482,7 +482,7 @@ function Pricing() {
 }
 
 const FAQS = [
-  ['How do you work across time zones?', 'We are a remote first studio working with clients across time zones worldwide. We keep daily overlap with your working day, price in USD, and reply within 1 business day.'],
+  ['How do you work across time zones?', 'We are a remote first studio working with clients across time zones worldwide. We keep daily overlap with your working day, and price in USD.'],
   ['What does an AI agent project actually include?', 'Process mapping, agent and workflow build, integration with your CRM/tools, human approval steps, testing, documentation and handover. You own the code and your data stays in your systems.'],
   ['How much does it cost to start?', 'Every project is quoted after a free audit, based on scope. Most clients begin with a fixed scope pilot, one workflow or an MVP, so value is proven before a larger commitment.'],
   ['Can you build the product around the automation too?', 'Yes. Custom software, web and mobile apps, cloud/DevOps, UI/UX and data are in house, so the agent and the product it lives in ship from one team.'],
@@ -497,7 +497,7 @@ function Faq() {
           <Kicker n="08">Questions</Kicker>
           <h2 className="mt-4 font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight">Before<br /><span className="font-serif font-normal normal-case italic tracking-normal text-signal">you ask.</span></h2>
           <p className="mt-6 max-w-xs text-ink/70">
-            Reply within <Counter value={1} className="font-bold text-ink" /> business day, usually faster.
+            Straight answers, no pitch.
           </p>
         </div>
         <div className="lg:col-span-8">
@@ -679,7 +679,7 @@ function BigCta() {
           </MagneticButton>
           <a href="mailto:support@brijtech.in" className="font-kicker text-[13px] uppercase tracking-[0.12em] text-paper/80 underline decoration-signal underline-offset-8 hover:text-signal">support@brijtech.in</a>
         </div>
-        <p className="mt-6 font-kicker text-[11px] uppercase tracking-[0.16em] text-paper/65">Working worldwide · Clients across time zones · Reply within 1 business day</p>
+        <p className="mt-6 font-kicker text-[11px] uppercase tracking-[0.16em] text-paper/65">Working worldwide · Clients across time zones</p>
       </div>
     </section>
   );

@@ -64,7 +64,7 @@ class EmailService {
       _subject: `Project request from ${formData.name} (${formData.company})`,
       _replyto: formData.email,
       _autoresponse:
-        'Thank you for contacting BrijTech. We have received your project request and will reply within 1 business day. If your matter is urgent, write to support@brijtech.in.',
+        'Thank you for contacting BrijTech. We have received your project request. Our team will review your details. If your matter is urgent, write to support@brijtech.in.',
       Name: formData.name,
       Email: formData.email,
       Company: formData.company,
@@ -78,7 +78,7 @@ class EmailService {
       ? {
           success: true,
           message:
-            'Thank you! We have received your project request. Our team will review your details and get back to you within 1 business day.',
+            'Thank you! We have received your project request. Our team will review your details.',
         }
       : {
           success: false,
@@ -95,7 +95,7 @@ class EmailService {
       _subject: `Contact form from ${formData.name} (${formData.company})`,
       _replyto: formData.email,
       _autoresponse:
-        'Thank you for contacting BrijTech. We have received your message and will reply within 1 business day. If your matter is urgent, write to support@brijtech.in.',
+        'Thank you for contacting BrijTech. We have received your message. Our team will review your details. If your matter is urgent, write to support@brijtech.in.',
       Name: formData.name,
       Email: formData.email,
       Company: formData.company,
@@ -106,7 +106,7 @@ class EmailService {
       ? {
           success: true,
           message:
-            'Thank you! We have received your message. Our team will review your details and get back to you within 1 business day.',
+            'Thank you! We have received your message. Our team will review your details.',
         }
       : {
           success: false,

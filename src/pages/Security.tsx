@@ -308,7 +308,6 @@ const Security: React.FC = () => {
             <div className="space-y-4 mb-8">
               <p><strong>Security Email:</strong> support@brijtech.in</p>
               <p><strong>Phone:</strong> +91 9782174123</p>
-              <p><strong>Response Time:</strong> Within 1 business day</p>
             </div>
             <a href="mailto:support@brijtech.in?subject=Security%20issue%20report"
               className="brand-gradient-primary text-white px-8 py-4 rounded-2xl font-semibold hover:shadow-lg transition-all duration-300"

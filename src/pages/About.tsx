@@ -57,7 +57,7 @@ const STEPS = [
   {
     n: '01',
     title: 'Listen first',
-    body: 'Tell us what you are building. We reply within 1 business day with honest next steps, including if we are not the right fit.',
+    body: 'Tell us what you are building. We come back with honest next steps, including if we are not the right fit.',
   },
   {
     n: '02',
@@ -80,7 +80,7 @@ const STRIP = [
   { value: 'Remote first', label: 'How we work, by default' },
   { value: 'Global', label: 'Clients across time zones' },
   { value: 'USD', label: 'Transparent pricing' },
-  { value: '1 business day', label: 'Reply to every enquiry' },
+  { value: 'Fixed scope', label: 'Quoted in writing' },
 ];
 
 const About: React.FC = () => {
@@ -236,8 +236,8 @@ const About: React.FC = () => {
             <span className="font-serif font-normal normal-case italic tracking-normal text-signal">building</span>
           </motion.h2>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-paper/70">
-            Book a call to meet the people who would actually work on your project. We reply
-            within 1 business day with honest next steps.
+            Book a call to meet the people who would actually work on your project. We come back with honest
+            next steps.
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <Link
@@ -256,7 +256,7 @@ const About: React.FC = () => {
             </Link>
           </div>
           <p className="mt-10 font-kicker text-[11px] uppercase tracking-[0.16em] text-paper/65">
-            Remote first · Working worldwide · Reply within 1 business day
+            Remote first · Working worldwide
           </p>
         </div>
       </section>

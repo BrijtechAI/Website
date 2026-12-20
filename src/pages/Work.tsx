@@ -168,7 +168,7 @@ const Work: React.FC = () => {
                   className="inline-flex items-center gap-2 bg-signal px-7 py-4 font-kicker text-[13px] font-medium uppercase tracking-[0.12em] text-ink">
                   Become a pilot client <ArrowUpRight className="h-4 w-4" />
                 </Link>
-                <p className="mt-3 font-kicker text-[11px] uppercase tracking-[0.14em] text-paper/65">Two week pilot · Reply within 1 business day</p>
+                <p className="mt-3 font-kicker text-[11px] uppercase tracking-[0.14em] text-paper/65">Two week pilot</p>
               </div>
             </div>
           </div>

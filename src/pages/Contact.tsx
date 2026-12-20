@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
-import { AlertCircle, ArrowUpRight, Calendar, CheckCircle, Clock, Globe, Mail, MessageCircle, Phone, Send } from 'lucide-react';
+import { AlertCircle, ArrowUpRight, Calendar, CheckCircle, Globe, Mail, MessageCircle, Phone, Send } from 'lucide-react';
 import { WHATSAPP_URL } from '../data/company';
 import { trackEvent } from '../utils/analytics';
 import CalendlyBooking from '../components/CalendlyBooking/CalendlyBooking';
@@ -80,19 +80,18 @@ const Contact: React.FC = () => {
 
   const contactInfo = [
     { icon: Mail, title: 'Email us', value: 'support@brijtech.in', description: 'Send us an email anytime', link: 'mailto:support@brijtech.in' },
-    { icon: Phone, title: 'Call us', value: '+91 9782174123', description: 'We reply within 1 business day', link: 'tel:+919782174123' },
+    { icon: Phone, title: 'Call us', value: '+91 9782174123', description: 'Call to discuss your project', link: 'tel:+919782174123' },
     { icon: MessageCircle, title: 'WhatsApp us', value: '+91 9782174123', description: 'Fastest for a quick question', link: WHATSAPP_URL },
     { icon: Globe, title: 'How we work', value: 'Remote first, worldwide', description: 'Daily overlap with your working day, wherever you are', link: '#book' },
-    { icon: Clock, title: 'Response time', value: 'Within 1 business day', description: 'Usually faster, with honest next steps, not a pitch', link: '#book' },
   ];
 
   return (
     <>
       <PageHero
-        kicker="Contact, reply within 1 business day"
+        kicker="Contact"
         title="Tell us what"
         serif="to automate."
-        body="Tell us about your project. BrijTech is a remote first studio working with clients across time zones worldwide, we reply within 1 business day, with honest next steps."
+        body="Tell us about your project. BrijTech is a remote first studio working with clients across time zones worldwide, with honest next steps."
       />
 
       <section className="bg-paper px-5 py-14 md:px-10 md:py-20">
@@ -187,7 +186,7 @@ const Contact: React.FC = () => {
                     ? <><span className="h-5 w-5 animate-spin rounded-full border-2 border-ink border-t-transparent" /> Sending…</>
                     : <><Send className="h-5 w-5" /> Fold &amp; send</>}
                 </button>
-                <p className="text-center text-sm text-ink/60">We reply within 1 business day. Pricing is in USD, fixed scope and quoted after a free audit.</p>
+                <p className="text-center text-sm text-ink/60">Pricing is in USD, fixed scope and quoted after a free audit.</p>
               </form>
             </div>
           </motion.div>
@@ -216,7 +215,7 @@ const Contact: React.FC = () => {
                 <ul className="mt-7 space-y-2.5 border-t border-paper/15 pt-6 font-kicker text-[12px] uppercase tracking-[0.12em] text-paper/65">
                   <li>Mon to Fri · Overlap with your working day</li>
                   <li>Daily overlap, wherever you are</li>
-                  <li className="text-signal">Reply within 1 business day</li>
+                  <li className="text-signal">Honest next steps, no pitch</li>
                 </ul>
               </div>
             </div>

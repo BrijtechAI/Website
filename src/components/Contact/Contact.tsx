@@ -72,7 +72,7 @@ const Contact: React.FC = () => {
       icon: Phone,
       title: 'Call Us',
       value: '+91 9782174123',
-      description: 'We reply within 1 business day'
+      description: 'Call to discuss your project'
     },
     {
       icon: MapPin,
@@ -243,7 +243,7 @@ const Contact: React.FC = () => {
                     </>
                   )}
                 </motion.button>
-              <p className="text-sm text-muted-foreground text-center">We reply within 1 business day. Pricing is in USD, fixed scope and quoted after a free audit.</p>
+              <p className="text-sm text-muted-foreground text-center">Pricing is in USD, fixed scope and quoted after a free audit.</p>
                 </form>
             </div>
           </motion.div>

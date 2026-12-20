@@ -31,7 +31,7 @@ const Footer: React.FC = () => {
     <footer ref={ref} className="grain grain-dark relative overflow-hidden bg-ink text-paper">
       <Link to="/contact" aria-label="Start a project"
         className="relative z-10 block border-b border-paper/15 bg-signal py-3 text-ink transition-colors hover:bg-paper">
-        <VelocityMarquee items={['Start a project', 'Book a free call', 'Automate the busywork', 'Reply within 1 business day']} />
+        <VelocityMarquee items={['Start a project', 'Book a free call', 'Automate the busywork', 'Fixed scope, quoted in writing']} />
       </Link>
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 pt-16 md:px-10 md:pt-24">
         <div className="grid gap-12 border-b border-paper/15 pb-14 lg:grid-cols-12">
@@ -44,7 +44,7 @@ const Footer: React.FC = () => {
             <div className="mt-8 space-y-1.5 font-kicker text-[13px] text-paper/70">
               <p>Remote first · Working worldwide</p>
               <p><a className="underline decoration-signal underline-offset-4 hover:text-signal" href="mailto:support@brijtech.in">support@brijtech.in</a></p>
-              <p><a className="hover:text-signal" href="tel:+919782174123">+91 9782174123</a> · <a className="underline decoration-signal underline-offset-4 hover:text-signal" href={WHATSAPP_URL} target="_blank" rel="noreferrer">WhatsApp us</a> · Reply within 1 business day</p>
+              <p><a className="hover:text-signal" href="tel:+919782174123">+91 9782174123</a> · <a className="underline decoration-signal underline-offset-4 hover:text-signal" href={WHATSAPP_URL} target="_blank" rel="noreferrer">WhatsApp us</a></p>
               {COMPANY.legalEntityName && <p>{COMPANY.legalEntityName}{COMPANY.legalAddress ? `, ${COMPANY.legalAddress}` : ''}</p>}
             </div>
           </div>

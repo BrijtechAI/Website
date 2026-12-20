@@ -10,7 +10,7 @@ const ROUTES: Record<string, { title: string; description: string }> = {
   '/': {
     title: 'BrijTech · AI Agents, Automation & Software, Worldwide',
     description:
-      'Remote first AI and software studio building agents, automation, web and mobile products worldwide. USD pricing, reply within 1 business day.',
+      'Remote first AI and software studio building agents, automation, web and mobile products worldwide. USD pricing, quoted after a free audit.',
   },
   '/about': {
     title: 'About BrijTech · Remote First Software Studio',
@@ -53,7 +53,7 @@ const ROUTES: Record<string, { title: string; description: string }> = {
   '/contact': {
     title: 'Contact BrijTech · Book a Free Consultation',
     description:
-      'Contact BrijTech about your AI, web or mobile project. We work with clients across time zones and reply within 1 business day.',
+      'Contact BrijTech about your AI, web or mobile project. We work with clients across time zones.',
   },
   '/privacy': { title: 'Privacy Policy · BrijTech', description: 'How BrijTech collects, uses and protects personal information.' },
   '/terms': { title: 'Terms of Service · BrijTech', description: 'Terms governing use of the BrijTech website and services.' },
@@ -73,7 +73,7 @@ const CONTACT_FAQ = [
 
 
 const HOME_FAQ = [
-  { q: 'How do you work across time zones?', a: 'We are a remote first studio working with clients across time zones worldwide. We keep daily overlap with your working day, price in USD, and reply within 1 business day.' },
+  { q: 'How do you work across time zones?', a: 'We are a remote first studio working with clients across time zones worldwide. We keep daily overlap with your working day, and price in USD.' },
   { q: 'What does an AI agent project actually include?', a: 'Process mapping, agent and workflow build, integration with your CRM/tools, human approval steps, testing, documentation and handover. You own the code and your data stays in your systems.' },
   { q: 'How much does it cost to start?', a: 'Every project is quoted after a free audit, based on scope. Most clients begin with a fixed scope pilot, one workflow or an MVP, so value is proven before a larger commitment.' },
   { q: 'Can you build the product around the automation too?', a: 'Yes. Custom software, web and mobile apps, cloud/DevOps, UI/UX and data are in house, so the agent and the product it lives in ship from one team.' },
@@ -83,7 +83,7 @@ const PRICING_FAQ = [
   { q: 'Why fixed scope instead of hourly?', a: 'Because you should know the price before we start, not after. We scope tightly, price in USD, and absorb the estimation risk on agreed work.' },
   { q: 'What if the pilot proves the idea but needs more?', a: 'That is the intended path. The pilot is priced to prove value; expansion is scoped from evidence, not from a sales deck.' },
   { q: 'Are there costs beyond your price?', a: 'Third party costs (model usage, hosting, tool subscriptions) are billed in your accounts at cost, so you see exactly what the system costs to run.' },
-  { q: 'How do payments work?', a: 'Milestone-based, agreed in writing before work starts. Reply within 1 business day if you want the exact structure for your project.' },
+  { q: 'How do payments work?', a: 'Milestone-based, agreed in writing before work starts. Message us if you want the exact structure for your project.' },
 ];
 
 const CRUMB_NAMES: Record<string, string> = {

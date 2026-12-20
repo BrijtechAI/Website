@@ -73,7 +73,7 @@ const Hero: React.FC = () => {
                 'Daily overlap with your working day',
                 'Clients across time zones',
                 'Agile, transparent delivery',
-                'Reply within 1 business day'
+                'Fixed scope, quoted in writing'
               ].map((benefit, index) => (
                 <motion.div 
                   key={index} 
@@ -143,7 +143,7 @@ const Hero: React.FC = () => {
             { icon: Users, number: 'Remote', label: 'Remote first studio' },
             { icon: Award, number: 'Global', label: 'Clients across time zones' },
             { icon: TrendingUp, number: 'USD', label: 'Clear, upfront pricing' },
-            { icon: CheckCircle, number: '1 day', label: 'Response within 1 business day' },
+            { icon: CheckCircle, number: 'Fixed scope', label: 'Quoted in writing before work starts' },
           ].map((stat, index) => {
             const Icon = stat.icon;
             return (

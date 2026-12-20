@@ -40,7 +40,7 @@ const FAQS = [
   { q: 'Why fixed scope instead of hourly?', a: 'Because you should know the price before we start, not after. We scope tightly, price in USD, and absorb the estimation risk on agreed work.' },
   { q: 'What if the pilot proves the idea but needs more?', a: 'That is the intended path. The pilot is priced to prove value; expansion is scoped from evidence, not from a sales deck.' },
   { q: 'Are there costs beyond your price?', a: 'Third party costs (model usage, hosting, tool subscriptions) are billed in your accounts at cost, so you see exactly what the system costs to run.' },
-  { q: 'How do payments work?', a: 'Milestone-based, agreed in writing before work starts. Reply within 1 business day if you want the exact structure for your project.' },
+  { q: 'How do payments work?', a: 'Milestone-based, agreed in writing before work starts. Message us if you want the exact structure for your project.' },
 ];
 
 const Pricing: React.FC = () => (

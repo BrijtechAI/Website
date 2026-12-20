@@ -112,7 +112,7 @@ const EXTRA_MEMORIES: MemoryNode[] = [
     label: 'Support hours',
     type: 'Policy',
     detail:
-      'Sample rule added just now: promise same day replies only inside support hours, and say so plainly outside them.',
+      'Sample rule added just now: keep replies inside support hours, and say so plainly outside them.',
     scope: 'Whole team',
     x: 448,
     y: 316,
