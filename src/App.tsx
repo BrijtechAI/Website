@@ -19,7 +19,6 @@ import Security from './pages/Security';
 import Preloader from './components/ui/preloader';
 import PageTransition from './components/ui/page-transition';
 import CustomCursor from './components/ui/custom-cursor';
-import DockNav from './components/ui/dock-nav';
 import './styles/globals.css';
 import { getRouterBasename } from './utils/routerBasename';
 
@@ -49,7 +48,6 @@ function App() {
             </Routes>
           </main>
           <Footer />
-          <DockNav />
           <Chatbot />
         </div>
       </Router>
