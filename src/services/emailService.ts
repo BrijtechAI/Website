@@ -1,7 +1,7 @@
 // Form delivery via a Cloudflare Worker that sends through Resend.
 // The worker holds the Resend API key as a secret; submissions land in
 // support@brijtech.in with reply-to set to the visitor.
-const FORM_ENDPOINT = 'https://brijtech-forms.crimson-silence-c874.workers.dev/';
+const FORM_ENDPOINT = 'https://brijtech-forms.small-fog-1acb.workers.dev/';
 
 export interface ProjectFormData {
   name: string;
