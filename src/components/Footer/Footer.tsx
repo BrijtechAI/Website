@@ -6,7 +6,7 @@ import { Logo, LogoMark } from '../Logo/Logo';
 import VelocityMarquee from '../ui/velocity-marquee';
 
 const COLS: [string, [string, string][]][] = [
-  ['Studio', [['About', '/about'], ['Work', '/work'], ['Pricing', '/pricing'], ['Blog', '/blog'], ['Careers', '/careers']]],
+  ['Studio', [['About', '/about'], ['Showcase', '/showcase'], ['Work', '/work'], ['Pricing', '/pricing'], ['Blog', '/blog'], ['Careers', '/careers']]],
   ['Services', [['AI Agents', '/services/ai-agents'], ['Automation', '/services/automation'], ['Custom Software', '/services/custom-software'], ['Web & Mobile', '/services/web-mobile-apps'], ['Cloud & DevOps', '/services/cloud-devops'], ['UI/UX & Data', '/services/ui-ux-data']]],
   ['Legal', [['Privacy', '/privacy'], ['Terms', '/terms'], ['Cookies', '/cookies'], ['Security', '/security']]],
 ];

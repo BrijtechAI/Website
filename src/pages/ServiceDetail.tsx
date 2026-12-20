@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
@@ -6,6 +6,28 @@ import { SERVICES, serviceBySlug } from '../data/services';
 import { Breadcrumb, CtaBand, Kicker } from '../components/ui/page-hero';
 import FaqAccordion from '../components/ui/faq-accordion';
 import { Counter, SpotlightCard } from '../components/ui/spotlight-card';
+const AgentPlayground = lazy(() => import('../components/ui/agent-playground'));
+const RagPipeline = lazy(() => import('../components/ui/rag-pipeline'));
+const ComputerUseDemo = lazy(() => import('../components/ui/computer-use-demo'));
+const PromptToProduct = lazy(() => import('../components/ui/prompt-to-product'));
+
+const DEMOS: Record<string, { kicker: string; title: string; serif: string; body: string; el: React.ReactNode }> = {
+  'ai-agents': {
+    kicker: 'Live sample simulation', title: 'Run the agent.', serif: 'Approve the send.',
+    body: 'This is the shape of every agent we ship: plan, tool calls, human approval, audit trail. Try approving and rejecting.',
+    el: <AgentPlayground />,
+  },
+  automation: {
+    kicker: 'Live sample simulation', title: 'No API.', serif: 'Still automated.',
+    body: 'When tools do not talk, the agent uses the browser like a person and lifts the data into your systems. Watch the sample run.',
+    el: <ComputerUseDemo />,
+  },
+  'custom-software': {
+    kicker: 'Live sample simulation', title: 'Prompt in.', serif: 'Product out.',
+    body: 'Pilots start as a prompt and a skeleton you can click. Watch a sample interface assemble itself with code streaming beside it.',
+    el: <PromptToProduct />,
+  },
+};
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -63,6 +85,41 @@ const ServiceDetail: React.FC = () => {
           </div>
         </div>
       </section>
+
+
+      {DEMOS[s.slug] && (
+        <section className="border-b border-ink/15 bg-paper px-5 py-16 md:px-10 md:py-24">
+          <div className="mx-auto max-w-[1440px]">
+            <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <Kicker n="●">{DEMOS[s.slug].kicker}</Kicker>
+                <h2 className="mt-4 font-display text-4xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-6xl">
+                  {DEMOS[s.slug].title}<br />
+                  <span className="font-serif font-normal normal-case italic tracking-normal text-signal">{DEMOS[s.slug].serif}</span>
+                </h2>
+              </div>
+              <p className="max-w-sm leading-relaxed text-ink/70">
+                {DEMOS[s.slug].body}{' '}
+                <Link to="/showcase" className="font-medium text-ink underline decoration-signal underline-offset-4 hover:text-signal">More demos</Link>
+              </p>
+            </div>
+            <Suspense fallback={<div className="grid min-h-[320px] place-items-center border border-ink/20 font-kicker text-[12px] uppercase tracking-[0.16em] text-ink/55">Loading sample</div>}>
+              {DEMOS[s.slug].el}
+            </Suspense>
+            {s.slug === 'ai-agents' && (
+              <div className="mt-16">
+                <Kicker n="●">RAG pipeline · Sample simulation</Kicker>
+                <h3 className="mt-4 font-display text-3xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-5xl">
+                  Answers with <span className="font-serif font-normal normal-case italic tracking-normal text-signal">receipts.</span>
+                </h3>
+                <div className="mt-8">
+                  <Suspense fallback={null}><RagPipeline /></Suspense>
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
       <section className="border-y border-ink/15 bg-paper px-5 py-16 md:px-10 md:py-24">
         <div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-12">

@@ -144,4 +144,10 @@
     <priority>0.4</priority>
     <lastmod>2026-12-20</lastmod>
   </url>
+  <url>
+    <loc>https://brijtech.in/showcase</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-20</lastmod>
+  </url>
 </urlset>

@@ -19,6 +19,7 @@ import ServiceDetail from './pages/ServiceDetail';
 import BlogArticle from './pages/BlogArticle';
 import Pricing from './pages/Pricing';
 import Work from './pages/Work';
+import Showcase from './pages/Showcase';
 import NotFound from './pages/NotFound';
 import Preloader from './components/ui/preloader';
 import PageTransition from './components/ui/page-transition';
@@ -42,6 +43,7 @@ function App() {
               <Route path="/services/:slug" element={<ServiceDetail />} />
               <Route path="/work" element={<Work />} />
               <Route path="/portfolio" element={<Work />} />
+              <Route path="/showcase" element={<Showcase />} />
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/blog" element={<Blog />} />
               <Route path="/blog/:slug" element={<BlogArticle />} />

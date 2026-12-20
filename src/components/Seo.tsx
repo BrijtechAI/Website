@@ -31,6 +31,11 @@ const ROUTES: Record<string, { title: string; description: string }> = {
     description:
       'Illustrative examples of the AI, web and mobile products BrijTech builds. Ask on a call for verifiable, relevant work.',
   },
+  '/showcase': {
+    title: 'Agentic Showcase · Live AI Agent Demos | BrijTech',
+    description:
+      'Interactive sample simulations of BrijTech AI agents: agent playground with approvals, multi agent swarm, computer use, RAG pipeline, prompt to product, memory graph and agentic OS.',
+  },
   '/pricing': {
     title: 'Pricing · Fixed Scope from $8,000 | BrijTech',
     description:

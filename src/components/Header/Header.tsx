@@ -5,7 +5,7 @@ import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import { Logo } from '../Logo/Logo';
 
 const LINKS = [
-  ['Work', '/work'], ['Pricing', '/pricing'], ['About', '/about'],
+  ['Showcase', '/showcase'], ['Work', '/work'], ['Pricing', '/pricing'], ['About', '/about'],
   ['Blog', '/blog'], ['Careers', '/careers'],
 ] as const;
 const SERVICE_LINKS = [

@@ -24,6 +24,8 @@ import ComparisonToggle from '@/components/ui/comparison-toggle';
 import IntegrationsWall from '@/components/ui/integrations-wall';
 import AgentBuilder from '@/components/ui/agent-builder';
 import RoiCalculator from '@/components/ui/roi-calculator';
+import AgentPlayground from '@/components/ui/agent-playground';
+import AgentOsPanel from '@/components/ui/agent-os-panel';
 import Contact from '../components/Contact/Contact';
 
 const AgentSphere = lazy(() => import('@/components/ui/agent-sphere'));
@@ -618,6 +620,51 @@ function RoiSection() {
   );
 }
 
+/* ---------- Agentic showcase (iteration 6) ---------- */
+function PlaygroundSection() {
+  return (
+    <section id="playground" className="scroll-mt-16 border-y border-ink/15 bg-paper px-5 py-20 md:px-10 md:py-28">
+      <div className="mx-auto max-w-[1440px]">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <Kicker n="●">Live agent playground · Sample simulation</Kicker>
+            <h2 className="mt-4 font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-7xl">
+              Press run.<br /><span className="font-serif font-normal normal-case italic tracking-normal text-signal">Watch it work.</span>
+            </h2>
+          </div>
+          <p className="max-w-sm text-ink/70">
+            A working sample of an agent on a real workflow. It plans, calls tools, then asks you before sending. Six more demos live on the{' '}
+            <Link to="/showcase" className="font-medium text-ink underline decoration-signal underline-offset-4 hover:text-signal">showcase page</Link>.
+          </p>
+        </div>
+        <AgentPlayground />
+      </div>
+    </section>
+  );
+}
+
+function AgentOsSection() {
+  return (
+    <section id="agent-os" className="grain grain-dark scroll-mt-16 border-b border-paper/15 bg-ink px-5 py-20 text-paper md:px-10 md:py-28">
+      <div className="relative z-10 mx-auto max-w-[1440px]">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <Kicker n="●" dark>Agentic OS · Sample operations data</Kicker>
+            <h2 className="mt-4 font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-7xl">
+              Mission control<br /><span className="font-serif font-normal normal-case italic tracking-normal text-signal">for agents.</span>
+            </h2>
+          </div>
+          <p className="max-w-sm text-paper/70">
+            Queues, approvals and live agent status in one panel. Explore the swarm, computer use and RAG demos on the{' '}
+            <Link to="/showcase" className="font-medium text-paper underline decoration-signal underline-offset-4 hover:text-signal">showcase</Link>.
+          </p>
+        </div>
+        <AgentOsPanel />
+      </div>
+    </section>
+  );
+}
+
 function BigCta() {
   return (
     <section className="grain grain-dark relative overflow-hidden bg-ink px-5 py-24 text-paper md:px-10 md:py-36">
@@ -649,6 +696,7 @@ const Home: React.FC = () => (
     <OrbitSection />
     <WorkbenchSection />
     <UseCases />
+    <PlaygroundSection />
     <CompareSection />
     <ScrollJourney />
     <NeonScriptPartners />
@@ -657,6 +705,7 @@ const Home: React.FC = () => (
     <StackSection />
     <ProcessSection />
     <BuilderSection />
+    <AgentOsSection />
     <RoiSection />
     <Pricing />
     <Faq />

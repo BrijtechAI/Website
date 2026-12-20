@@ -97,10 +97,24 @@ export default function VoiceDemo() {
         <span className="text-signal">{phase === 'listening' ? (live ? '● listening' : '● dictating') : phase === 'done' ? '✓ understood' : 'ready'}</span>
       </div>
       <canvas ref={canvasRef} className="h-40 w-full md:h-48" aria-hidden />
+      <div className="flex h-10 items-end justify-center gap-[3px] px-6" aria-hidden>
+        {Array.from({ length: 48 }).map((_, i) => (
+          <motion.span key={i} className="w-[3px] bg-signal"
+            animate={reduce || phase !== 'listening' ? { height: 4 } : { height: [4, 6 + ((i * 37) % 26), 4] }}
+            transition={{ duration: 0.7, repeat: phase === 'listening' && !reduce ? Infinity : 0, delay: (i % 12) * 0.05 }} />
+        ))}
+      </div>
       <div className="px-6 pb-6 md:px-8">
         <p className="min-h-[3.5rem] font-serif text-2xl italic leading-snug md:text-3xl" aria-live="polite">
           {words.length ? `“${words.join(' ')}”` : <span className="text-paper/40">Say the busywork out loud…</span>}
         </p>
+        {phase !== 'idle' && (
+          <div className="mt-4 flex flex-wrap gap-2" aria-label="Detected intents">
+            {['Intent: book meeting', 'Tool: calendar', 'Tool: CRM', 'Approval: required'].map((chip) => (
+              <span key={chip} className="border border-signal/60 px-3 py-1.5 font-kicker text-[10px] uppercase tracking-[0.12em] text-signal">{chip}</span>
+            ))}
+          </div>
+        )}
         <AnimatePresence>
           {phase === 'done' && (
             <motion.p initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}

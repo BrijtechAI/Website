@@ -22,6 +22,7 @@
 - Home: https://brijtech.in/
 - About: https://brijtech.in/about
 - Services: https://brijtech.in/services
+- Agentic showcase (interactive sample demos): https://brijtech.in/showcase
 - Pricing and ROI calculator: https://brijtech.in/pricing
 - Work (illustrative examples): https://brijtech.in/work
 - Blog: https://brijtech.in/blog
