@@ -6,6 +6,7 @@ import { CtaBand, Kicker, PageHero } from '../components/ui/page-hero';
 import FaqAccordion from '../components/ui/faq-accordion';
 import RoiCalculator from '../components/ui/roi-calculator';
 import { Counter, SpotlightCard } from '../components/ui/spotlight-card';
+import PilotAudit from '../components/ui/pilot-audit';
 
 const TIERS = [
   {
@@ -149,6 +150,7 @@ const Pricing: React.FC = () => (
       </div>
     </section>
 
+    <PilotAudit />
     <CtaBand title="Start with" serif="a pilot." />
   </>
 );

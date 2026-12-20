@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
-import { AlertCircle, ArrowUpRight, Calendar, CheckCircle, Clock, Globe, Mail, Phone, Send } from 'lucide-react';
+import { AlertCircle, ArrowUpRight, Calendar, CheckCircle, Clock, Globe, Mail, MessageCircle, Phone, Send } from 'lucide-react';
+import { WHATSAPP_URL } from '../data/company';
+import { trackEvent } from '../utils/analytics';
 import CalendlyBooking from '../components/CalendlyBooking/CalendlyBooking';
 import EmailService from '../services/emailService';
 import PaperPlaneSuccess from '../components/ui/paper-plane-success';
@@ -42,6 +44,7 @@ const Contact: React.FC = () => {
       const result = await EmailService.processProjectForm(formData);
       setSubmitStatus({ type: result.success ? 'success' : 'error', message: result.message });
       if (result.success) {
+        trackEvent('form_submit', { form: 'contact' });
         setPlaneActive(true);
         setFormData({ name: '', email: '', company: '', phone: '', message: '', service: 'ai-ml', budget: '8k-15k', timeline: '1-3-months' });
       }
@@ -59,6 +62,7 @@ const Contact: React.FC = () => {
   const contactInfo = [
     { icon: Mail, title: 'Email us', value: 'support@brijtech.in', description: 'Send us an email anytime', link: 'mailto:support@brijtech.in' },
     { icon: Phone, title: 'Call us', value: '+91 9782174123', description: 'We reply within 1 business day', link: 'tel:+919782174123' },
+    { icon: MessageCircle, title: 'WhatsApp us', value: '+91 9782174123', description: 'Fastest for a quick question', link: WHATSAPP_URL },
     { icon: Globe, title: 'How we work', value: 'Remote first, worldwide', description: 'Daily overlap with your working day, wherever you are', link: '#book' },
     { icon: Clock, title: 'Response time', value: 'Within 1 business day', description: 'Usually faster, with honest next steps, not a pitch', link: '#book' },
   ];

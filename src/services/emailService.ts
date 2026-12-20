@@ -34,7 +34,7 @@ export interface ContactFormData {
 
 export interface NewsletterSignupData {
   email: string;
-  source?: 'footer' | 'blog';
+  source?: 'footer' | 'blog' | 'audit';
 }
 
 class EmailService {

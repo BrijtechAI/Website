@@ -7,7 +7,8 @@
 - Clients: worldwide, across time zones, with daily overlap with your working day
 - Pricing: USD; projects typically start from $8,000 (see https://brijtech.in/pricing)
 - Response time: reply within 1 business day
-- Contact: support@brijtech.in, +91 9782174123
+- Contact: support@brijtech.in, +91 9782174123, WhatsApp https://wa.me/919782174123
+- LinkedIn: https://www.linkedin.com/company/brijtech
 - Book a free 30 minute consultation: https://brijtech.in/contact
 
 ## Services
@@ -29,6 +30,8 @@
 - Careers: https://brijtech.in/careers
 - Contact / book a call: https://brijtech.in/contact
 - Security practices: https://brijtech.in/security
+- Free Automation Audit checklist and two week Agent Pilot: https://brijtech.in/#pilot
+- Blog RSS feed: https://brijtech.in/rss.xml
 
 ## Blog articles
 - https://brijtech.in/blog/future-of-ai-in-software-development

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, Github, ArrowRight } from 'lucide-react';
+import { ExternalLink, ArrowRight } from 'lucide-react';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 
 const Portfolio: React.FC = () => {
@@ -166,9 +166,6 @@ const Portfolio: React.FC = () => {
                       <Link to="/contact" aria-label="Discuss a similar project" className="p-3 bg-white/20 backdrop-blur-sm rounded-full hover:bg-white/30 transition-colors">
                         <ExternalLink className="w-6 h-6 text-white" />
                       </Link>
-                      <a href="https://github.com/BrijtechAI" target="_blank" rel="noopener noreferrer" aria-label="BrijTech on GitHub" className="p-3 bg-white/20 backdrop-blur-sm rounded-full hover:bg-white/30 transition-colors">
-                        <Github className="w-6 h-6 text-white" />
-                      </a>
                     </div>
                   </div>
                 </div>

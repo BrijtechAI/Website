@@ -4,6 +4,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import { Logo, LogoMark } from '../Logo/Logo';
 import VelocityMarquee from '../ui/velocity-marquee';
+import { COMPANY, LINKEDIN_URL, WHATSAPP_URL } from '../../data/company';
 
 const COLS: [string, [string, string][]][] = [
   ['Studio', [['About', '/about'], ['Showcase', '/showcase'], ['Work', '/work'], ['Pricing', '/pricing'], ['Blog', '/blog'], ['Careers', '/careers']]],
@@ -11,8 +12,9 @@ const COLS: [string, [string, string][]][] = [
   ['Legal', [['Privacy', '/privacy'], ['Terms', '/terms'], ['Cookies', '/cookies'], ['Security', '/security']]],
 ];
 const SOCIALS: [string, string][] = [
-  ['LinkedIn', 'https://www.linkedin.com/in/brijtech/'], ['GitHub', 'https://github.com/BrijtechAI'],
+  ['LinkedIn', LINKEDIN_URL],
   ['X', 'https://x.com/BrijtechAI'], ['Instagram', 'https://www.instagram.com/brij.tech/'],
+  ['WhatsApp', WHATSAPP_URL], ['RSS', '/rss.xml'],
 ];
 
 /** Footer with motion (21st.dev motion-footer pattern): velocity marquee
@@ -42,7 +44,8 @@ const Footer: React.FC = () => {
             <div className="mt-8 space-y-1.5 font-kicker text-[13px] text-paper/70">
               <p>Remote first · Working worldwide</p>
               <p><a className="underline decoration-signal underline-offset-4 hover:text-signal" href="mailto:support@brijtech.in">support@brijtech.in</a></p>
-              <p><a className="hover:text-signal" href="tel:+919782174123">+91 9782174123</a> · Reply within 1 business day</p>
+              <p><a className="hover:text-signal" href="tel:+919782174123">+91 9782174123</a> · <a className="underline decoration-signal underline-offset-4 hover:text-signal" href={WHATSAPP_URL} target="_blank" rel="noreferrer">WhatsApp us</a> · Reply within 1 business day</p>
+              {COMPANY.legalEntityName && <p>{COMPANY.legalEntityName}{COMPANY.legalAddress ? `, ${COMPANY.legalAddress}` : ''}</p>}
             </div>
           </div>
           {COLS.map(([title, links]) => (
@@ -101,9 +104,10 @@ const Footer: React.FC = () => {
         </motion.div>
 
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-paper/15 pb-28 pt-6 font-kicker text-[11px] uppercase tracking-[0.14em] text-paper/50 md:pb-24">
-          <span>© {new Date().getFullYear()} BrijTech · Working worldwide</span>
+          <span>© {new Date().getFullYear()} {COMPANY.legalEntityName || 'BrijTech'} · Working worldwide</span>
           <span className="hidden md:inline">AI agents · Automation · Custom software</span>
           <span className="flex items-center gap-5">
+            <button type="button" onClick={() => window.dispatchEvent(new Event('brijtech:open-cookie-settings'))} className="hover:text-signal">Cookie settings</button>
             <Link to="/contact" className="text-signal hover:underline">Start a project →</Link>
             <button type="button" aria-label="Back to top"
               onClick={() => window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })}

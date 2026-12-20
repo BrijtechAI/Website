@@ -24,6 +24,8 @@ import ComparisonToggle from '@/components/ui/comparison-toggle';
 import IntegrationsWall from '@/components/ui/integrations-wall';
 import AgentBuilder from '@/components/ui/agent-builder';
 import RoiCalculator from '@/components/ui/roi-calculator';
+import PilotAudit from '@/components/ui/pilot-audit';
+import CompanyProof from '@/components/ui/company-proof';
 import AgentPlayground from '@/components/ui/agent-playground';
 import AgentOsPanel from '@/components/ui/agent-os-panel';
 import Contact from '../components/Contact/Contact';
@@ -706,6 +708,8 @@ const Home: React.FC = () => (
     <ProcessSection />
     <BuilderSection />
     <AgentOsSection />
+    <PilotAudit />
+    <CompanyProof />
     <RoiSection />
     <Pricing />
     <Faq />

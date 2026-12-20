@@ -15,6 +15,8 @@ export interface ChatReply {
 }
 
 const CALENDLY = 'https://calendly.com/brijtech2025/30min';
+const WHATSAPP = 'https://wa.me/919782174123?text=' + encodeURIComponent('Hello BrijTech, I would like to talk about a project.');
+const LINKEDIN = 'https://www.linkedin.com/company/brijtech';
 
 export const SITE_FACTS = {
   email: 'support@brijtech.in',
@@ -185,6 +187,7 @@ export class ChatbotService {
         `You can book a free 30 minute call, email ${SITE_FACTS.email}, or use the contact form. We reply within 1 business day and work worldwide with daily overlap with your working day.`,
         [
           { label: 'Book a call', to: CALENDLY, external: true },
+          { label: 'WhatsApp us', to: WHATSAPP, external: true },
           { label: 'Contact form', to: '/contact' },
           { label: 'Email us', to: `mailto:${SITE_FACTS.email}`, external: true },
         ],
@@ -197,6 +200,25 @@ export class ChatbotService {
         'BrijTech is remote first and works worldwide, with daily overlap with your working day. Pricing is in USD and we reply within 1 business day.',
         [{ label: 'About BrijTech', to: '/about' }],
         ['Book a call', 'Start a project'],
+      );
+    }
+
+    if (has(m, ['pilot', 'audit', 'checklist', 'free', 'lead magnet', 'two week', '2 week'])) {
+      return reply(
+        'Two ways to start small. The free Automation Audit checklist helps you score workflows and pick the one worth automating first, it is on the homepage and pricing page. The two week Agent Pilot then builds one workflow live in your tools, fixed scope, quoted in writing after the audit. Automation pilots start from $8,000.',
+        [
+          { label: 'Pilot and free audit', to: '/#pilot' },
+          { label: 'Pricing', to: '/pricing' },
+        ],
+        ['What does it cost?', 'Start a project'],
+      );
+    }
+
+    if (has(m, ['linkedin', 'social', 'follow'])) {
+      return reply(
+        'You can follow BrijTech on LinkedIn, X and Instagram. Links are in the footer of every page.',
+        [{ label: 'BrijTech on LinkedIn', to: LINKEDIN, external: true }],
+        ['What services do you offer?', 'Book a call'],
       );
     }
 
@@ -222,9 +244,9 @@ export class ChatbotService {
       'BrijTech is a remote first AI first development studio working worldwide. Never mention any country, city or office location.',
       'Services and starting prices in USD:',
       services,
-      'Pages: /services, /pricing with ROI calculator, /work with illustrative examples, /blog, /careers, /contact. Agent builder is on the homepage at /#builder.',
+      'Pages: /services, /showcase, /pricing with ROI calculator, /work with illustrative examples, /blog, /careers, /contact. Agent builder is at /#builder. Free Automation Audit checklist and two week Agent Pilot are at /#pilot.',
       'Process: Map, Build, Approve, Launch. Reply within 1 business day.',
-      `Contact: ${SITE_FACTS.email}, book a call at ${CALENDLY}.`,
+      `Contact: ${SITE_FACTS.email}, WhatsApp ${WHATSAPP}, LinkedIn ${LINKEDIN}, book a call at ${CALENDLY}.`,
       'Never invent clients, testimonials, statistics, certifications, team size or guarantees. Work examples are illustrative.',
       'Never use emojis. Never use em dashes or en dashes. Use commas, colons or periods.',
       'Only answer about BrijTech, its services, process and pricing. Politely steer anything else back.',

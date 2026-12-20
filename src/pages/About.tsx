@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import ScrollTextReveal from '@/components/ui/scroll-text-reveal';
+import CompanyProof from '@/components/ui/company-proof';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -259,6 +260,7 @@ const About: React.FC = () => {
           </p>
         </div>
       </section>
+      <CompanyProof />
     </div>
   );
 };

@@ -124,6 +124,13 @@ export default function Seo() {
     setMeta('meta[property="og:description"]', 'content', route.description);
     setMeta('meta[property="og:url"]', 'content', url);
     setMeta('meta[property="og:type"]', 'content', post ? 'article' : 'website');
+    const ogImage = service
+      ? `${SITE}/og/service-${service.slug}.png`
+      : post
+        ? `${SITE}/og/blog-${post.slug}.png`
+        : `${SITE}/og/${pathname === '/' ? 'home' : pathname.replace(/^\//, '').replace(/\//g, '-')}.png`;
+    setMeta('meta[property="og:image"]', 'content', ogImage);
+    setMeta('meta[name="twitter:image"]', 'content', ogImage);
     setMeta('meta[name="twitter:title"]', 'content', route.title);
     setMeta('meta[name="twitter:description"]', 'content', route.description);
 
@@ -171,6 +178,8 @@ export default function Seo() {
               author: { '@type': 'Organization', name: post.author },
               publisher: { '@type': 'Organization', name: 'BrijTech', url: SITE },
               mainEntityOfPage: url,
+              image: ogImage,
+              dateModified: post.date,
               keywords: post.tags.join(', '),
             }
           : null);

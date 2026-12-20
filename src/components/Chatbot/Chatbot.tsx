@@ -4,6 +4,8 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowUpRight, RotateCcw, Send, X } from 'lucide-react';
 import { ChatbotService, ChatLink, ChatReply } from '../../services/chatbotService';
 import { LogoMark } from '../Logo/Logo';
+import { WHATSAPP_URL } from '../../data/company';
+import { trackEvent } from '../../utils/analytics';
 
 interface Message {
   id: number;
@@ -25,6 +27,7 @@ const QUICK_ACTIONS: { label: string; to?: string; external?: boolean; action?: 
   { label: 'Pricing and ROI', to: '/pricing' },
   { label: 'Build my agent', to: '/#builder' },
   { label: 'Book a call', to: 'https://calendly.com/brijtech2025/30min', external: true },
+  { label: 'WhatsApp us', to: WHATSAPP_URL, external: true },
   { label: 'Start a project', action: 'lead' },
 ];
 
@@ -98,6 +101,7 @@ const Chatbot: React.FC = () => {
   };
 
   const goTo = (link: ChatLink) => {
+    if (link.to.includes('calendly.com')) trackEvent('booking_click', { source: 'chatbot' });
     if (link.external) {
       window.open(link.to, '_blank', 'noopener,noreferrer');
       return;
@@ -128,10 +132,12 @@ const Chatbot: React.FC = () => {
 
   const finishLead = (finalLead: Lead) => {
     setLeadStage('done');
+    trackEvent('chat_lead', { source: 'chatbot' });
     const summary = `Project brief from chat. Build: ${finalLead.build}. Timeline: ${finalLead.timeline}. Budget: ${finalLead.budget}.`;
     botReply({
       text: `Here is your brief. Build: ${finalLead.build}. Timeline: ${finalLead.timeline}. Budget: ${finalLead.budget}. Send it to the team and we reply within 1 business day. Nothing is sent until you submit the contact form.`,
       links: [{ label: 'Send this to BrijTech', to: `/contact?message=${encodeURIComponent(summary)}` }],
+      // conversion: lead brief completed in chat
       suggestions: ['What does it cost?', 'Book a call'],
     });
   };
