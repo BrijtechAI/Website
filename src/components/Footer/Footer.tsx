@@ -1,7 +1,9 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import { Logo, LogoMark } from '../Logo/Logo';
+import VelocityMarquee from '../ui/velocity-marquee';
 
 const COLS: [string, [string, string][]][] = [
   ['Studio', [['About', '/about'], ['Work', '/portfolio'], ['Blog', '/blog'], ['Careers', '/careers']]],
@@ -13,51 +15,105 @@ const SOCIALS: [string, string][] = [
   ['X', 'https://x.com/BrijtechAI'], ['Instagram', 'https://www.instagram.com/brij.tech/'],
 ];
 
-const Footer: React.FC = () => (
-  <footer className="grain grain-dark relative overflow-hidden bg-ink text-paper">
-    <div className="relative z-10 mx-auto max-w-[1440px] px-5 pt-16 md:px-10 md:pt-24">
-      <div className="grid gap-12 border-b border-paper/15 pb-14 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <Logo variant="paper" size={38} />
-          <p className="mt-6 font-kicker text-[11px] uppercase tracking-[0.2em] text-signal">AI-first development studio</p>
-          <p className="mt-5 max-w-md font-display text-3xl font-bold leading-[1.05] tracking-tight">
-            One team.<br /><span className="font-serif font-normal italic text-signal">Working worldwide.</span>
-          </p>
-          <div className="mt-8 space-y-1.5 font-kicker text-[13px] text-paper/70">
-            <p>Remote-first · Working worldwide</p>
-            <p><a className="underline decoration-signal underline-offset-4 hover:text-signal" href="mailto:support@brijtech.in">support@brijtech.in</a></p>
-            <p><a className="hover:text-signal" href="tel:+919782174123">+91 9782174123</a> · Reply within 1 business day</p>
+/** Footer with motion (21st.dev motion-footer pattern): velocity marquee
+ *  CTA band, giant wordmark letters staggering up with scroll parallax,
+ *  back-to-top. */
+const Footer: React.FC = () => {
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] });
+  const wordY = useTransform(scrollYProgress, [0, 1], [reduce ? 0 : 70, 0]);
+  const wordOpacity = useTransform(scrollYProgress, [0, 0.7], [reduce ? 1 : 0.25, 1]);
+
+  return (
+    <footer ref={ref} className="grain grain-dark relative overflow-hidden bg-ink text-paper">
+      <Link to="/contact" data-cursor="Start" aria-label="Start a project"
+        className="relative z-10 block border-b border-paper/15 bg-signal py-3 text-ink transition-colors hover:bg-paper">
+        <VelocityMarquee items={['Start a project', 'Book a free call', 'Automate the busywork', 'Reply within 1 business day']} />
+      </Link>
+      <div className="relative z-10 mx-auto max-w-[1440px] px-5 pt-16 md:px-10 md:pt-24">
+        <div className="grid gap-12 border-b border-paper/15 pb-14 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <Logo variant="paper" size={38} />
+            <p className="mt-6 font-kicker text-[11px] uppercase tracking-[0.2em] text-signal">AI-first development studio</p>
+            <p className="mt-5 max-w-md font-display text-3xl font-bold leading-[1.05] tracking-tight">
+              One team.<br /><span className="font-serif font-normal italic text-signal">Working worldwide.</span>
+            </p>
+            <div className="mt-8 space-y-1.5 font-kicker text-[13px] text-paper/70">
+              <p>Remote-first · Working worldwide</p>
+              <p><a className="underline decoration-signal underline-offset-4 hover:text-signal" href="mailto:support@brijtech.in">support@brijtech.in</a></p>
+              <p><a className="hover:text-signal" href="tel:+919782174123">+91 9782174123</a> · Reply within 1 business day</p>
+            </div>
           </div>
-        </div>
-        {COLS.map(([title, links]) => (
-          <nav key={title} className="lg:col-span-2" aria-label={title}>
-            <p className="font-kicker text-[11px] uppercase tracking-[0.2em] text-paper/50">{title}</p>
+          {COLS.map(([title, links]) => (
+            <nav key={title} className="lg:col-span-2" aria-label={title}>
+              <p className="font-kicker text-[11px] uppercase tracking-[0.2em] text-paper/50">{title}</p>
+              <ul className="mt-5 space-y-3">
+                {links.map(([label, to]) => (
+                  <li key={label}>
+                    <Link to={to} className="group relative text-[15px] font-medium text-paper/85 transition-colors hover:text-signal">
+                      {label}
+                      <span className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-signal transition-transform duration-300 group-hover:scale-x-100" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+          <div className="lg:col-span-1">
+            <p className="font-kicker text-[11px] uppercase tracking-[0.2em] text-paper/50">Elsewhere</p>
             <ul className="mt-5 space-y-3">
-              {links.map(([label, to]) => (
-                <li key={label}><Link to={to} className="text-[15px] font-medium text-paper/85 transition-colors hover:text-signal">{label}</Link></li>
+              {SOCIALS.map(([label, href]) => (
+                <li key={label}><a href={href} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-1 text-[15px] font-medium text-paper/85 hover:text-signal">{label}<ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition-opacity group-hover:opacity-100" /></a></li>
               ))}
             </ul>
-          </nav>
-        ))}
-        <div className="lg:col-span-1">
-          <p className="font-kicker text-[11px] uppercase tracking-[0.2em] text-paper/50">Elsewhere</p>
-          <ul className="mt-5 space-y-3">
-            {SOCIALS.map(([label, href]) => (
-              <li key={label}><a href={href} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-1 text-[15px] font-medium text-paper/85 hover:text-signal">{label}<ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition-opacity group-hover:opacity-100" /></a></li>
+          </div>
+        </div>
+
+        <motion.div aria-hidden style={{ y: wordY, opacity: wordOpacity }}
+          className="flex select-none items-center gap-[2.5vw] whitespace-nowrap py-8 font-display text-[clamp(2.6rem,10vw,10rem)] font-extrabold leading-[0.85] tracking-[-0.05em] text-paper">
+          <motion.span
+            initial={reduce ? false : { rotate: -14, scale: 0.7, opacity: 0 }}
+            whileInView={{ rotate: 0, scale: 1, opacity: 1 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ type: 'spring', stiffness: 160, damping: 16 }}
+            className="shrink-0">
+            <LogoMark variant="paper" size="clamp(2.6rem,10vw,10rem)" />
+          </motion.span>
+          <span className="flex overflow-hidden">
+            {'BRIJTECH'.split('').map((ch, i) => (
+              <motion.span key={i} className="inline-block"
+                initial={reduce ? false : { y: '70%', opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.7, delay: i * 0.055, ease: [0.22, 1, 0.36, 1] }}>
+                {ch}
+              </motion.span>
             ))}
-          </ul>
+            <motion.span className="inline-block text-signal"
+              initial={reduce ? false : { y: '105%', scale: 0 }}
+              whileInView={{ y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ type: 'spring', stiffness: 300, damping: 14, delay: 0.5 }}>
+              .
+            </motion.span>
+          </span>
+        </motion.div>
+
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-paper/15 pb-28 pt-6 font-kicker text-[11px] uppercase tracking-[0.14em] text-paper/50 md:pb-24">
+          <span>© {new Date().getFullYear()} BrijTech · Working worldwide</span>
+          <span className="hidden md:inline">AI agents · Automation · Custom software</span>
+          <span className="flex items-center gap-5">
+            <Link to="/contact" className="text-signal hover:underline">Start a project →</Link>
+            <button type="button" aria-label="Back to top"
+              onClick={() => window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })}
+              className="group inline-flex items-center gap-1.5 text-paper/70 hover:text-signal">
+              Top <ArrowUp className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5" />
+            </button>
+          </span>
         </div>
       </div>
-      <div aria-hidden className="flex select-none items-center gap-[2.5vw] whitespace-nowrap py-6 font-display text-[clamp(2.6rem,10vw,10rem)] font-extrabold leading-[0.85] tracking-[-0.05em] text-paper">
-        <LogoMark variant="paper" size="clamp(2.6rem,10vw,10rem)" className="shrink-0" />
-        <span>BRIJTECH<span className="text-signal">.</span></span>
-      </div>
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-paper/15 py-6 font-kicker text-[11px] uppercase tracking-[0.14em] text-paper/50">
-        <span>© {new Date().getFullYear()} BrijTech · Working worldwide</span>
-        <span>AI agents · Automation · Custom software</span>
-        <Link to="/contact" className="text-signal hover:underline">Start a project →</Link>
-      </div>
-    </div>
-  </footer>
-);
+    </footer>
+  );
+};
 export default Footer;

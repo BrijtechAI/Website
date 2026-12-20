@@ -11,9 +11,14 @@ import VelocityMarquee from '@/components/ui/velocity-marquee';
 import MagneticButton from '@/components/ui/magnetic-button';
 import HorizontalWorkflow from '@/components/ui/horizontal-workflow';
 import BentoFeatures from '@/components/ui/bento-features';
+import UseCaseTabs from '@/components/ui/use-case-tabs';
+import ExpandingAccordion from '@/components/ui/expanding-accordion';
+import { SpotlightCard, Counter } from '@/components/ui/spotlight-card';
+import TracingBeam from '@/components/ui/tracing-beam';
 import Contact from '../components/Contact/Contact';
 
 const AgentSphere = lazy(() => import('@/components/ui/agent-sphere'));
+const HeroCanvas = lazy(() => import('@/components/ui/hero-canvas'));
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const ROTATE = ['AI agents', 'automations', 'products', 'systems'];
@@ -86,6 +91,8 @@ function Hero() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 90]);
   const opacity = useTransform(scrollYProgress, [0, 0.9], [1, 0.25]);
+  const headScale = useTransform(scrollYProgress, [0, 1], [1, reduce ? 1 : 0.94]);
+  const headSpacing = useTransform(scrollYProgress, [0, 1], ['-0.04em', reduce ? '-0.04em' : '-0.01em']);
   useEffect(() => {
     if (reduce) return;
     const id = setInterval(() => setWord((w) => (w + 1) % ROTATE.length), 2200);
@@ -93,13 +100,27 @@ function Hero() {
   }, [reduce]);
   return (
     <section ref={ref} className="grain relative overflow-hidden bg-paper">
+      <Suspense fallback={null}>
+        <HeroCanvas className="pointer-events-none absolute inset-0 h-full w-full opacity-80" />
+      </Suspense>
       <motion.div style={{ y, opacity }} className="relative z-10 mx-auto max-w-[1440px] px-5 pb-14 pt-10 md:px-10 md:pb-20 md:pt-16">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/15 pb-5">
           <Kicker n="●">AI-first development studio — working worldwide</Kicker>
           <p className="hidden font-kicker text-[11px] uppercase tracking-[0.18em] text-ink/55 md:block">Clients across time zones · USD</p>
         </div>
-        <h1 className="mt-10 font-display text-[clamp(3rem,9.5vw,8.75rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.04em]">
-          We build<br />
+        <motion.h1 style={{ scale: headScale, letterSpacing: headSpacing, transformOrigin: 'left top' }}
+          className="mt-10 font-display text-[clamp(3rem,9.5vw,8.75rem)] font-extrabold uppercase leading-[0.92]">
+          <span className="sr-only">We build AI agents, automations, products and systems that do the work.</span>
+          <span aria-hidden>
+            {'We build'.split('').map((ch, i) => (
+              <motion.span key={i} className="inline-block"
+                initial={reduce ? false : { y: '0.55em', opacity: 0, rotate: 3 }}
+                animate={{ y: 0, opacity: 1, rotate: 0 }}
+                transition={{ duration: 0.65, delay: 0.05 + i * 0.045, ease: EASE }}>
+                {ch === ' ' ? '\u00A0' : ch}
+              </motion.span>
+            ))}
+          </span><br />
           <span className="relative block h-[0.98em] overflow-hidden">
             <AnimatePresence mode="wait">
               <motion.span key={ROTATE[word]} initial={reduce ? false : { y: '55%', opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={reduce ? undefined : { y: '-55%', opacity: 0 }}
@@ -107,9 +128,13 @@ function Hero() {
                 {ROTATE[word]}
               </motion.span>
             </AnimatePresence>
-          </span><br />
-          that do the work.
-        </h1>
+          </span>
+          <motion.span aria-hidden className="inline-block"
+            initial={reduce ? false : { y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.7, delay: 0.45, ease: EASE }}>
+            that do the work.
+          </motion.span>
+        </motion.h1>
         <div className="mt-10 grid items-start gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="max-w-md text-lg leading-relaxed text-ink/75">
@@ -117,7 +142,7 @@ function Hero() {
               lead follow-up, support, documents, operations — and ship the custom software around it.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <MagneticButton to="/contact" className="group inline-flex items-center gap-2 bg-signal px-7 py-4 font-kicker text-[13px] font-medium uppercase tracking-[0.12em] text-ink">
+              <MagneticButton to="/contact" className="btn-shine group inline-flex items-center gap-2 bg-signal px-7 py-4 font-kicker text-[13px] font-medium uppercase tracking-[0.12em] text-ink">
                 Book a free call <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </MagneticButton>
               <Link to="/services" className="inline-flex items-center gap-2 border border-ink px-7 py-4 font-kicker text-[13px] uppercase tracking-[0.12em] transition-colors hover:bg-ink hover:text-paper">
@@ -284,6 +309,53 @@ function Capabilities() {
   );
 }
 
+
+/* ---------- Use-case tabs ---------- */
+function UseCases() {
+  const reduce = useReducedMotion();
+  return (
+    <section className="bg-paper px-5 py-20 md:px-10 md:py-28">
+      <motion.div className="mx-auto max-w-[1440px]"
+        initial={reduce ? false : { clipPath: 'inset(0 0 12% 0)' }}
+        whileInView={{ clipPath: 'inset(0 0 0% 0)' }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.9, ease: EASE }}>
+        <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <Kicker n="●">Pick a workflow</Kicker>
+            <h2 className="mt-4 font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-7xl">
+              See it <span className="font-serif font-normal normal-case italic tracking-normal text-signal">run.</span>
+            </h2>
+          </div>
+          <p className="max-w-sm text-ink/70">Four starting points, one pattern: trigger, tools, human approval, audit log. Switch tabs — the transcript is the product.</p>
+        </div>
+        <UseCaseTabs />
+      </motion.div>
+    </section>
+  );
+}
+
+/* ---------- Expanding practice accordion ---------- */
+function PracticeAreas() {
+  return (
+    <section className="border-y border-ink/15 bg-paper px-5 py-20 md:px-10 md:py-28">
+      <div className="mx-auto max-w-[1440px]">
+        <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <Kicker n="●">Practice areas</Kicker>
+            <h2 className="mt-4 font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-7xl">
+              Five ways in.<br />
+              <span className="font-serif font-normal normal-case italic tracking-normal text-signal">Hover to open.</span>
+            </h2>
+          </div>
+          <p className="max-w-sm text-ink/70">Agents first, product around them. Every practice ships from the same senior team — no hand-offs between vendors.</p>
+        </div>
+        <ExpandingAccordion />
+      </div>
+    </section>
+  );
+}
+
 /* ---------- Container-scroll showcase ---------- */
 function Showcase() {
   const reduce = useReducedMotion();
@@ -345,9 +417,10 @@ function Work() {
           </div>
           <p className="max-w-sm text-ink/70">Illustrative examples of our delivery range. Ask on a call and we'll walk you through verifiable work relevant to your industry.</p>
         </div>
+        <TracingBeam>
         <div className="border-t border-ink">
           {WORK.map(([title, sector, body, stack], i) => (
-            <Link key={title} to="/contact" className="group grid gap-2 border-b border-ink/20 py-6 transition-colors hover:bg-ink hover:text-paper md:grid-cols-12 md:items-baseline md:px-4">
+            <Link key={title} to="/contact" data-cursor="Discuss" className="group grid gap-2 border-b border-ink/20 py-6 transition-colors hover:bg-ink hover:text-paper md:grid-cols-12 md:items-baseline md:px-4">
               <span className="font-kicker text-sm text-signal md:col-span-1">0{i + 1}</span>
               <span className="font-display text-3xl font-bold tracking-tight md:col-span-5 md:text-4xl">{title}</span>
               <span className="font-kicker text-[11px] uppercase tracking-[0.16em] opacity-60 md:col-span-2">{sector}</span>
@@ -356,6 +429,7 @@ function Work() {
             </Link>
           ))}
         </div>
+        </TracingBeam>
       </div>
     </section>
   );
@@ -372,18 +446,21 @@ function Pricing() {
         </h2>
         <div className="mt-14 grid border border-ink md:grid-cols-3">
           {[
-            ['Automation pilot', 'From $8,000', 'One workflow, live in weeks. Fixed scope, fixed price, human approval built in.'],
-            ['Product build', 'From $15,000', 'MVP to platform: design, engineering, cloud and launch by one senior team.'],
-            ['Ongoing team', 'Monthly', 'Agents, features and support on a retainer — priced before we start, not after.'],
+            ['Automation pilot', 8000, 'One workflow, live in weeks. Fixed scope, fixed price, human approval built in.'],
+            ['Product build', 15000, 'MVP to platform: design, engineering, cloud and launch by one senior team.'],
+            ['Ongoing team', 0, 'Agents, features and support on a retainer — priced before we start, not after.'],
           ].map(([title, price, body], i) => (
-            <motion.div key={title} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.55, delay: i * 0.1, ease: EASE }}
+            <SpotlightCard key={title as string} dark={i === 1} delay={i * 0.1}
               className={`px-7 py-9 ${i === 1 ? 'bg-ink text-paper' : 'bg-paper'} ${i > 0 ? 'border-t border-ink md:border-l md:border-t-0' : ''}`}>
               <p className="font-kicker text-[11px] uppercase tracking-[0.18em] text-signal">{title}</p>
-              <p className="mt-4 font-display text-4xl font-extrabold tracking-tight">{price}</p>
+              <p className="mt-4 font-display text-4xl font-extrabold tracking-tight">
+                {(price as number) > 0
+                  ? <>From <Counter value={price as number} prefix="$" /></>
+                  : 'Monthly'}
+              </p>
               <p className={`mt-3 leading-relaxed ${i === 1 ? 'text-paper/70' : 'text-ink/70'}`}>{body}</p>
-              <Link to="/contact" className="mt-6 inline-flex items-center gap-2 font-kicker text-[12px] uppercase tracking-[0.14em] text-signal">Discuss <ArrowRight className="h-4 w-4" /></Link>
-            </motion.div>
+              <Link to="/contact" data-cursor="Discuss" className="mt-6 inline-flex items-center gap-2 font-kicker text-[12px] uppercase tracking-[0.14em] text-signal">Discuss <ArrowRight className="h-4 w-4" /></Link>
+            </SpotlightCard>
           ))}
         </div>
       </div>
@@ -398,22 +475,51 @@ const FAQS = [
   ['Can you build the product around the automation too?', 'Yes. Custom software, web and mobile apps, cloud/DevOps, UI/UX and data are in-house, so the agent and the product it lives in ship from one team.'],
 ];
 function Faq() {
+  const reduce = useReducedMotion();
+  const [open, setOpen] = useState(0);
   return (
     <section className="bg-paper px-5 py-20 md:px-10">
       <div className="mx-auto grid max-w-[1440px] gap-10 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <Kicker n="08">Questions</Kicker>
           <h2 className="mt-4 font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight">Before<br /><span className="font-serif font-normal normal-case italic tracking-normal text-signal">you ask.</span></h2>
+          <p className="mt-6 max-w-xs text-ink/70">
+            Reply within <Counter value={1} className="font-bold text-ink" /> business day — usually faster.
+          </p>
         </div>
         <div className="lg:col-span-8">
-          {FAQS.map(([q, a]) => (
-            <details key={q} className="group border-b border-ink/20 py-2 first:border-t">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-4 font-display text-xl font-bold tracking-tight md:text-2xl">
-                {q}<Plus className="h-6 w-6 shrink-0 text-signal transition-transform group-open:rotate-45" />
-              </summary>
-              <p className="max-w-2xl pb-5 leading-relaxed text-ink/70">{a}</p>
-            </details>
-          ))}
+          <TracingBeam>
+            {FAQS.map(([q, a], i) => {
+              const isOpen = open === i;
+              return (
+                <div key={q} className="border-b border-ink/20 first:border-t">
+                  <button type="button" onClick={() => setOpen(isOpen ? -1 : i)}
+                    aria-expanded={isOpen} aria-controls={`faq-${i}`}
+                    className="flex w-full items-center justify-between gap-6 py-5 text-left">
+                    <span className="flex items-baseline gap-4">
+                      <span className="font-kicker text-sm text-signal">0{i + 1}</span>
+                      <span className="font-display text-xl font-bold tracking-tight md:text-2xl">{q}</span>
+                    </span>
+                    <motion.span animate={{ rotate: isOpen ? 45 : 0 }} transition={{ duration: reduce ? 0 : 0.3, ease: EASE }}>
+                      <Plus className="h-6 w-6 shrink-0 text-signal" />
+                    </motion.span>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div id={`faq-${i}`}
+                        initial={reduce ? false : { height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={reduce ? undefined : { height: 0, opacity: 0 }}
+                        transition={{ duration: 0.38, ease: EASE }}
+                        className="overflow-hidden">
+                        <p className="max-w-2xl pb-6 pl-9 leading-relaxed text-ink/70">{a}</p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </TracingBeam>
         </div>
       </div>
     </section>
@@ -447,9 +553,11 @@ const Home: React.FC = () => (
     <Services />
     <AgentLayer />
     <Capabilities />
+    <UseCases />
     <Showcase />
     <NeonScriptPartners />
     <Work />
+    <PracticeAreas />
     <HorizontalWorkflow />
     <Pricing />
     <Faq />

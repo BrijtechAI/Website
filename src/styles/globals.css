@@ -55,3 +55,16 @@
   main input, main textarea, main select { border-radius: 0 !important; background:#fff; }
   main input:focus, main textarea:focus, main select:focus { outline:2px solid #ff6a13; outline-offset:0; }
 }
+
+/* Iteration 3 micro-interactions */
+@layer utilities {
+  .btn-shine { position: relative; overflow: hidden; }
+  .btn-shine::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%);
+    transform: translateX(-130%) skewX(-12deg);
+    transition: transform .65s cubic-bezier(.22,1,.36,1);
+  }
+  .btn-shine:hover::after { transform: translateX(130%) skewX(-12deg); }
+  @media (prefers-reduced-motion: reduce) { .btn-shine::after { display: none; } }
+}

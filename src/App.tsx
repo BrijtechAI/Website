@@ -16,6 +16,10 @@ import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsOfService from './pages/TermsOfService';
 import CookiePolicy from './pages/CookiePolicy';
 import Security from './pages/Security';
+import Preloader from './components/ui/preloader';
+import PageTransition from './components/ui/page-transition';
+import CustomCursor from './components/ui/custom-cursor';
+import DockNav from './components/ui/dock-nav';
 import './styles/globals.css';
 import { getRouterBasename } from './utils/routerBasename';
 
@@ -25,6 +29,9 @@ function App() {
       <Router basename={getRouterBasename()}>
         <div className="min-h-screen bg-paper text-ink font-body transition-colors duration-300">
           <Seo />
+          <Preloader />
+          <PageTransition />
+          <CustomCursor />
           <Header />
           <main className="pt-16">
             <Routes>
@@ -42,6 +49,7 @@ function App() {
             </Routes>
           </main>
           <Footer />
+          <DockNav />
           <Chatbot />
         </div>
       </Router>
