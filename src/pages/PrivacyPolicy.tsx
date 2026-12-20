@@ -150,7 +150,7 @@ const sections: LegalSection[] = [
         <p>To run this website and reply to enquiries we use a small set of providers:</p>
         <List
           items={[
-            'EmailJS, to deliver contact form, audit checklist and newsletter emails',
+            'FormSubmit, to deliver contact form, audit checklist and newsletter emails',
             'Calendly, to book consultation calls you schedule',
             'Google Analytics and Google Tag Manager, only with your cookie consent',
             'WhatsApp, only if you choose to message us there',
