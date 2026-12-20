@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { SERVICES } from '../data/services';
+import { POSTS } from '../data/posts';
 
 const SITE = 'https://brijtech.in';
 
@@ -7,7 +9,7 @@ const ROUTES: Record<string, { title: string; description: string }> = {
   '/': {
     title: 'BrijTech — AI Agents, Automation & Software Development, Working Worldwide',
     description:
-      'BrijTech is an Remote-first AI and software development studio building web, mobile and AI products for clients worldwide. USD pricing, reply within 1 business day.',
+      'BrijTech is a remote-first AI and software development studio building web, mobile and AI products for clients worldwide. USD pricing, reply within 1 business day.',
   },
   '/about': {
     title: 'About BrijTech — Remote-First Software Studio Working Worldwide',
@@ -17,16 +19,26 @@ const ROUTES: Record<string, { title: string; description: string }> = {
   '/services': {
     title: 'Services & USD Pricing — BrijTech',
     description:
-      'Custom software, web and mobile apps, cloud/DevOps, AI/ML automation and UI/UX from BrijTech, working worldwide. Projects typically start from $8,000.',
+      'AI agents, automation, custom software, web and mobile apps, cloud/DevOps, UI/UX and data from BrijTech, working worldwide. Projects start from $8,000.',
+  },
+  '/work': {
+    title: 'Work — Illustrative Projects | BrijTech',
+    description:
+      'Illustrative examples of the AI, web and mobile products BrijTech builds. Ask on a call for verifiable, relevant work.',
   },
   '/portfolio': {
-    title: 'Example Projects — BrijTech',
+    title: 'Work — Illustrative Projects | BrijTech',
     description:
-      'Illustrative examples of the kinds of AI, web and mobile products BrijTech builds for global clients. Ask us on a call for relevant, verifiable work.',
+      'Illustrative examples of the AI, web and mobile products BrijTech builds. Ask on a call for verifiable, relevant work.',
+  },
+  '/pricing': {
+    title: 'Pricing — Fixed Scope from $8,000 | BrijTech',
+    description:
+      'Automation pilots from $8,000, product builds from $15,000, ongoing teams monthly. Fixed scope, USD pricing, ROI calculator included.',
   },
   '/blog': {
-    title: 'Blog — BrijTech',
-    description: 'Notes on AI, cloud, frontend, backend and security from the remote-first BrijTech team.',
+    title: 'Blog — AI Agents, Automation & Software Notes | BrijTech',
+    description: 'Practical notes on AI agents, automation, cloud, frontend, backend and security from the remote-first BrijTech team.',
   },
   '/careers': {
     title: 'Careers — BrijTech',
@@ -37,45 +49,20 @@ const ROUTES: Record<string, { title: string; description: string }> = {
     description:
       'Contact BrijTech about your AI, web or mobile project. We work with clients across time zones and reply within 1 business day.',
   },
-  '/privacy': {
-    title: 'Privacy Policy — BrijTech',
-    description: 'How BrijTech collects, uses and protects personal information.',
-  },
-  '/terms': {
-    title: 'Terms of Service — BrijTech',
-    description: 'Terms governing use of the BrijTech website and services.',
-  },
-  '/cookies': {
-    title: 'Cookie Policy — BrijTech',
-    description: 'How BrijTech uses cookies on brijtech.in.',
-  },
+  '/privacy': { title: 'Privacy Policy — BrijTech', description: 'How BrijTech collects, uses and protects personal information.' },
+  '/terms': { title: 'Terms of Service — BrijTech', description: 'Terms governing use of the BrijTech website and services.' },
+  '/cookies': { title: 'Cookie Policy — BrijTech', description: 'How BrijTech uses cookies on brijtech.in.' },
   '/security': {
     title: 'Security Practices — BrijTech',
     description: 'Practical security practices BrijTech applies to client projects, and how to report a security issue.',
   },
 };
 
-const FAQ = [
-  {
-    question: 'How long does a typical project take?',
-    answer:
-      'Project timelines vary based on complexity and scope. Simple web applications typically take 4-8 weeks, while complex enterprise solutions may take 3-6 months. We provide detailed timelines during our initial consultation.',
-  },
-  {
-    question: 'What is your development process?',
-    answer:
-      'We follow an agile methodology with regular client communication. Our process includes discovery, planning, design, development, testing, and deployment phases with continuous feedback loops.',
-  },
-  {
-    question: 'Do you provide ongoing support and maintenance?',
-    answer:
-      'Yes, we offer comprehensive support and maintenance packages including bug fixes, security updates, performance optimization, and feature enhancements.',
-  },
-  {
-    question: 'Can you work with our existing team?',
-    answer:
-      'Absolutely! We can integrate with your existing development team, provide consulting services, or work as an extended team to supplement your capabilities.',
-  },
+const CONTACT_FAQ = [
+  { q: 'How long does a typical project take?', a: 'Project timelines vary based on complexity and scope. Simple web applications typically take 4-8 weeks, while complex enterprise solutions may take 3-6 months. We provide detailed timelines during our initial consultation.' },
+  { q: 'What is your development process?', a: 'We follow an agile methodology with regular client communication. Our process includes discovery, planning, design, development, testing, and deployment phases with continuous feedback loops.' },
+  { q: 'Do you provide ongoing support and maintenance?', a: 'Yes, we offer comprehensive support and maintenance packages including bug fixes, security updates, performance optimization, and feature enhancements.' },
+  { q: 'Can you work with our existing team?', a: 'Absolutely! We can integrate with your existing development team, provide consulting services, or work as an extended team to supplement your capabilities.' },
 ];
 
 function setMeta(selector: string, attr: string, value: string) {
@@ -89,12 +76,41 @@ function setMeta(selector: string, attr: string, value: string) {
   el.setAttribute(attr, value);
 }
 
-/** Per-route title/description/canonical for this SPA (no SSR yet). */
+function setJsonLd(id: string, data: unknown | null) {
+  document.getElementById(id)?.remove();
+  if (!data) return;
+  const script = document.createElement('script');
+  script.id = id;
+  script.type = 'application/ld+json';
+  script.text = JSON.stringify(data);
+  document.head.appendChild(script);
+}
+
+const faqLd = (faqs: { q: string; a: string }[]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+});
+
+/** Per-route title/description/canonical + schema for this SPA (no SSR yet). */
 export default function Seo() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const route = ROUTES[pathname] ?? ROUTES['/'];
+    const service = SERVICES.find((s) => pathname === `/services/${s.slug}`);
+    const post = POSTS.find((p) => pathname === `/blog/${p.slug}`);
+    const route = service
+      ? { title: service.seoTitle, description: service.seoDescription }
+      : post
+        ? { title: `${post.title} — BrijTech Blog`, description: post.excerpt }
+        : ROUTES[pathname] ?? {
+            title: 'Page Not Found — BrijTech',
+            description: 'This page does not exist. Explore BrijTech services, pricing, work and blog.',
+          };
     const url = SITE + (pathname === '/' ? '/' : pathname);
     document.title = route.title;
     setMeta('meta[name="description"]', 'content', route.description);
@@ -102,26 +118,59 @@ export default function Seo() {
     setMeta('meta[property="og:title"]', 'content', route.title);
     setMeta('meta[property="og:description"]', 'content', route.description);
     setMeta('meta[property="og:url"]', 'content', url);
+    setMeta('meta[property="og:type"]', 'content', post ? 'article' : 'website');
     setMeta('meta[name="twitter:title"]', 'content', route.title);
     setMeta('meta[name="twitter:description"]', 'content', route.description);
 
-    document.getElementById('faq-jsonld')?.remove();
-    if (pathname === '/contact') {
-      const script = document.createElement('script');
-      script.id = 'faq-jsonld';
-      script.type = 'application/ld+json';
-      script.text = JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: FAQ.map((f) => ({
-          '@type': 'Question',
-          name: f.question,
-          acceptedAnswer: { '@type': 'Answer', text: f.answer },
-        })),
-      });
-      document.head.appendChild(script);
-    }
-    window.scrollTo({ top: 0 });
+    setJsonLd('faq-jsonld',
+      pathname === '/contact' ? faqLd(CONTACT_FAQ)
+        : service ? faqLd(service.faqs)
+          : null);
+
+    setJsonLd('page-jsonld',
+      service
+        ? {
+            '@context': 'https://schema.org',
+            '@graph': [
+              {
+                '@type': 'Service',
+                name: service.title,
+                description: service.seoDescription,
+                url,
+                provider: { '@type': 'Organization', name: 'BrijTech', url: SITE },
+                areaServed: 'Worldwide',
+                offers: {
+                  '@type': 'Offer',
+                  priceCurrency: 'USD',
+                  price: service.price,
+                  description: service.priceLabel,
+                },
+              },
+              {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                  { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+                  { '@type': 'ListItem', position: 2, name: 'Services', item: SITE + '/services' },
+                  { '@type': 'ListItem', position: 3, name: service.title, item: url },
+                ],
+              },
+            ],
+          }
+        : post
+          ? {
+              '@context': 'https://schema.org',
+              '@type': 'Article',
+              headline: post.title,
+              description: post.excerpt,
+              datePublished: post.date,
+              author: { '@type': 'Organization', name: post.author },
+              publisher: { '@type': 'Organization', name: 'BrijTech', url: SITE },
+              mainEntityOfPage: url,
+              keywords: post.tags.join(', '),
+            }
+          : null);
+
+    if (!window.location.hash) window.scrollTo({ top: 0 });
   }, [pathname]);
 
   return null;

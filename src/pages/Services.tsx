@@ -1,277 +1,173 @@
+import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Code2, Smartphone, Cloud, Brain, Palette, ArrowRight, CheckCircle } from 'lucide-react';
+import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
+import { SERVICES, type Service } from '../data/services';
+import { CtaBand, Kicker, PageHero } from '../components/ui/page-hero';
+import ComparisonToggle from '../components/ui/comparison-toggle';
 
-const Services: React.FC = () => {
-  const services = [
-    {
-      id: 'custom-development',
-      icon: Code2,
-      title: 'Custom Software Development',
-      description: 'Scalable enterprise solutions built with React, Node and Python, built for performance and reliability.',
-      features: ['Full-stack Development', 'Microservices Architecture', 'API Integration', 'Performance Optimization'],
-      technologies: ['React', 'Node.js', 'Python', 'PostgreSQL'],
-      gradient: 'brand-gradient-primary',
-      price: 'Starting from $15,000',
-      timeline: '8-16 weeks'
-    },
-    {
-      id: 'web-mobile',
-      icon: Smartphone,
-      title: 'Web & Mobile App Development',
-      description: 'Cross-platform applications using React, Next.js, React Native, and Flutter for seamless user experiences across all devices.',
-      features: ['Responsive Design', 'Cross-platform Apps', 'PWA Development', 'App Store Publishing'],
-      technologies: ['React Native', 'Flutter', 'Next.js', 'TypeScript'],
-      gradient: 'brand-gradient-secondary',
-      price: 'Starting from $12,000',
-      timeline: '6-12 weeks'
-    },
-    {
-      id: 'cloud-devops',
-      icon: Cloud,
-      title: 'Cloud & DevOps Solutions',
-      description: 'AWS, Azure, and GCP implementations with Kubernetes, CI/CD pipelines, and infrastructure automation for scalable deployments.',
-      features: ['Cloud Migration', 'Container Orchestration', 'Infrastructure as Code', 'Automated Deployment'],
-      technologies: ['AWS', 'Docker', 'Kubernetes', 'Terraform'],
-      gradient: 'brand-gradient-primary',
-      price: 'Starting from $10,000',
-      timeline: '4-8 weeks'
-    },
-    {
-      id: 'ai-ml',
-      icon: Brain,
-      title: 'AI/ML & Automation',
-      description: 'Intelligent solutions including predictive analytics, chatbots, and automated workflows powered by machine learning algorithms.',
-      features: ['Predictive Analytics', 'Natural Language Processing', 'Computer Vision', 'Process Automation'],
-      technologies: ['TensorFlow', 'PyTorch', 'OpenAI', 'Python'],
-      gradient: 'brand-gradient-secondary',
-      price: 'Starting from $20,000',
-      timeline: '10-20 weeks'
-    },
-    {
-      id: 'ui-ux',
-      icon: Palette,
-      title: 'UI/UX Design & Strategy',
-      description: 'Design thinking and product strategy focused on user-centric experiences that drive engagement and conversion.',
-      features: ['User Research', 'Design Systems', 'Prototyping', 'Usability Testing'],
-      technologies: ['Figma', 'Adobe XD', 'Framer', 'Principle'],
-      gradient: 'brand-gradient-primary',
-      price: 'Starting from $8,000',
-      timeline: '4-8 weeks'
-    }
-  ];
+const EASE = [0.22, 1, 0.36, 1] as const;
 
-  const processSteps = [
-    {
-      step: '01',
-      title: 'Discovery & Planning',
-      description: 'We analyze your requirements, define project scope, and create a detailed roadmap.'
-    },
-    {
-      step: '02',
-      title: 'Design & Architecture',
-      description: 'Our team designs the system architecture and creates user-centric interfaces.'
-    },
-    {
-      step: '03',
-      title: 'Development & Testing',
-      description: 'Agile development with continuous testing and quality assurance throughout.'
-    },
-    {
-      step: '04',
-      title: 'Deployment & Support',
-      description: 'Deployment, handover and ongoing maintenance options agreed upfront.'
-    }
-  ];
-
+/* Expanding panels (21st.dev image-accordion pattern, typographic):
+   hover/click widens a practice; each panel links to its detail page. */
+function ExpandingPanels() {
+  const reduce = useReducedMotion();
+  const [active, setActive] = useState(0);
   return (
-    <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="grain relative overflow-hidden border-b border-ink/15 bg-paper py-16 md:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="relative z-10"
-          >
-            <p className="font-kicker text-[11px] uppercase tracking-[0.22em] text-ink/55"><span className="text-signal">●</span>&nbsp;&nbsp;Services — AI-first, end to end</p>
-            <h1 className="mt-5 font-display text-[clamp(2.8rem,8vw,6.5rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.04em]">Everything,<br /><span className="font-serif font-normal normal-case italic tracking-normal text-signal">AI-first.</span></h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/70">AI agents and automation first, with custom software, web, mobile, cloud and design in-house. Remote-first — clients across time zones worldwide. USD pricing, reply within 1 business day.</p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Services Grid */}
-      <section className="py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12">
-            {services.map((service, index) => {
-              const Icon = service.icon;
-              return (
-                <motion.div
-                  key={service.id}
-                  id={service.id}
-                  initial={{ opacity: 0, y: 50 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  viewport={{ once: true }}
-                  className="group"
-                >
-                  <motion.div
-                    className="glass p-8 rounded-3xl h-full hover:glow transition-all duration-300"
-                    whileHover={{ y: -5 }}
-                  >
-                    <div className={`w-16 h-16 ${service.gradient} rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
-                      <Icon className="w-8 h-8 text-white" />
-                    </div>
-                    
-                    <h3 className="text-2xl font-display font-semibold mb-4">
-                      {service.title}
-                    </h3>
-                    
-                    <p className="text-muted-foreground mb-6 leading-relaxed">
-                      {service.description}
-                    </p>
-
-                    {/* Features */}
-                    <div className="mb-6">
-                      <h4 className="font-semibold mb-3">Key Features:</h4>
-                      <ul className="space-y-2">
-                        {service.features.map((feature, featureIndex) => (
-                          <li key={featureIndex} className="flex items-center text-sm text-muted-foreground">
-                            <CheckCircle className="w-4 h-4 text-primary mr-3 flex-shrink-0" />
-                            {feature}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    {/* Technologies */}
-                    <div className="mb-6">
-                      <h4 className="font-semibold mb-3">Technologies:</h4>
-                      <div className="flex flex-wrap gap-2">
-                        {service.technologies.map((tech, techIndex) => (
-                          <span
-                            key={techIndex}
-                            className="text-xs bg-primary/10 text-primary px-3 py-1 rounded-full border border-primary/20"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Pricing & Timeline */}
-                    <div className="flex justify-between items-center mb-6 p-4 bg-muted/20 rounded-2xl">
-                      <div>
-                        <p className="text-sm text-muted-foreground">Starting Price</p>
-                        <p className="font-semibold text-primary">{service.price}</p>
-                      </div>
-                      <div>
-                        <p className="text-sm text-muted-foreground">Timeline</p>
-                        <p className="font-semibold text-secondary">{service.timeline}</p>
-                      </div>
-                    </div>
-                    
-                    <Link to="/contact"
-                      className="group/btn w-full brand-gradient-primary text-white px-6 py-3 rounded-2xl font-semibold flex items-center justify-center space-x-2 hover:shadow-lg transition-all duration-300"
->
-<span>Get Started</span>
-                      <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
-                  </Link>
+    <div className="flex flex-col gap-2 lg:h-[520px] lg:flex-row">
+      {SERVICES.map((s, i) => {
+        const isActive = active === i;
+        return (
+          <motion.div key={s.slug}
+            layout={!reduce}
+            onMouseEnter={() => setActive(i)}
+            onClick={() => setActive(i)}
+            animate={{ flexGrow: isActive ? 3.4 : 1 }}
+            transition={{ duration: reduce ? 0 : 0.55, ease: EASE }}
+            className={`grain relative min-w-0 overflow-hidden border border-ink ${s.dark ? 'grain-dark bg-ink text-paper' : 'bg-paper'}`}>
+            <div className="relative z-10 flex h-full flex-col justify-between px-5 py-6 md:px-7 md:py-8">
+              <div className="flex items-start justify-between gap-3">
+                <p className="font-kicker text-sm text-signal">/{s.n}</p>
+                <p className={`hidden font-kicker text-[10px] uppercase tracking-[0.16em] lg:block ${s.dark ? 'text-paper/50' : 'text-ink/50'}`}>
+                  From ${s.price.toLocaleString('en-US')}
+                </p>
+              </div>
+              <div className="mt-10 lg:mt-0">
+                <h3 className={`font-display font-extrabold uppercase leading-[0.95] tracking-tight transition-all duration-500 ${
+                  isActive ? 'text-4xl md:text-5xl' : 'text-2xl lg:[writing-mode:vertical-rl] lg:rotate-180'
+                }`}>
+                  {s.title}
+                  {isActive && <> <span className="font-serif font-normal normal-case italic tracking-normal text-signal">{s.serif}</span></>}
+                </h3>
+                {isActive && (
+                  <motion.div initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.12, ease: EASE }}>
+                    <p className={`mt-4 max-w-md leading-relaxed ${s.dark ? 'text-paper/75' : 'text-ink/70'}`}>{s.short}</p>
+                    <ul className="mt-5 space-y-2">
+                      {s.build.slice(0, 3).map((b) => (
+                        <li key={b.title} className="flex items-center gap-2.5 text-[15px] font-medium">
+                          <Check className="h-4 w-4 shrink-0 text-signal" />{b.title}
+                        </li>
+                      ))}
+                    </ul>
+                    <Link to={`/services/${s.slug}`} data-cursor="Open"
+                      className="group mt-6 inline-flex items-center gap-2 font-kicker text-[12px] uppercase tracking-[0.14em] text-signal">
+                      Explore {s.title} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </Link>
                   </motion.div>
-                </motion.div>
-              );
-            })}
+                )}
+              </div>
+            </div>
+          </motion.div>
+        );
+      })}
+    </div>
+  );
+}
+
+function StackCard({ s, i, total, progress }: { s: Service; i: number; total: number; progress: MotionValue<number> }) {
+  const reduce = useReducedMotion();
+  const scale = useTransform(progress, [i / total, 1], [1, reduce ? 1 : 1 - (total - i) * 0.03]);
+  return (
+    <div className="sticky" style={{ top: `${88 + i * 12}px` }}>
+      <motion.article style={{ scale }}
+        className={`grain relative overflow-hidden border border-ink px-6 py-9 md:px-12 md:py-12 ${s.dark ? 'grain-dark bg-ink text-paper' : 'bg-paper'}`}>
+        <div className="relative z-10 grid gap-7 md:grid-cols-12">
+          <p className="font-kicker text-sm text-signal md:col-span-2">/{s.n}</p>
+          <div className="md:col-span-6">
+            <h3 className="font-display text-4xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-5xl">
+              {s.title} <span className="font-serif font-normal normal-case italic tracking-normal text-signal">{s.serif}</span>
+            </h3>
+            <p className={`mt-4 max-w-xl leading-relaxed md:text-lg ${s.dark ? 'text-paper/75' : 'text-ink/70'}`}>{s.short}</p>
+            <Link to={`/services/${s.slug}`} data-cursor="Open"
+              className="group mt-6 inline-flex items-center gap-2 font-kicker text-[12px] uppercase tracking-[0.14em] text-signal">
+              Full service page <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
+          <div className="md:col-span-4">
+            <ul className={`divide-y border-y ${s.dark ? 'divide-paper/15 border-paper/15' : 'divide-ink/12 border-ink/15'}`}>
+              {s.deliverables.slice(0, 4).map((d) => (
+                <li key={d} className="flex items-center gap-3 py-3 text-[15px] font-medium">
+                  <Check className="h-4 w-4 shrink-0 text-signal" />{d}
+                </li>
+              ))}
+            </ul>
+            <p className={`mt-4 font-kicker text-[11px] uppercase tracking-[0.16em] ${s.dark ? 'text-paper/55' : 'text-ink/55'}`}>
+              {s.priceLabel} · {s.timeline}
+            </p>
           </div>
         </div>
+      </motion.article>
+    </div>
+  );
+}
+
+const Services: React.FC = () => {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
+  return (
+    <>
+      <PageHero
+        kicker="Services — AI-first, end to end"
+        title="Everything,"
+        serif="AI-first."
+        body="AI agents and automation first, with custom software, web, mobile, cloud and design in-house. Six practices, one team, fixed-scope pricing in USD — reply within 1 business day."
+      >
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link to="/pricing" className="group inline-flex items-center gap-2 bg-ink px-6 py-3.5 font-kicker text-[12px] uppercase tracking-[0.12em] text-paper transition-colors hover:bg-signal hover:text-ink">
+            See pricing <ArrowUpRight className="h-4 w-4" />
+          </Link>
+          <Link to="/contact" className="inline-flex items-center gap-2 border border-ink px-6 py-3.5 font-kicker text-[12px] uppercase tracking-[0.12em] transition-colors hover:bg-ink hover:text-paper">
+            Book a free call
+          </Link>
+        </div>
+      </PageHero>
+
+      <section className="bg-paper px-5 py-16 md:px-10 md:py-24">
+        <div className="mx-auto max-w-[1440px]">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <Kicker n="01">Six practices</Kicker>
+              <h2 className="mt-4 font-display text-4xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-6xl">
+                Hover to open<span className="text-signal">.</span>
+              </h2>
+            </div>
+            <p className="max-w-sm text-ink/70">Each panel is a practice with its own page, deliverables and starting price. Start with one; expand when it pays for itself.</p>
+          </div>
+          <ExpandingPanels />
+        </div>
       </section>
 
-      {/* Process Section */}
-      <section className="py-24 bg-muted/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="relative z-10"
-          >
-            <h2 className="text-4xl md:text-5xl font-display font-bold mb-6">
-              Our <span className="gradient-text">Process</span>
-            </h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              A proven methodology that ensures successful project delivery from concept to deployment
-            </p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {processSteps.map((step, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className="text-center"
-              >
-                <div className="relative mb-6">
-                  <div className="w-20 h-20 brand-gradient-primary rounded-full flex items-center justify-center mx-auto mb-4">
-                    <span className="text-2xl font-display font-bold text-white">
-                      {step.step}
-                    </span>
-                  </div>
-                  {index < processSteps.length - 1 && (
-                    <div className="hidden lg:block absolute top-10 left-full w-full h-0.5 brand-gradient-primary transform -translate-y-1/2" />
-                  )}
-                </div>
-                <h3 className="text-xl font-display font-semibold mb-4">
-                  {step.title}
-                </h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  {step.description}
-                </p>
-              </motion.div>
+      <section className="border-y border-ink/15 bg-paper px-5 py-16 md:px-10 md:py-24">
+        <div className="mx-auto max-w-[1440px]">
+          <Kicker n="02">In detail</Kicker>
+          <h2 className="mb-12 mt-4 font-display text-4xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-6xl">
+            Scroll the stack<span className="text-signal">.</span>
+          </h2>
+          <div ref={ref} className="space-y-6">
+            {SERVICES.map((s, i) => (
+              <StackCard key={s.slug} s={s} i={i} total={SERVICES.length} progress={scrollYProgress} />
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-24">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="glass p-12 rounded-3xl"
-          >
-            <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">
-              Ready to Start Your <span className="gradient-text">Project</span>?
-            </h2>
-            <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-              Let's discuss your requirements and create a custom solution that drives your business forward.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/contact"
-                className="brand-gradient-primary text-white px-8 py-4 rounded-2xl font-semibold hover:shadow-lg transition-all duration-300"
->
-Get Free Consultation
-              </Link>
-              <Link to="/portfolio"
-                className="glass px-8 py-4 rounded-2xl font-semibold hover:glow transition-all duration-300"
->
-View Portfolio
-              </Link>
+      <section className="bg-paper px-5 py-16 md:px-10 md:py-24">
+        <div className="mx-auto max-w-[1440px]">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <Kicker n="03">Why agents</Kicker>
+              <h2 className="mt-4 font-display text-4xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-6xl">
+                By hand, or<br /><span className="font-serif font-normal normal-case italic tracking-normal text-signal">by agent?</span>
+              </h2>
             </div>
-          </motion.div>
+            <p className="max-w-sm text-ink/70">Flip the toggle. Same workflow, two very different Tuesdays.</p>
+          </div>
+          <ComparisonToggle />
         </div>
       </section>
-    </div>
+
+      <CtaBand />
+    </>
   );
 };
-
 export default Services;

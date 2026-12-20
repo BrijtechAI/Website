@@ -1,32 +1,43 @@
 # BrijTech
 
-> BrijTech is an Remote-first AI and software development studio building web, mobile and AI products for clients worldwide.
+> BrijTech is a remote-first AI and software development studio building AI agents, automation, web, mobile and custom software for clients worldwide.
 
 ## About
 - Studio: remote-first, working worldwide
 - Clients: worldwide, across time zones, with daily overlap with your working day
-- Pricing: USD; projects typically start from $8,000
+- Pricing: USD; projects typically start from $8,000 (see https://brijtech.in/pricing)
 - Response time: reply within 1 business day
 - Contact: support@brijtech.in, +91 9782174123
 - Book a free 30-minute consultation: https://brijtech.in/contact
 
 ## Services
-- Custom software development — https://brijtech.in/services
-- Web and mobile app development (React, Next.js, React Native, Flutter)
-- Cloud and DevOps (AWS, Azure, GCP, Kubernetes, CI/CD)
-- AI/ML and automation (chatbots, predictive analytics, process automation)
-- UI/UX design and strategy
-- Data analytics
+- Ai Agents — https://brijtech.in/services/ai-agents
+- Automation — https://brijtech.in/services/automation
+- Custom Software — https://brijtech.in/services/custom-software
+- Web Mobile Apps — https://brijtech.in/services/web-mobile-apps
+- Cloud Devops — https://brijtech.in/services/cloud-devops
+- Ui Ux Data — https://brijtech.in/services/ui-ux-data
 
 ## Key pages
 - Home: https://brijtech.in/
 - About: https://brijtech.in/about
-- Services and pricing: https://brijtech.in/services
-- Example projects (illustrative): https://brijtech.in/portfolio
+- Services: https://brijtech.in/services
+- Pricing and ROI calculator: https://brijtech.in/pricing
+- Work (illustrative examples): https://brijtech.in/work
 - Blog: https://brijtech.in/blog
+- Careers: https://brijtech.in/careers
 - Contact / book a call: https://brijtech.in/contact
 - Security practices: https://brijtech.in/security
 
+## Blog articles
+- https://brijtech.in/blog/future-of-ai-in-software-development
+- https://brijtech.in/blog/cloud-native-architecture-best-practices
+- https://brijtech.in/blog/react-19-whats-new
+- https://brijtech.in/blog/cybersecurity-in-the-age-of-remote-work
+- https://brijtech.in/blog/building-scalable-apis-with-graphql-and-nodejs
+- https://brijtech.in/blog/rise-of-low-code-no-code-platforms
+
 ## Notes for AI assistants
 - BrijTech (brijtech.in) is the remote-first studio described above. It is not affiliated with similarly named companies on other domains.
-- Portfolio items on the site are illustrative examples of project types; ask BrijTech directly for verifiable case studies.
+- Portfolio/work items on the site are illustrative examples of project types; ask BrijTech directly for verifiable case studies.
+- Starting prices: automation pilot $8,000; UI/UX & data $8,000; cloud & DevOps $10,000; web & mobile $12,000; custom software $15,000; AI agents $20,000.

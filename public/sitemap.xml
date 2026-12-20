@@ -7,27 +7,105 @@
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
+    <loc>https://brijtech.in/services</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://brijtech.in/services/ai-agents</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://brijtech.in/services/automation</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://brijtech.in/services/custom-software</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://brijtech.in/services/web-mobile-apps</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://brijtech.in/services/cloud-devops</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://brijtech.in/services/ui-ux-data</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://brijtech.in/pricing</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://brijtech.in/work</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
     <loc>https://brijtech.in/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://brijtech.in/services</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://brijtech.in/portfolio</loc>
-    <changefreq>monthly</changefreq>
+    <loc>https://brijtech.in/blog</loc>
+    <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
-    <loc>https://brijtech.in/blog</loc>
+    <loc>https://brijtech.in/blog/future-of-ai-in-software-development</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.65</priority>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://brijtech.in/blog/cloud-native-architecture-best-practices</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://brijtech.in/blog/react-19-whats-new</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://brijtech.in/blog/cybersecurity-in-the-age-of-remote-work</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://brijtech.in/blog/building-scalable-apis-with-graphql-and-nodejs</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://brijtech.in/blog/rise-of-low-code-no-code-platforms</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
@@ -67,5 +145,3 @@
     <lastmod>2026-12-20</lastmod>
   </url>
 </urlset>
-
-

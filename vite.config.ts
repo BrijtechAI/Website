@@ -2,11 +2,12 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'node:path';
 
-// Production: relative `./` so CSS/JS load on both github.io/Website and custom-domain root.
-// React basename is set at runtime in `getRouterBasename()` for `/Website` vs `/`.
+// Production: absolute `/` base — nested routes (/services/ai-agents,
+// /blog/<slug>) must load assets on direct visit/refresh on the custom
+// domain root. Relative `./` broke asset URLs below the first path level.
 // https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
-  base: mode === 'production' ? './' : '/',
+export default defineConfig(() => ({
+  base: '/',
   plugins: [react()],
   resolve: { alias: { '@': path.resolve(__dirname, './src') } },
   optimizeDeps: {
