@@ -185,7 +185,7 @@ const Chatbot: React.FC = () => {
         onClick={() => (isOpen ? setIsOpen(false) : openChat())}
         aria-label={isOpen ? 'Close BrijTech assistant' : 'Open BrijTech assistant'}
         aria-expanded={isOpen}
-        className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center border border-ink bg-ink shadow-[6px_6px_0_0_#ff6a13] transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal md:bottom-6 md:right-6 md:h-16 md:w-16"
+        className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full border border-ink bg-ink shadow-[6px_6px_0_0_#ff6a13] transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal md:bottom-6 md:right-6 md:h-16 md:w-16"
         whileTap={{ scale: 0.95 }}
       >
         {isOpen ? <X className="h-6 w-6 text-paper" /> : <LogoMark variant="paper" size={32} animate="idle" />}
@@ -215,7 +215,7 @@ const Chatbot: React.FC = () => {
           >
             <header className="flex items-center justify-between bg-ink px-4 py-3 text-paper">
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center border border-paper/25 p-1">
+                <span className="flex h-10 w-10 items-center justify-center p-1">
                   <LogoMark variant="paper" size={26} animate="idle" />
                 </span>
                 <span>
@@ -255,8 +255,8 @@ const Chatbot: React.FC = () => {
                   </div>
                 ) : (
                   <div key={message.id} className="flex items-start gap-2.5">
-                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center bg-ink p-1">
-                      <LogoMark variant="paper" size={18} />
+                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center p-0.5">
+                      <LogoMark variant="ink" size={20} />
                     </span>
                     <div className="max-w-[85%]">
                       <p className="whitespace-pre-wrap border border-ink/15 bg-white px-3.5 py-2.5 text-sm leading-relaxed text-ink">
@@ -284,8 +284,8 @@ const Chatbot: React.FC = () => {
 
               {isTyping && (
                 <div className="flex items-start gap-2.5" aria-label="Assistant is typing">
-                  <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center bg-ink p-1">
-                    <LogoMark variant="paper" size={18} animate="idle" />
+                  <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center p-0.5">
+                    <LogoMark variant="ink" size={20} animate="idle" />
                   </span>
                   <span className="flex items-center gap-1 border border-ink/15 bg-white px-3.5 py-3">
                     {[0, 1, 2].map((i) => (

@@ -1,7 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#111111"/>
-  <rect x="11" y="7" width="9" height="50" fill="#f7f7f5"/>
-  <circle cx="34" cy="19" r="11" fill="none" stroke="#f7f7f5" stroke-width="9" stroke-dasharray="13 7" transform="rotate(-18 34 19)"/>
-  <path d="M41.8 11.2 A11 11 0 0 1 44.8 21.3" fill="none" stroke="#ff6a13" stroke-width="9"/>
-  <circle cx="36" cy="43.5" r="12.5" fill="none" stroke="#f7f7f5" stroke-width="9" stroke-dasharray="15 7.5" transform="rotate(14 36 43.5)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 0 56 64">
+  <title>brijtech.</title>
+  <style>
+    .main { stroke: #111111; fill: #111111; }
+    circle.main, path.main { fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .main { stroke: #f7f7f5; fill: #f7f7f5; }
+      circle.main, path.main { fill: none; }
+    }
+  </style>
+  <rect class="main" x="9" y="5" width="9" height="54"/>
+  <circle class="main" cx="35" cy="18" r="12" stroke-width="8.5" stroke-dasharray="14 7" transform="rotate(-18 35 18)"/>
+  <path d="M43.4 9.2 A12 12 0 0 1 46.8 20.6" fill="none" stroke="#ff6a13" stroke-width="8.5"/>
+  <circle class="main" cx="37" cy="44" r="13.5" stroke-width="8.5" stroke-dasharray="16 8" transform="rotate(14 37 44)"/>
 </svg>
