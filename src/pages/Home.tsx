@@ -9,7 +9,7 @@ import NeonScriptPartners from '@/components/ui/neon-script-partners';
 import Contact from '../components/Contact/Contact';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-const ROTATE = ['AI agents', 'automation', 'products', 'software'];
+const ROTATE = ['AI agents', 'automations', 'products', 'systems'];
 const MARQUEE = ['AI Agents', 'Lead Follow-up', 'Support Copilots', 'Document Processing', 'WhatsApp + CRM', 'Custom Software', 'Web & Mobile', 'Cloud & DevOps'];
 
 function Kicker({ n, children, dark = false }: { n: string; children: React.ReactNode; dark?: boolean }) {
