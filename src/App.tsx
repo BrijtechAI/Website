@@ -29,6 +29,7 @@ const Work = lazy(() => import('./pages/Work'));
 const CaseStudy = lazy(() => import('./pages/CaseStudy'));
 const Showcase = lazy(() => import('./pages/Showcase'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+const Landing = lazy(() => import('./pages/Landing'));
 
 function AnalyticsTracker() {
   const { pathname, hash } = useLocation();
@@ -99,6 +100,8 @@ function App() {
                 <Route path="/pricing" element={<Pricing />} />
                 <Route path="/blog" element={<Blog />} />
                 <Route path="/blog/:slug" element={<BlogArticle />} />
+                <Route path="/industries/:slug" element={<Landing kind="industry" />} />
+                <Route path="/compare/:slug" element={<Landing kind="compare" />} />
                 <Route path="/careers" element={<Careers />} />
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/privacy" element={<PrivacyPolicy />} />

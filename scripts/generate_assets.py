@@ -52,6 +52,17 @@ def parse_posts():
     return out
 
 
+def parse_landing():
+    text = (ROOT / "src/data/landing.ts").read_text()
+    out = []
+    for m in re.finditer(
+        r'kind: "(industry|compare)", slug: "([^"]+)", title: "([^"]+)", serif: "([^"]+)"',
+        text,
+    ):
+        out.append({"kind": m.group(1), "slug": m.group(2), "title": m.group(3), "serif": m.group(4)})
+    return out
+
+
 def draw_mark(d, x, y, scale, color=INK):
     """Aperture B mark from public/favicon.svg, 64 unit tall coordinate space."""
     s = scale
@@ -192,9 +203,11 @@ def main():
     services = parse_services()
     posts = parse_posts()
     cases = parse_cases()
+    landing = parse_landing()
     assert len(services) == 6, services
-    assert len(posts) == 6, posts
+    assert len(posts) == 8, posts
     assert len(cases) == 3, cases
+    assert len(landing) == 7, landing
     pages = [
         ("home", "AI first development studio", "WE BUILD AI AGENTS", "that do the work."),
         ("about", "About BrijTech", "ONE TEAM", "working worldwide."),
@@ -223,6 +236,10 @@ def main():
         og_image(ROOT / f"public/og/case-{c['slug']}.png",
                  "Illustrative case study, sample scenario", c["title"], "")
 
+    for l in landing:
+        og_image(ROOT / f"public/og/{l['kind']}-{l['slug']}.png",
+                 "Industry, BrijTech" if l["kind"] == "industry" else "Comparison, BrijTech",
+                 l["title"].upper(), l["serif"])
     # RSS feed
     def esc(s):
         return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
@@ -317,7 +334,7 @@ def main():
         pages_img.append(img)
     pages_img[0].save(ROOT / "public/automation-audit-checklist.pdf",
                       save_all=True, append_images=pages_img[1:], resolution=150.0)
-    print(f"Brand assets, OG images: {len(pages) + len(services) + len(posts) + len(cases)}, "
+    print(f"Brand assets, OG images: {len(pages) + len(services) + len(posts) + len(cases) + len(landing)}, "
           f"RSS items: {len(posts)}, checklist PDF written")
 
 

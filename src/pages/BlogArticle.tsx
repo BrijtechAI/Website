@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { POSTS } from '../data/posts';
 import { Breadcrumb, CtaBand, Kicker } from '../components/ui/page-hero';
 import ReadingProgress from '../components/ui/reading-progress';
+import FaqAccordion from '../components/ui/faq-accordion';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -99,6 +100,23 @@ const BlogArticle: React.FC = () => {
                 ))}
               </section>
             ))}
+
+
+            {post.faqs && (
+              <section className="mt-16">
+                <h2 className="font-display text-3xl font-extrabold tracking-tight md:text-4xl">Frequently asked questions</h2>
+                <div className="mt-8"><FaqAccordion faqs={post.faqs} idPrefix={`blog-${post.slug}`} /></div>
+              </section>
+            )}
+            {post.links && (
+              <nav aria-label="Related pages" className="mt-12 flex flex-wrap gap-3">
+                {post.links.map((l) => (
+                  <Link key={l.to} to={l.to} className="border border-ink/25 px-4 py-2.5 font-kicker text-[12px] uppercase tracking-[0.12em] hover:bg-ink hover:text-paper">
+                    {l.label}
+                  </Link>
+                ))}
+              </nav>
+            )}
 
             <div className="grain grain-dark relative mt-16 overflow-hidden bg-ink px-6 py-9 text-paper md:px-9">
               <div className="relative z-10">

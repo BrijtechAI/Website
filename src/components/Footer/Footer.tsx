@@ -9,6 +9,7 @@ import { COMPANY, LINKEDIN_URL, WHATSAPP_URL } from '../../data/company';
 const COLS: [string, [string, string][]][] = [
   ['Studio', [['About', '/about'], ['Showcase', '/showcase'], ['Work', '/work'], ['Pricing', '/pricing'], ['Blog', '/blog'], ['Careers', '/careers']]],
   ['Services', [['AI Agents', '/services/ai-agents'], ['Automation', '/services/automation'], ['Custom Software', '/services/custom-software'], ['Web & Mobile', '/services/web-mobile-apps'], ['Cloud & DevOps', '/services/cloud-devops'], ['UI/UX & Data', '/services/ui-ux-data']]],
+  ['Industries', [['SaaS', '/industries/saas'], ['Agencies', '/industries/agencies'], ['Real Estate', '/industries/real-estate'], ['Accounting', '/industries/accounting'], ['Ecommerce', '/industries/ecommerce'], ['Agent vs Chatbot', '/compare/ai-agent-vs-chatbot'], ['Agent vs Zapier', '/compare/custom-agent-vs-zapier']]],
   ['Legal', [['Privacy', '/privacy'], ['Terms', '/terms'], ['Cookies', '/cookies'], ['Security', '/security']]],
 ];
 const SOCIALS: [string, string][] = [
@@ -35,7 +36,7 @@ const Footer: React.FC = () => {
       </Link>
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 pt-16 md:px-10 md:pt-24">
         <div className="grid gap-12 border-b border-paper/15 pb-14 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-3">
             <Logo variant="paper" size={38} animate="hover" />
             <p className="mt-6 font-kicker text-[11px] uppercase tracking-[0.2em] text-signal">AI first development studio</p>
             <p className="mt-5 max-w-md font-display text-3xl font-bold leading-[1.05] tracking-tight">

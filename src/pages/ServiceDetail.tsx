@@ -67,6 +67,17 @@ const ServiceDetail: React.FC = () => {
         </div>
       </section>
 
+
+      <section className="border-b border-ink/15 bg-paper px-5 py-10 md:px-10" aria-label="Summary">
+        <div className="mx-auto grid max-w-[1440px] gap-6 md:grid-cols-12">
+          <p className="font-kicker text-[11px] uppercase tracking-[0.2em] text-signal md:col-span-2">In short</p>
+          <p className="text-lg leading-relaxed text-ink/80 md:col-span-10">
+            {s.short} Timeline: {s.timeline}. {s.scopeLabel}, fixed scope and quoted in writing.
+            Human approval is built in where it matters, and every step is logged.
+          </p>
+        </div>
+      </section>
+
       <section className="bg-paper px-5 py-16 md:px-10 md:py-24">
         <div className="mx-auto max-w-[1440px]">
           <Kicker n="01">What we build</Kicker>

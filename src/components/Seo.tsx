@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { SERVICES } from '../data/services';
 import { POSTS } from '../data/posts';
 import { CASE_STUDIES } from '../data/caseStudies';
+import { LANDING_PAGES } from '../data/landing';
 
 const SITE = 'https://brijtech.in';
 
@@ -133,7 +134,10 @@ export default function Seo() {
     const service = SERVICES.find((s) => pathname === `/services/${s.slug}`);
     const post = POSTS.find((p) => pathname === `/blog/${p.slug}`);
     const study = CASE_STUDIES.find((c) => pathname === `/work/${c.slug}`);
-    const route = service
+    const landing = LANDING_PAGES.find((l) => pathname === `/${l.kind === 'industry' ? 'industries' : 'compare'}/${l.slug}`);
+    const route = landing
+      ? { title: landing.seoTitle, description: landing.seoDescription }
+      : service
       ? { title: service.seoTitle, description: service.seoDescription }
       : study
         ? { title: `${study.title} · Sample Case Study | BrijTech`, description: study.description }
@@ -151,7 +155,9 @@ export default function Seo() {
     setMeta('meta[property="og:description"]', 'content', route.description);
     setMeta('meta[property="og:url"]', 'content', url);
     setMeta('meta[property="og:type"]', 'content', post ? 'article' : 'website');
-    const ogImage = study
+    const ogImage = landing
+      ? `${SITE}/og/${landing.kind}-${landing.slug}.png`
+      : study
       ? `${SITE}/og/case-${study.slug}.png`
       : service
       ? `${SITE}/og/service-${service.slug}.png`
@@ -167,11 +173,36 @@ export default function Seo() {
       pathname === '/contact' ? faqLd(CONTACT_FAQ)
         : pathname === '/' ? faqLd(HOME_FAQ)
           : pathname === '/pricing' ? faqLd(PRICING_FAQ)
-            : service ? faqLd(service.faqs)
+            : landing ? faqLd(landing.faqs)
+              : service ? faqLd(service.faqs)
+                : post?.faqs ? faqLd(post.faqs)
               : null);
 
     setJsonLd('page-jsonld',
-      service
+      landing
+        ? {
+            '@context': 'https://schema.org',
+            '@graph': [
+              {
+                '@type': landing.kind === 'industry' ? 'Service' : 'WebPage',
+                name: landing.title,
+                description: landing.seoDescription,
+                url,
+                ...(landing.kind === 'industry'
+                  ? { provider: { '@type': 'Organization', name: 'BrijTech', url: SITE }, areaServed: 'Worldwide' }
+                  : {}),
+              },
+              {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                  { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+                  { '@type': 'ListItem', position: 2, name: landing.kind === 'industry' ? 'Industries' : 'Compare', item: SITE + (landing.kind === 'industry' ? '/industries' : '/compare') },
+                  { '@type': 'ListItem', position: 3, name: landing.title, item: url },
+                ],
+              },
+            ],
+          }
+        : service
         ? {
             '@context': 'https://schema.org',
             '@graph': [

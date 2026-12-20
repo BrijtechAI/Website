@@ -32,14 +32,23 @@ const caseStudies = [...caseText.matchAll(
   /slug: '([^']+)',\s+title: '([^']+)',\s+sector: '([^']+)',.*?summary:\s+'([^']+)',\s+description:\s+'([^']+)'/gs,
 )].map((m) => ({ slug: m[1], title: m[2], sector: m[3], summary: m[4], description: m[5] }));
 
-if (services.length !== 6 || posts.length !== 6 || caseStudies.length !== 3) {
-  throw new Error(`Prerender data parse failed: ${services.length} services, ${posts.length} posts, ${caseStudies.length} case studies`);
+const landingText = readFileSync(join(root, 'src/data/landing.ts'), 'utf8');
+const landing = [...landingText.matchAll(
+  /kind: "(industry|compare)", slug: "([^"]+)", title: "([^"]+)", serif: "([^"]+)",\s+answer: "([^"]+)",\s+seoTitle: "([^"]+)",\s+seoDescription: "([^"]+)"/g,
+)].map((m) => ({ kind: m[1], slug: m[2], title: m[3], serif: m[4], answer: m[5], seoTitle: m[6], seoDescription: m[7] }));
+
+if (services.length !== 6 || posts.length !== 8 || caseStudies.length !== 3 || landing.length !== 7) {
+  throw new Error(`Prerender data parse failed: ${services.length} services, ${posts.length} posts, ${caseStudies.length} case studies, ${landing.length} landing`);
 }
 
 const NAV = [
   ['Home', '/'], ['Services', '/services'], ['Showcase', '/showcase'],
   ['Work', '/work'], ['Pricing', '/pricing'], ['Blog', '/blog'],
   ['About', '/about'], ['Careers', '/careers'], ['Contact', '/contact'],
+  ['SaaS', '/industries/saas'], ['Agencies', '/industries/agencies'],
+  ['Real Estate', '/industries/real-estate'], ['Accounting', '/industries/accounting'],
+  ['Ecommerce', '/industries/ecommerce'], ['Agent vs Chatbot', '/compare/ai-agent-vs-chatbot'],
+  ['Agent vs Zapier', '/compare/custom-agent-vs-zapier'],
 ];
 
 const ROUTES = [
@@ -106,6 +115,22 @@ const ROUTES = [
       provider: { '@type': 'Organization', name: 'BrijTech', url: SITE },
       areaServed: 'Worldwide',
       offers: { '@type': 'Offer', priceCurrency: 'USD', description: s.scopeLabel },
+    },
+  })),
+  ...landing.map((l) => ({
+    path: `/${l.kind === 'industry' ? 'industries' : 'compare'}/${l.slug}`,
+    og: `${l.kind}-${l.slug}`,
+    title: l.seoTitle, description: l.seoDescription,
+    h1: `${l.title}, ${l.serif}`,
+    body: l.answer,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': l.kind === 'industry' ? 'Service' : 'WebPage',
+      name: l.title, description: l.seoDescription,
+      url: `${SITE}/${l.kind === 'industry' ? 'industries' : 'compare'}/${l.slug}`,
+      ...(l.kind === 'industry'
+        ? { provider: { '@type': 'Organization', name: 'BrijTech', url: SITE }, areaServed: 'Worldwide' }
+        : {}),
     },
   })),
   ...caseStudies.map((c) => ({

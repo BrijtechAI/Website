@@ -25,6 +25,8 @@ export type BlogPost = {
   author: string;
   featured: boolean;
   sections: BlogPostSection[];
+  faqs?: { q: string; a: string }[];
+  links?: { label: string; to: string }[];
 };
 
 export const POST_CATEGORIES: Array<'All' | BlogPostCategory> = [
@@ -39,6 +41,95 @@ export const POST_CATEGORIES: Array<'All' | BlogPostCategory> = [
 
 export const POSTS: BlogPost[] = [
   {
+    slug: "ai-agent-for-lead-follow-up",
+    title: "AI Agent for Lead Follow Up: How It Works, Step by Step",
+    excerpt: "A lead follow up agent qualifies new enquiries, updates your CRM, drafts the reply and offers meeting slots in minutes, with a human approving the send. Here is the workflow, the guardrails and how to pilot it.",
+    category: "AI/ML",
+    tags: ["AI Agents", "Lead Follow Up", "CRM", "Automation"],
+    date: "2026-12-21",
+    readTime: "6 min read",
+    author: "BrijTech Team",
+    featured: true,
+    sections: [
+      { heading: "The short answer", paragraphs: [
+        "A lead follow up agent watches for a new enquiry, enriches it, checks your CRM for history, drafts a reply in your tone, proposes meeting slots and, after human approval, sends it and books the call. The point is not the message. The point is that the whole chain happens in minutes, every time, including evenings and weekends, with a log of every step.",
+        "Most teams lose deals in the gap between a lead arriving and the first useful reply. A lead that lands at 9:02 and hears back the next day has usually already spoken to a competitor. An agent closes that gap without asking your team to live in the inbox.",
+      ]},
+      { heading: "The workflow, step by step", paragraphs: [
+        "First, a trigger: a form submission, an email, a chat message or a portal enquiry. The agent reads it and extracts who they are, what they asked and how urgent it sounds. Second, enrichment and CRM lookup: company details are added, existing records and past conversations are checked, and duplicates are avoided. Third, qualification against rules you define, such as company size, budget signals or service fit, with a score and the reasons attached.",
+        "Fourth, the draft. The agent writes a reply using your tone, your answers to common questions and the specifics of the enquiry, then proposes real meeting slots from the calendar. Fifth, approval. A person sees the draft with the qualification summary and approves, edits or rejects in seconds. Sixth, send and book: the reply goes out, the meeting is created, the CRM is updated and a reminder is scheduled. If the lead goes quiet, a polite follow up sequence runs on the schedule you set.",
+      ]},
+      { heading: "Guardrails that make it safe", paragraphs: [
+        "Human approval on anything customer facing is the starting point, not an optional extra. As the logs prove the agent reliable on routine cases, you can relax approval for low risk steps and keep it for pricing, promises and sensitive topics. Every action is logged: what triggered it, what data it read, what it drafted, who approved and what was sent. That audit trail is what separates an agent you can trust from a demo you cannot.",
+        "Data boundaries matter just as much. The agent works inside your accounts, reads only the records it needs, and your customer data is not used to train someone else model. Exceptions, such as an angry reply or an unusual request, are routed to a named person instead of being answered by template.",
+      ]},
+      { heading: "What you need before you start", paragraphs: [
+        "Three things: a CRM or at least a structured list the agent can update, examples of good replies your team already sends, and agreement on what a qualified lead looks like. If qualification rules live only in one person head, the first job is writing them down. That exercise alone usually improves follow up before any software ships.",
+        "You do not need to replace your tools. The agent connects to the CRM, inbox and calendar you already use. If a tool has no API, browser based steps can bridge the gap, with the same approval and logging.",
+      ]},
+      { heading: "How to pilot it in two weeks", paragraphs: [
+        "Scope one lead source and one reply path. Week one maps the workflow, connects the tools and builds the agent against real past enquiries. Week two runs it live with approval on every send, tunes tone and thresholds, and measures reply time and booked calls against your manual baseline. At the end you have evidence, not a promise: either it earns expansion to more sources, or it stops.",
+        "Pricing is fixed scope and quoted in writing after a free audit of the workflow, so you know the number before the build starts. The audit itself is useful either way, because it shows exactly where follow up leaks today.",
+      ]},
+    ],
+    faqs: [
+      { q: "Will the agent reply without approval?", a: "Only where you explicitly allow it. We start with human approval on every customer facing send, then relax routine steps as the logs earn trust." },
+      { q: "Which CRMs does it work with?", a: "The agent connects to the CRM, inbox and calendar you already use through their APIs where available. The audit confirms the exact integration path before quoting." },
+      { q: "How fast can a lead follow up agent be live?", a: "A single lead source is typically a two week pilot: map and build in week one, live with approval and tuning in week two." },
+    ],
+    links: [
+      { label: "AI Agents service", to: "/services/ai-agents" },
+      { label: "Automation service", to: "/services/automation" },
+      { label: "Live agent demos", to: "/showcase" },
+      { label: "AI agents for SaaS", to: "/industries/saas" },
+    ],
+  },
+  {
+    slug: "invoice-automation-with-ai-agents",
+    title: "Invoice Automation With AI Agents: From Inbox to Ledger",
+    excerpt: "Invoice automation reads PDFs and email attachments, extracts and checks the fields, matches suppliers and prepares entries for human approval. Here is how the workflow runs and where the exceptions go.",
+    category: "AI/ML",
+    tags: ["Invoice Automation", "Document Processing", "AI Agents", "Accounting"],
+    date: "2026-12-20",
+    readTime: "6 min read",
+    author: "BrijTech Team",
+    featured: false,
+    sections: [
+      { heading: "The short answer", paragraphs: [
+        "Invoice automation with an AI agent takes invoices wherever they arrive, email, uploads or portals, reads the fields, checks them against supplier records and purchase orders, codes the entry and prepares it for a person to approve. Exceptions, such as a price change or a missing tax number, are routed to a human with the reason attached instead of failing silently.",
+        "The saving is not just typing time. It is month end without the chase: every invoice is captured when it arrives, its status is visible, and the ledger is never waiting on a folder of unread PDFs.",
+      ]},
+      { heading: "The workflow, step by step", paragraphs: [
+        "Capture comes first. The agent monitors the accounts inbox and upload folders, saves each document and records where it came from. Extraction follows: supplier, invoice number, dates, line items, tax and totals are read from the PDF or image, including scanned documents. Then validation: totals are recomputed, tax treatment is checked against your rules, duplicates are detected and the supplier is matched to your records.",
+        "Next, coding and matching. The entry is categorised using your chart of accounts and past entries for that supplier, and matched to a purchase order or goods receipt where you use them. Finally, approval. A person sees the prepared entry beside the original document, with any flags highlighted, and approves, corrects or rejects. Approved entries post to your accounting system, and the document is filed with the audit trail.",
+      ]},
+      { heading: "Exceptions are the design, not an afterthought", paragraphs: [
+        "Real invoices are messy. Prices change without notice, totals do not add up, bank details differ from last time, and the same invoice gets sent twice. A rules only tool either posts these anyway or stops the queue. An agent workflow treats exceptions as a first class path: each one is routed to a named person with context, and the resolution teaches the system what to do next time.",
+        "Bank detail changes deserve special care because they are a classic fraud pattern. The workflow flags any change against supplier history and requires explicit human confirmation before payment details are updated. That single check is worth more than the typing it saves.",
+      ]},
+      { heading: "What you need before you start", paragraphs: [
+        "A sample of real invoices, including the messy ones, your chart of accounts and coding rules, and clarity on who approves what. If suppliers send invoices to five different inboxes, consolidating to one capture point is a quick win before any build. Your accounting system stays in place; the agent prepares entries for it rather than replacing it.",
+        "Volume decides the shape of the pilot. A few hundred invoices a month is a clean first scope. Thousands a month with multiple entities is phased, starting with the highest volume supplier group.",
+      ]},
+      { heading: "How to pilot it", paragraphs: [
+        "Pick one invoice stream and run the agent in parallel with your current process for two weeks. It prepares every entry, your team approves, and you compare accuracy, exception rates and time per invoice against the manual baseline. The pilot is fixed scope and quoted in writing after a free audit of the workflow.",
+        "If the numbers hold, expand to more suppliers, add the document chasing workflow for missing paperwork, and only then consider relaxing approval for low value, repeat invoices from trusted suppliers.",
+      ]},
+    ],
+    faqs: [
+      { q: "Does the agent post entries without review?", a: "No. It prepares and flags; a person approves posting. Relaxing approval for low risk repeat invoices is a later decision, based on the logs." },
+      { q: "Can it read scanned invoices and photos?", a: "Yes. Extraction handles PDFs, scans and images, and low confidence fields are flagged for human check rather than guessed." },
+      { q: "Does it replace our accounting software?", a: "No. It feeds your existing system with prepared, checked entries and keeps the source documents filed with an audit trail." },
+    ],
+    links: [
+      { label: "Automation service", to: "/services/automation" },
+      { label: "AI agents for accounting", to: "/industries/accounting" },
+      { label: "Invoice automation sample", to: "/work/invoice-document-automation" },
+      { label: "Live agent demos", to: "/showcase" },
+    ],
+  },
+
+  {
     slug: "future-of-ai-in-software-development",
     title: "The Future of AI in Software Development",
     excerpt: "Exploring how artificial intelligence is revolutionizing the way we build and deploy software applications.",
@@ -47,7 +138,7 @@ export const POSTS: BlogPost[] = [
     date: "2025-01-15",
     readTime: "5 min read",
     author: "BrijTech Team",
-    featured: true,
+    featured: false,
     sections: [
       {
         heading: "Where AI already helps, day to day",

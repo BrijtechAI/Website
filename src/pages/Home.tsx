@@ -45,6 +45,39 @@ function Kicker({ n, children, dark = false }: { n: string; children: React.Reac
   );
 }
 
+
+/* Defer heavy decorative mounts (canvas / Three.js) until idle or near
+   viewport, so they stay out of the initial load and LCP path. */
+function useIdleMount() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const w = window as unknown as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(() => setReady(true), { timeout: 2000 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const id = window.setTimeout(() => setReady(true), 600);
+    return () => window.clearTimeout(id);
+  }, []);
+  return ready;
+}
+
+function useNearViewport<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || near) return;
+    const io = new IntersectionObserver(
+      (entries) => { if (entries.some((e) => e.isIntersecting)) setNear(true); },
+      { rootMargin: '600px 0px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [near]);
+  return { ref, near };
+}
+
 /* ---------- Agent console ---------- */
 const CONSOLE_STEPS = [
   ['task', 'New lead from website, qualify and follow up'],
@@ -98,6 +131,7 @@ function AgentConsole() {
 
 /* ---------- Hero ---------- */
 function Hero() {
+  const idle = useIdleMount();
   const reduce = useReducedMotion();
   const [word, setWord] = useState(0);
   const ref = useRef<HTMLElement>(null);
@@ -113,9 +147,11 @@ function Hero() {
   }, [reduce]);
   return (
     <section ref={ref} className="grain relative overflow-hidden bg-paper">
-      <Suspense fallback={null}>
-        <HeroCanvas className="pointer-events-none absolute inset-0 h-full w-full opacity-80" />
-      </Suspense>
+      {idle && (
+        <Suspense fallback={null}>
+          <HeroCanvas className="pointer-events-none absolute inset-0 h-full w-full opacity-80" />
+        </Suspense>
+      )}
       <motion.div style={{ y, opacity }} className="relative z-10 mx-auto max-w-[1440px] px-5 pb-14 pt-10 md:px-10 md:pb-20 md:pt-16">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/15 pb-5">
           <Kicker n="●">AI first development studio, working worldwide</Kicker>
@@ -255,15 +291,17 @@ function Manifesto() {
 
 /* ---------- The agent layer (Three.js) ---------- */
 function AgentLayer() {
-  const ref = useRef<HTMLElement>(null);
+  const { ref, near } = useNearViewport<HTMLElement>();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const copyY = useTransform(scrollYProgress, [0, 1], [50, -50]);
   return (
     <section ref={ref} className="grain grain-dark relative overflow-hidden bg-ink text-paper">
       <div className="pointer-events-none absolute inset-y-0 right-0 w-full opacity-45 md:w-[62%] md:opacity-100" aria-hidden>
-        <Suspense fallback={null}>
-          <AgentSphere progress={scrollYProgress} className="h-full w-full" />
-        </Suspense>
+        {near && (
+          <Suspense fallback={null}>
+            <AgentSphere progress={scrollYProgress} className="h-full w-full" />
+          </Suspense>
+        )}
       </div>
       <div className="relative z-10 mx-auto flex min-h-[92vh] max-w-[1440px] flex-col justify-center px-5 py-24 md:px-10">
         <motion.div style={{ y: copyY }} className="max-w-xl">
