@@ -7,11 +7,11 @@ import { Link } from 'react-router-dom';
  *  edition, no stock imagery): vertical console-style strips that expand
  *  on hover/click/tap. Mobile: tap to expand, one open at a time. */
 const PANELS = [
-  { n: '01', title: 'AI Agents', serif: 'that act', dark: true, body: 'Lead follow up, support copilots and ops agents with human approval and full audit logs.', log: '$ agent deploy --approval human', price: 'From $20,000' },
-  { n: '02', title: 'Automation', serif: 'end to end', dark: false, body: 'WhatsApp, CRM, billing and internal tools wired into workflows that run themselves.', log: '$ workflow map --pilot fixed scope', price: 'Pilot from $8,000' },
-  { n: '03', title: 'Custom Software', serif: 'built to last', dark: false, body: 'Platforms and portals in React, Node and Python, boring reliability, sharp UX.', log: '$ platform ship --ci green', price: 'From $15,000' },
-  { n: '04', title: 'Web & Mobile', serif: 'people keep', dark: true, body: 'Next.js web apps and React Native / Flutter apps, designed and shipped by one team.', log: '$ app publish --stores both', price: 'From $12,000' },
-  { n: '05', title: 'Cloud & Data', serif: 'without drama', dark: false, body: 'AWS/Azure/GCP, Kubernetes, CI/CD, plus dashboards that turn data into decisions.', log: '$ infra apply --cost readable', price: 'From $10,000' },
+  { n: '01', title: 'AI Agents', serif: 'that act', dark: true, body: 'Lead follow up, support copilots and ops agents with human approval and full audit logs.', log: '$ agent deploy --approval human', price: 'Quoted after free audit' },
+  { n: '02', title: 'Automation', serif: 'end to end', dark: false, body: 'WhatsApp, CRM, billing and internal tools wired into workflows that run themselves.', log: '$ workflow map --pilot fixed scope', price: 'Quoted after free audit' },
+  { n: '03', title: 'Custom Software', serif: 'built to last', dark: false, body: 'Platforms and portals in React, Node and Python, boring reliability, sharp UX.', log: '$ platform ship --ci green', price: 'Quoted after free audit' },
+  { n: '04', title: 'Web & Mobile', serif: 'people keep', dark: true, body: 'Next.js web apps and React Native / Flutter apps, designed and shipped by one team.', log: '$ app publish --stores both', price: 'Quoted after free audit' },
+  { n: '05', title: 'Cloud & Data', serif: 'without drama', dark: false, body: 'AWS/Azure/GCP, Kubernetes, CI/CD, plus dashboards that turn data into decisions.', log: '$ infra apply --cost readable', price: 'Quoted after free audit' },
 ] as const;
 
 export default function ExpandingAccordion() {

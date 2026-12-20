@@ -32,7 +32,7 @@ const QUICK_ACTIONS: { label: string; to?: string; external?: boolean; action?: 
 ];
 
 const TIMELINES = ['As soon as possible', '1 to 3 months', '3 to 6 months', 'Just exploring'];
-const BUDGETS = ['Under $8,000', '$8,000 to $15,000', '$15,000 to $50,000', 'Over $50,000', 'Not sure yet'];
+const BUDGETS = ['Under $2k', '$2k to $5k', '$5k to $10k', '$10k+', 'Not sure yet'];
 
 let nextId = 1;
 

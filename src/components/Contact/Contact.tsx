@@ -243,7 +243,7 @@ const Contact: React.FC = () => {
                     </>
                   )}
                 </motion.button>
-              <p className="text-sm text-muted-foreground text-center">We reply within 1 business day. Pricing is in USD; projects typically start from $8,000.</p>
+              <p className="text-sm text-muted-foreground text-center">We reply within 1 business day. Pricing is in USD, fixed scope and quoted after a free audit.</p>
                 </form>
             </div>
           </motion.div>

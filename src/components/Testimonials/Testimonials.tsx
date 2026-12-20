@@ -19,7 +19,7 @@ const steps = [
     icon: PenTool,
     title: '2. Scope & USD quote',
     description:
-      'A written scope with milestones, timeline and a clear price in USD, projects typically start from $8,000. No surprise line items later.',
+      'A written scope with milestones, timeline and a clear fixed price in USD, quoted after a free audit. No surprise line items later.',
   },
   {
     icon: Code2,

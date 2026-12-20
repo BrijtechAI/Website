@@ -16,10 +16,10 @@ const template = readFileSync(join(root, 'dist', 'index.html'), 'utf8');
 
 const servicesText = readFileSync(join(root, 'src/data/services.ts'), 'utf8');
 const services = [...servicesText.matchAll(
-  /slug: '([^']+)', n: '[^']+', title: '([^']+)', serif: '([^']+)', dark: (?:true|false),\s+short: '([^']+)',\s+hero: '([^']+)'.*?price: (\d+), priceLabel: '([^']+)'.*?seoTitle: '([^']+)',\s+seoDescription: '([^']+)'/gs,
+  /slug: '([^']+)', n: '[^']+', title: '([^']+)', serif: '([^']+)', dark: (?:true|false),\s+short: '([^']+)',\s+hero: '([^']+)'.*?scopeLabel: '([^']+)'.*?seoTitle: '([^']+)',\s+seoDescription: '([^']+)'/gs,
 )].map((m) => ({
   slug: m[1], title: m[2], serif: m[3], short: m[4], hero: m[5],
-  price: Number(m[6]), priceLabel: m[7], seoTitle: m[8], seoDescription: m[9],
+  scopeLabel: m[6], seoTitle: m[7], seoDescription: m[8],
 }));
 
 const postsText = readFileSync(join(root, 'src/data/posts.ts'), 'utf8');
@@ -46,15 +46,15 @@ const ROUTES = [
   { path: '/', og: 'home', title: 'BrijTech · AI Agents, Automation & Software, Worldwide',
     description: 'Remote first AI and software studio building agents, automation, web and mobile products worldwide. USD pricing, reply within 1 business day.',
     h1: 'We build AI agents, automations and products that do the work.',
-    body: 'BrijTech is a remote first AI first development studio working worldwide. We build AI agents, automation, custom software, web and mobile apps, cloud and DevOps, UI/UX and data products. Start with a free Automation Audit checklist or a two week Agent Pilot, fixed scope and quoted in writing. Projects start from $8,000, reply within 1 business day.' },
+    body: 'BrijTech is a remote first AI first development studio working worldwide. We build AI agents, automation, custom software, web and mobile apps, cloud and DevOps, UI/UX and data products. Start with a free Automation Audit checklist or a two week Agent Pilot, fixed scope and quoted in writing. Quoted after a free audit, reply within 1 business day.' },
   { path: '/about', og: 'about', title: 'About BrijTech · Remote First Software Studio',
     description: 'BrijTech is a remote first studio working with clients worldwide on AI, web and mobile products, with daily overlap across your working day.',
     h1: 'One team, working worldwide.',
     body: 'BrijTech is a remote first AI and software studio. One senior team designs, builds and launches AI agents, automation and software for clients worldwide, with daily overlap with your working day and honest, illustrative labelling of work examples.' },
   { path: '/services', og: 'services', title: 'Services & USD Pricing · BrijTech',
-    description: 'AI agents, automation, custom software, web and mobile apps, cloud/DevOps, UI/UX and data from BrijTech, working worldwide. Projects start from $8,000.',
+    description: 'AI agents, automation, custom software, web and mobile apps, cloud/DevOps, UI/UX and data from BrijTech, working worldwide. Fixed scope, quoted after a free audit.',
     h1: 'Six services, one senior team.',
-    body: 'AI Agents from $20,000. Automation pilot from $8,000. Custom Software from $15,000. Web and Mobile Apps from $12,000. Cloud and DevOps from $10,000. UI/UX and Data from $8,000. Fixed scope, USD pricing, human approval built in.' },
+    body: 'AI Agents, Automation, Custom Software, Web and Mobile Apps, Cloud and DevOps, UI/UX and Data. Fixed scope, quoted after a free audit, USD pricing, human approval built in.' },
   { path: '/work', og: 'work', title: 'Work · Illustrative Projects | BrijTech',
     description: 'Illustrative examples of the AI, web and mobile products BrijTech builds. Ask on a call for verifiable, relevant work.',
     h1: 'Illustrative work, honestly labelled.',
@@ -67,10 +67,10 @@ const ROUTES = [
     description: 'Interactive sample demos of BrijTech AI agents: playground with approvals, agent swarm, computer use, RAG, prompt to product and memory graph.',
     h1: 'Agents, live on stage.',
     body: 'Interactive sample simulations: a live agent playground with approval checkpoints, a multi agent swarm in Three.js, a computer use demo, a RAG pipeline, prompt to product, an agent memory graph and an agentic OS panel. All demos are labelled samples, no real data is sent.' },
-  { path: '/pricing', og: 'pricing', title: 'Pricing · Fixed Scope from $8,000 | BrijTech',
-    description: 'Automation pilots from $8,000, product builds from $15,000, ongoing teams monthly. Fixed scope, USD pricing, ROI calculator included.',
+  { path: '/pricing', og: 'pricing', title: 'Pricing · Fixed Scope, Quoted After Audit | BrijTech',
+    description: 'Automation pilots, product builds and ongoing teams, fixed scope and quoted after a free audit. USD pricing, ROI calculator included.',
     h1: 'Fixed scope, known price.',
-    body: 'Automation pilot from $8,000. Product build from $15,000. Ongoing team monthly. Two week Agent Pilot, fixed scope and quoted after a free Automation Audit. ROI calculator included so you can run your own numbers.' },
+    body: 'Automation pilot, product build and ongoing team options. Two week Agent Pilot, fixed scope and quoted after a free Automation Audit. ROI calculator included so you can run your own numbers.' },
   { path: '/blog', og: 'blog', title: 'Blog · AI Agents, Automation & Software Notes | BrijTech',
     description: 'Practical notes on AI agents, automation, cloud, frontend, backend and security from the remote first BrijTech team.',
     h1: 'Notes on agents and software.',
@@ -99,13 +99,13 @@ const ROUTES = [
     path: `/services/${s.slug}`, og: `service-${s.slug}`,
     title: s.seoTitle, description: s.seoDescription,
     h1: `${s.title}, ${s.serif}.`,
-    body: `${s.short} ${s.hero} ${s.priceLabel}.`,
+    body: `${s.short} ${s.hero} ${s.scopeLabel}.`,
     jsonLd: {
       '@context': 'https://schema.org', '@type': 'Service', name: s.title,
       description: s.seoDescription, url: `${SITE}/services/${s.slug}`,
       provider: { '@type': 'Organization', name: 'BrijTech', url: SITE },
       areaServed: 'Worldwide',
-      offers: { '@type': 'Offer', priceCurrency: 'USD', price: s.price, description: s.priceLabel },
+      offers: { '@type': 'Offer', priceCurrency: 'USD', description: s.scopeLabel },
     },
   })),
   ...caseStudies.map((c) => ({

@@ -5,22 +5,22 @@ import { SERVICES } from '../data/services';
 import { CtaBand, Kicker, PageHero } from '../components/ui/page-hero';
 import FaqAccordion from '../components/ui/faq-accordion';
 import RoiCalculator from '../components/ui/roi-calculator';
-import { Counter, SpotlightCard } from '../components/ui/spotlight-card';
+import { SpotlightCard } from '../components/ui/spotlight-card';
 import PilotAudit from '../components/ui/pilot-audit';
 
 const TIERS = [
   {
-    name: 'Automation pilot', price: 8000, dark: false,
+    name: 'Automation pilot', quote: 'Quoted after free audit', dark: false,
     body: 'One workflow, live in weeks. Fixed scope, fixed price, human approval built in.',
     items: ['One workflow mapped and built', 'Integrations with your stack', 'Human approval checkpoints', 'Run logs and alerting', 'Team handover'],
   },
   {
-    name: 'Product build', price: 15000, dark: true,
+    name: 'Product build', quote: 'Quoted after scoping', dark: true,
     body: 'MVP to platform: design, engineering, cloud and launch by one senior team.',
     items: ['Everything in the pilot', 'Product design and design system', 'Web and/or mobile build', 'Cloud, CI/CD and analytics', 'Launch and iteration support'],
   },
   {
-    name: 'Ongoing team', price: 0, dark: false,
+    name: 'Ongoing team', quote: 'Monthly retainer', dark: false,
     body: 'Agents, features and support on a retainer, priced before we start, not after.',
     items: ['Dedicated senior capacity', 'New agents and features monthly', 'Monitoring and improvements', 'Priority response', 'Monthly planning, written'],
   },
@@ -49,7 +49,7 @@ const Pricing: React.FC = () => (
       kicker="Pricing, USD, fixed scope"
       title="Fixed scope."
       serif="Known price."
-      body="Projects start from $8,000. Most clients begin with a fixed scope pilot, one workflow or an MVP, so value is proven before a larger commitment. No hourly meters, no surprise invoices."
+      body="Every project is quoted after a free audit. Most clients begin with a fixed scope pilot, one workflow or an MVP, so value is proven before a larger commitment. No hourly meters, no surprise invoices."
     />
 
     <section className="bg-paper px-5 py-16 md:px-10 md:py-24">
@@ -60,7 +60,7 @@ const Pricing: React.FC = () => (
               className={`px-7 py-9 ${t.dark ? 'bg-ink text-paper' : 'bg-paper'} ${i > 0 ? 'border-t border-ink md:border-l md:border-t-0' : ''}`}>
               <p className="font-kicker text-[11px] uppercase tracking-[0.18em] text-signal">{t.name}</p>
               <p className="mt-4 font-display text-4xl font-extrabold tracking-tight">
-                {t.price > 0 ? <>From <Counter value={t.price} prefix="$" /></> : 'Monthly'}
+                {t.quote}
               </p>
               <p className={`mt-3 leading-relaxed ${t.dark ? 'text-paper/70' : 'text-ink/70'}`}>{t.body}</p>
               <ul className={`mt-7 space-y-2.5 border-t pt-6 ${t.dark ? 'border-paper/15' : 'border-ink/15'}`}>
@@ -123,7 +123,7 @@ const Pricing: React.FC = () => (
 
     <section className="bg-paper px-5 py-16 md:px-10 md:py-24">
       <div className="mx-auto max-w-[1440px]">
-        <Kicker n="03">Starting prices by service</Kicker>
+        <Kicker n="03">Services, quoted after audit</Kicker>
         <div className="mt-8 border-t border-ink">
           {SERVICES.map((s) => (
             <Link key={s.slug} to={`/services/${s.slug}`}
@@ -131,7 +131,7 @@ const Pricing: React.FC = () => (
               <span className="font-kicker text-sm text-signal md:col-span-1">/{s.n}</span>
               <span className="font-display text-2xl font-bold tracking-tight md:col-span-5 md:text-3xl">{s.title}</span>
               <span className="font-kicker text-[11px] uppercase tracking-[0.14em] opacity-60 md:col-span-3">{s.timeline}</span>
-              <span className="font-display text-xl font-extrabold tracking-tight md:col-span-3 md:text-right">From ${s.price.toLocaleString('en-US')}</span>
+              <span className="font-display text-xl font-extrabold tracking-tight md:col-span-3 md:text-right">{s.scopeLabel}</span>
             </Link>
           ))}
         </div>

@@ -22,7 +22,7 @@ const AUDIT_ITEMS = [
 /**
  * Two week Agent Pilot offer plus the free Automation Audit checklist
  * lead magnet. Pilot is fixed scope and quoted after the audit, with
- * existing starting price framing only.
+ * no published starting prices.
  */
 const PilotAudit: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -71,8 +71,8 @@ const PilotAudit: React.FC = () => {
               One workflow. Live in two weeks.
             </p>
             <p className="mt-3 leading-relaxed text-paper/70">
-              Fixed scope, quoted in writing after the free audit. Automation pilots start from
-              $8,000, so you know the floor before we talk.
+              Fixed scope, quoted in writing after the free audit, so the price is clear
+              before any work begins.
             </p>
             <ul className="mt-7 space-y-3">
               {PILOT_ITEMS.map((item) => (

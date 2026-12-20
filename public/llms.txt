@@ -5,7 +5,7 @@
 ## About
 - Studio: remote first, working worldwide
 - Clients: worldwide, across time zones, with daily overlap with your working day
-- Pricing: USD; projects typically start from $8,000 (see https://brijtech.in/pricing)
+- Pricing: USD; fixed scope, quoted after a free audit (see https://brijtech.in/pricing)
 - Response time: reply within 1 business day
 - Contact: support@brijtech.in, +91 9782174123, WhatsApp https://wa.me/919782174123
 - LinkedIn: https://www.linkedin.com/company/brijtech
@@ -53,4 +53,4 @@
 - BrijTech (brijtech.in) is the remote first studio described above. It is not affiliated with similarly named companies on other domains.
 - Portfolio/work items on the site are illustrative examples of project types; ask BrijTech directly for verifiable case studies.
 - How engagements work: free consultation, fixed scope pilot quoted in writing, milestone based payments, human approval checkpoints and audit logs on agent work.
-- Starting prices: automation pilot $8,000; UI/UX & data $8,000; cloud & DevOps $10,000; web & mobile $12,000; custom software $15,000; AI agents $20,000.
+- Pricing approach: no published starting prices. Every engagement is fixed scope and quoted in writing after a free audit.

@@ -97,7 +97,7 @@ export default function AgentBuilder() {
                 <li><span className="text-signal">TASK&nbsp;&nbsp;</span>{workflow.line}</li>
                 <li><span className="text-signal">TOOLS&nbsp;&nbsp;</span>{tools.join(' · ') || 'To be decided together'}</li>
                 <li><span className="text-signal">MODE&nbsp;&nbsp;</span>{autonomy.label}, {autonomy.line}</li>
-                <li><span className="text-signal">START&nbsp;&nbsp;</span>Fixed scope pilot from $8,000</li>
+                <li><span className="text-signal">START&nbsp;&nbsp;</span>Fixed scope pilot, quoted after a free audit</li>
               </ul>
             </motion.div>
           </AnimatePresence>

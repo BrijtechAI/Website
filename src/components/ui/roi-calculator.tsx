@@ -13,13 +13,13 @@ export default function RoiCalculator({ compact = false }: { compact?: boolean }
   const [rate, setRate] = useState(35);
   const [share, setShare] = useState(60);
 
-  const { annual, automatable, pilotMonths } = useMemo(() => {
+  const { annual, automatable, monthly } = useMemo(() => {
     const annualCost = hours * people * rate * 52;
     const auto = Math.round(annualCost * (share / 100));
     return {
       annual: annualCost,
       automatable: auto,
-      pilotMonths: auto > 0 ? Math.max(1, Math.round((8000 / auto) * 12)) : 0,
+      monthly: Math.round(auto / 12),
     };
   }, [hours, people, rate, share]);
 
@@ -68,8 +68,8 @@ export default function RoiCalculator({ compact = false }: { compact?: boolean }
               <p className="mt-1.5 font-display text-3xl font-extrabold tracking-tight">{money(automatable)}<span className="text-base font-bold text-paper/60">/yr</span></p>
             </div>
             <div>
-              <p className="font-kicker text-[11px] uppercase tracking-[0.16em] text-signal">$8k pilot pays back in</p>
-              <p className="mt-1.5 font-display text-3xl font-extrabold tracking-tight">~{pilotMonths} mo</p>
+              <p className="font-kicker text-[11px] uppercase tracking-[0.16em] text-signal">Automatable value</p>
+              <p className="mt-1.5 font-display text-3xl font-extrabold tracking-tight">{money(monthly)}<span className="text-base font-bold text-paper/60">/mo</span></p>
             </div>
           </div>
           <Link to={`/contact?message=${encodeURIComponent(`ROI estimate: ${hours}h/week × ${people} people at $${rate}/h, about ${money(automatable)}/yr automatable. We would like to scope a pilot.`)}`}

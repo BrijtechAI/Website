@@ -5,7 +5,7 @@ import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { SERVICES, serviceBySlug } from '../data/services';
 import { Breadcrumb, CtaBand, Kicker } from '../components/ui/page-hero';
 import FaqAccordion from '../components/ui/faq-accordion';
-import { Counter, SpotlightCard } from '../components/ui/spotlight-card';
+import { SpotlightCard } from '../components/ui/spotlight-card';
 const AgentPlayground = lazy(() => import('../components/ui/agent-playground'));
 const RagPipeline = lazy(() => import('../components/ui/rag-pipeline'));
 const ComputerUseDemo = lazy(() => import('../components/ui/computer-use-demo'));
@@ -54,10 +54,10 @@ const ServiceDetail: React.FC = () => {
             <div className="mt-9 grid items-start gap-10 lg:grid-cols-12">
               <p className={`max-w-2xl text-lg leading-relaxed lg:col-span-7 ${s.dark ? 'text-paper/75' : 'text-ink/70'}`}>{s.hero}</p>
               <div className={`border px-6 py-6 lg:col-span-5 ${s.dark ? 'border-paper/25' : 'border-ink'}`}>
-                <p className="font-kicker text-[11px] uppercase tracking-[0.18em] text-signal">Starting price</p>
-                <p className="mt-2 font-display text-4xl font-extrabold tracking-tight">From <Counter value={s.price} prefix="$" /></p>
+                <p className="font-kicker text-[11px] uppercase tracking-[0.18em] text-signal">How it is priced</p>
+                <p className="mt-2 font-display text-4xl font-extrabold tracking-tight">{s.scopeLabel}</p>
                 <p className={`mt-2 font-kicker text-[12px] uppercase tracking-[0.12em] ${s.dark ? 'text-paper/60' : 'text-ink/60'}`}>{s.timeline} · USD · Fixed scope</p>
-                <Link to={`/contact?message=${encodeURIComponent(`I am interested in ${s.title} (${s.priceLabel}). `)}`}
+                <Link to={`/contact?message=${encodeURIComponent(`I am interested in ${s.title} (${s.scopeLabel}). `)}`}
                   className="group mt-6 inline-flex items-center gap-2 bg-signal px-6 py-3.5 font-kicker text-[13px] font-medium uppercase tracking-[0.12em] text-ink">
                   Start with this <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
@@ -169,7 +169,7 @@ const ServiceDetail: React.FC = () => {
             <h2 className="mt-4 font-display text-4xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-5xl">
               Before<br /><span className="font-serif font-normal normal-case italic tracking-normal text-signal">you ask.</span>
             </h2>
-            <p className="mt-5 max-w-xs text-ink/70">{s.priceLabel}. {s.timeline}. Reply within 1 business day.</p>
+            <p className="mt-5 max-w-xs text-ink/70">{s.scopeLabel}. {s.timeline}. Reply within 1 business day.</p>
           </div>
           <div className="lg:col-span-8">
             <FaqAccordion faqs={s.faqs} idPrefix={`svc-${s.slug}`} />
@@ -188,7 +188,7 @@ const ServiceDetail: React.FC = () => {
                 <span className="font-display text-3xl font-bold tracking-tight md:col-span-6">
                   {o.title} <span className="font-serif font-normal italic text-signal">{o.serif}</span>
                 </span>
-                <span className="font-kicker text-[11px] uppercase tracking-[0.14em] opacity-60 md:col-span-4">{o.priceLabel}</span>
+                <span className="font-kicker text-[11px] uppercase tracking-[0.14em] opacity-60 md:col-span-4">{o.scopeLabel}</span>
                 <ArrowRight className="hidden h-6 w-6 justify-self-end text-signal transition-transform group-hover:translate-x-1 md:col-span-1 md:block" />
               </Link>
             ))}

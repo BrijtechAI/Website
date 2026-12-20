@@ -23,12 +23,12 @@ export const SITE_FACTS = {
   phone: '+91 9782174123',
   calendly: CALENDLY,
   services: [
-    { title: 'AI Agents', to: '/services/ai-agents', price: 'from $20,000', note: 'Lead follow up, support copilots, document and ops agents with human approval and audit logs.' },
-    { title: 'Automation', to: '/services/automation', price: 'pilot from $8,000', note: 'WhatsApp, email, CRM, sheets and billing wired into one workflow.' },
-    { title: 'Custom Software', to: '/services/custom-software', price: 'from $15,000', note: 'Platforms, portals and internal systems in React, Node and Python.' },
-    { title: 'Web and Mobile Apps', to: '/services/web-mobile-apps', price: 'from $12,000', note: 'Next.js web apps and React Native or Flutter mobile apps.' },
-    { title: 'Cloud and DevOps', to: '/services/cloud-devops', price: 'from $10,000', note: 'AWS, Azure and GCP with Kubernetes, CI/CD and infrastructure as code.' },
-    { title: 'UI/UX and Data', to: '/services/ui-ux-data', price: 'from $8,000', note: 'Product strategy, design systems and analytics dashboards.' },
+    { title: 'AI Agents', to: '/services/ai-agents', scope: 'quoted after a free audit', note: 'Lead follow up, support copilots, document and ops agents with human approval and audit logs.' },
+    { title: 'Automation', to: '/services/automation', scope: 'quoted after a free audit', note: 'WhatsApp, email, CRM, sheets and billing wired into one workflow.' },
+    { title: 'Custom Software', to: '/services/custom-software', scope: 'quoted after a free audit', note: 'Platforms, portals and internal systems in React, Node and Python.' },
+    { title: 'Web and Mobile Apps', to: '/services/web-mobile-apps', scope: 'quoted after a free audit', note: 'Next.js web apps and React Native or Flutter mobile apps.' },
+    { title: 'Cloud and DevOps', to: '/services/cloud-devops', scope: 'quoted after a free audit', note: 'AWS, Azure and GCP with Kubernetes, CI/CD and infrastructure as code.' },
+    { title: 'UI/UX and Data', to: '/services/ui-ux-data', scope: 'quoted after a free audit', note: 'Product strategy, design systems and analytics dashboards.' },
   ],
 };
 
@@ -59,7 +59,7 @@ export class ChatbotService {
 
     if (has(m, ['price', 'pricing', 'cost', 'budget', 'how much', 'charge', 'quote', 'estimate', 'roi', 'payback'])) {
       return reply(
-        'Starting prices in USD: automation pilot from $8,000, UI/UX and data from $8,000, cloud and DevOps from $10,000, web and mobile from $12,000, custom software from $15,000, AI agents from $20,000. Final scope is fixed in writing before work starts. The pricing page has tiers, a comparison table and an ROI calculator you can run with your own numbers.',
+        'We do not publish starting prices. Every engagement is fixed scope and quoted in writing after a free audit, so the price matches your workflow rather than a generic tier. The pricing page explains the options and has an ROI calculator you can run with your own numbers.',
         [
           { label: 'Pricing and ROI calculator', to: '/pricing' },
           { label: 'Start a project', to: '/contact' },
@@ -70,7 +70,7 @@ export class ChatbotService {
 
     if (has(m, ['agent', 'chatbot', 'copilot', 'llm', 'rag', 'ai solution', 'artificial intelligence'])) {
       return reply(
-        'We build AI agents that do real work in your tools: lead follow up, support copilots, document processing and internal ops. Every agent starts with human approval on customer facing actions and logs each step, so your team stays in control. AI agents start from $20,000, with a pilot scoped around one workflow first.',
+        'We build AI agents that do real work in your tools: lead follow up, support copilots, document processing and internal ops. Every agent starts with human approval on customer facing actions and logs each step, so your team stays in control. A pilot is scoped around one workflow first and quoted after a free audit.',
         [
           { label: 'AI Agents service', to: '/services/ai-agents' },
           { label: 'Build my agent', to: '/#builder' },
@@ -81,7 +81,7 @@ export class ChatbotService {
 
     if (has(m, ['automat', 'workflow', 'whatsapp', 'crm', 'zapier', 'n8n', 'manual work', 'busywork'])) {
       return reply(
-        'Automation is our fastest way in: one workflow, fixed scope, pilot from $8,000. We wire WhatsApp, email, CRM, sheets and billing together, with a human checkpoint where judgement matters and alerts when anything fails.',
+        'Automation is our fastest way in: one workflow, fixed scope, quoted after a free audit. We wire WhatsApp, email, CRM, sheets and billing together, with a human checkpoint where judgement matters and alerts when anything fails.',
         [
           { label: 'Automation service', to: '/services/automation' },
           { label: 'ROI calculator', to: '/pricing' },
@@ -94,8 +94,8 @@ export class ChatbotService {
       const mobile = has(m, ['app', 'mobile', 'ios', 'android', 'flutter']);
       return reply(
         mobile
-          ? 'We build web and mobile apps with one team: Next.js on the web, React Native or Flutter on mobile, including app store publishing. Web and mobile starts from $12,000, typically 6 to 12 weeks.'
-          : 'We build custom software around your workflow: platforms, portals and internal systems in React, Node and Python, with clean APIs your own team can take over later. Custom software starts from $15,000, typically 8 to 16 weeks.',
+          ? 'We build web and mobile apps with one team: Next.js on the web, React Native or Flutter on mobile, including app store publishing. Web and mobile is quoted after scoping, typically 6 to 12 weeks.'
+          : 'We build custom software around your workflow: platforms, portals and internal systems in React, Node and Python, with clean APIs your own team can take over later. Custom software is quoted after scoping, typically 8 to 16 weeks.',
         [
           { label: mobile ? 'Web and Mobile Apps' : 'Custom Software', to: mobile ? '/services/web-mobile-apps' : '/services/custom-software' },
           { label: 'See pricing', to: '/pricing' },
@@ -106,7 +106,7 @@ export class ChatbotService {
 
     if (has(m, ['cloud', 'devops', 'aws', 'azure', 'kubernetes', 'deploy', 'hosting', 'infrastructure'])) {
       return reply(
-        'Cloud and DevOps starts from $10,000: AWS, Azure or GCP with Kubernetes, CI/CD and infrastructure as code, so deploys are repeatable and bills are readable. Typical timeline is 4 to 8 weeks.',
+        'Cloud and DevOps is quoted after scoping: AWS, Azure or GCP with Kubernetes, CI/CD and infrastructure as code, so deploys are repeatable and bills are readable. Typical timeline is 4 to 8 weeks.',
         [{ label: 'Cloud and DevOps', to: '/services/cloud-devops' }],
         ['What services do you offer?', 'Start a project'],
       );
@@ -114,14 +114,14 @@ export class ChatbotService {
 
     if (has(m, ['design', 'ui', 'ux', 'dashboard', 'analytics', 'data'])) {
       return reply(
-        'UI/UX and data starts from $8,000: product strategy, design systems and analytics dashboards that turn raw data into decisions your team actually makes. Typical timeline is 4 to 8 weeks.',
+        'UI/UX and data is quoted after scoping: product strategy, design systems and analytics dashboards that turn raw data into decisions your team actually makes. Typical timeline is 4 to 8 weeks.',
         [{ label: 'UI/UX and Data', to: '/services/ui-ux-data' }],
         ['What services do you offer?', 'Start a project'],
       );
     }
 
     if (has(m, ['service', 'what do you do', 'offer', 'capabilit', 'help with'])) {
-      const list = SITE_FACTS.services.map((s) => `${s.title} (${s.price})`).join(', ');
+      const list = SITE_FACTS.services.map((s) => s.title).join(', ');
       return reply(
         `Six services, one team: ${list}. Each service page lists deliverables, process and FAQs.`,
         [
@@ -205,7 +205,7 @@ export class ChatbotService {
 
     if (has(m, ['pilot', 'audit', 'checklist', 'free', 'lead magnet', 'two week', '2 week'])) {
       return reply(
-        'Two ways to start small. The free Automation Audit checklist helps you score workflows and pick the one worth automating first, it is on the homepage and pricing page. The two week Agent Pilot then builds one workflow live in your tools, fixed scope, quoted in writing after the audit. Automation pilots start from $8,000.',
+        'Two ways to start small. The free Automation Audit checklist helps you score workflows and pick the one worth automating first, it is on the homepage and pricing page. The two week Agent Pilot then builds one workflow live in your tools, fixed scope, quoted in writing after the audit.',
         [
           { label: 'Pilot and free audit', to: '/#pilot' },
           { label: 'Pricing', to: '/pricing' },
@@ -238,11 +238,11 @@ export class ChatbotService {
   }
 
   private static systemPrompt(): string {
-    const services = SITE_FACTS.services.map((s) => `${s.title} ${s.price}: ${s.note}`).join('\n');
+    const services = SITE_FACTS.services.map((s) => `${s.title} (${s.scope}): ${s.note}`).join('\n');
     return [
       'You are the BrijTech assistant on brijtech.in. Be concise, plain and helpful.',
       'BrijTech is a remote first AI first development studio working worldwide. Never mention any country, city or office location.',
-      'Services and starting prices in USD:',
+      'Services (no published starting prices, every engagement quoted after a free audit):',
       services,
       'Pages: /services, /showcase, /pricing with ROI calculator, /work with illustrative examples, /blog, /careers, /contact. Agent builder is at /#builder. Free Automation Audit checklist and two week Agent Pilot are at /#pilot.',
       'Process: Map, Build, Approve, Launch. Reply within 1 business day.',

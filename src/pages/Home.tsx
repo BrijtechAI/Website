@@ -162,7 +162,7 @@ function Hero() {
                 See services <ArrowDown className="h-4 w-4" />
               </Link>
             </div>
-            <p className="mt-5 font-kicker text-[11px] uppercase tracking-[0.16em] text-ink/55">Projects from $8,000 · Reply within 1 business day</p>
+            <p className="mt-5 font-kicker text-[11px] uppercase tracking-[0.16em] text-ink/55">Quoted after a free audit · Reply within 1 business day</p>
           </div>
           <div className="lg:col-span-7"><AgentConsole /></div>
         </div>
@@ -176,12 +176,12 @@ function Hero() {
 
 /* ---------- Sticky services ---------- */
 const SERVICES = [
-  { slug: 'ai-agents', n: '01', title: 'AI Agents', serif: 'that act', dark: true, body: 'Agents that qualify leads, answer support, chase invoices and update your CRM, with human approval where it matters, audit logs everywhere.', items: ['Lead follow up agent', 'Support copilot', 'Internal ops agents'], price: 'AI/ML & automation from $20,000' },
+  { slug: 'ai-agents', n: '01', title: 'AI Agents', serif: 'that act', dark: true, body: 'Agents that qualify leads, answer support, chase invoices and update your CRM, with human approval where it matters, audit logs everywhere.', items: ['Lead follow up agent', 'Support copilot', 'Internal ops agents'], price: 'Quoted after a free audit' },
   { slug: 'automation', n: '02', title: 'Automation', serif: 'end to end', dark: false, body: 'WhatsApp, email, CRM, sheets, billing and internal tools wired into one workflow. We map the process first, then automate the parts that repeat.', items: ['WhatsApp + CRM workflows', 'Document processing', 'Reporting pipelines'], price: 'Pilot workflow scoped in week one' },
-  { slug: 'custom-software', n: '03', title: 'Custom Software', serif: 'built to last', dark: false, body: 'Platforms, portals and internal systems in React, Node and Python, microservices where they earn their keep, boring reliability everywhere else.', items: ['SaaS platforms', 'API integrations', 'Legacy modernisation'], price: 'From $15,000 · 8 to 16 weeks' },
-  { slug: 'web-mobile-apps', n: '04', title: 'Web & Mobile', serif: 'people keep', dark: true, body: 'Next.js web apps and React Native / Flutter mobile apps, designed and shipped by one team, including app store publishing.', items: ['Web applications', 'Cross platform apps', 'PWA development'], price: 'From $12,000 · 6 to 12 weeks' },
-  { slug: 'cloud-devops', n: '05', title: 'Cloud & DevOps', serif: 'without drama', dark: false, body: 'AWS, Azure and GCP with Kubernetes, CI/CD and infrastructure as code. Deploys you can repeat, bills you can read.', items: ['Cloud migration', 'CI/CD pipelines', 'Cost & reliability reviews'], price: 'From $10,000 · 4 to 8 weeks' },
-  { slug: 'ui-ux-data', n: '06', title: 'UI/UX & Data', serif: 'that converts', dark: false, body: 'Product strategy, design systems and analytics dashboards that turn raw data into decisions your team actually makes.', items: ['UX research & design systems', 'BI dashboards', 'Real time analytics'], price: 'UI/UX from $8,000 · 4 to 8 weeks' },
+  { slug: 'custom-software', n: '03', title: 'Custom Software', serif: 'built to last', dark: false, body: 'Platforms, portals and internal systems in React, Node and Python, microservices where they earn their keep, boring reliability everywhere else.', items: ['SaaS platforms', 'API integrations', 'Legacy modernisation'], price: 'Quoted after scoping · 8 to 16 weeks' },
+  { slug: 'web-mobile-apps', n: '04', title: 'Web & Mobile', serif: 'people keep', dark: true, body: 'Next.js web apps and React Native / Flutter mobile apps, designed and shipped by one team, including app store publishing.', items: ['Web applications', 'Cross platform apps', 'PWA development'], price: 'Quoted after scoping · 6 to 12 weeks' },
+  { slug: 'cloud-devops', n: '05', title: 'Cloud & DevOps', serif: 'without drama', dark: false, body: 'AWS, Azure and GCP with Kubernetes, CI/CD and infrastructure as code. Deploys you can repeat, bills you can read.', items: ['Cloud migration', 'CI/CD pipelines', 'Cost & reliability reviews'], price: 'Quoted after scoping · 4 to 8 weeks' },
+  { slug: 'ui-ux-data', n: '06', title: 'UI/UX & Data', serif: 'that converts', dark: false, body: 'Product strategy, design systems and analytics dashboards that turn raw data into decisions your team actually makes.', items: ['UX research & design systems', 'BI dashboards', 'Real time analytics'], price: 'Quoted after scoping · 4 to 8 weeks' },
 ];
 
 function ServiceCard({ s, i, total, progress }: { s: typeof SERVICES[number]; i: number; total: number; progress: MotionValue<number> }) {
@@ -457,17 +457,15 @@ function Pricing() {
         </h2>
         <div className="mt-14 grid border border-ink md:grid-cols-3">
           {[
-            ['Automation pilot', 8000, 'One workflow, live in weeks. Fixed scope, fixed price, human approval built in.'],
-            ['Product build', 15000, 'MVP to platform: design, engineering, cloud and launch by one senior team.'],
-            ['Ongoing team', 0, 'Agents, features and support on a retainer, priced before we start, not after.'],
-          ].map(([title, price, body], i) => (
+            ['Automation pilot', 'Quoted after free audit', 'One workflow, live in weeks. Fixed scope, fixed price, human approval built in.'],
+            ['Product build', 'Quoted after scoping', 'MVP to platform: design, engineering, cloud and launch by one senior team.'],
+            ['Ongoing team', 'Monthly retainer', 'Agents, features and support on a retainer, priced before we start, not after.'],
+          ].map(([title, quote, body], i) => (
             <SpotlightCard key={title as string} dark={i === 1} delay={i * 0.1}
               className={`px-7 py-9 ${i === 1 ? 'bg-ink text-paper' : 'bg-paper'} ${i > 0 ? 'border-t border-ink md:border-l md:border-t-0' : ''}`}>
               <p className="font-kicker text-[11px] uppercase tracking-[0.18em] text-signal">{title}</p>
               <p className="mt-4 font-display text-4xl font-extrabold tracking-tight">
-                {(price as number) > 0
-                  ? <>From <Counter value={price as number} prefix="$" /></>
-                  : 'Monthly'}
+                {quote}
               </p>
               <p className={`mt-3 leading-relaxed ${i === 1 ? 'text-paper/70' : 'text-ink/70'}`}>{body}</p>
               <Link to="/contact" className="mt-6 inline-flex items-center gap-2 font-kicker text-[12px] uppercase tracking-[0.14em] text-signal">Discuss <ArrowRight className="h-4 w-4" /></Link>
@@ -486,7 +484,7 @@ function Pricing() {
 const FAQS = [
   ['How do you work across time zones?', 'We are a remote first studio working with clients across time zones worldwide. We keep daily overlap with your working day, price in USD, and reply within 1 business day.'],
   ['What does an AI agent project actually include?', 'Process mapping, agent and workflow build, integration with your CRM/tools, human approval steps, testing, documentation and handover. You own the code and your data stays in your systems.'],
-  ['How much does it cost to start?', 'Projects start from $8,000 depending on scope. Most clients begin with a fixed scope pilot, one workflow or an MVP, so value is proven before a larger commitment.'],
+  ['How much does it cost to start?', 'Every project is quoted after a free audit, based on scope. Most clients begin with a fixed scope pilot, one workflow or an MVP, so value is proven before a larger commitment.'],
   ['Can you build the product around the automation too?', 'Yes. Custom software, web and mobile apps, cloud/DevOps, UI/UX and data are in house, so the agent and the product it lives in ship from one team.'],
 ];
 function Faq() {

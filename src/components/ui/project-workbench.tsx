@@ -19,10 +19,10 @@ const TOOLS = [
   { id: 'api', label: 'Your API', icon: Plug },
 ];
 const PROJECTS = [
-  { id: 'leads', label: 'Lead engine', kit: ['crm', 'inbox', 'calendar', 'chat'], note: 'Qualify, reply and book in minutes, approval before anything sends.', price: 'Pilot from $8,000' },
-  { id: 'support', label: 'Support copilot', kit: ['inbox', 'chat', 'docs', 'crm'], note: 'Grounded drafts from your help centre; your team approves and sends.', price: 'Pilot from $8,000' },
-  { id: 'docops', label: 'Document ops', kit: ['docs', 'sheets', 'billing', 'api'], note: 'Extract, validate and file, invoices to IDs, straight into your systems.', price: 'Pilot from $8,000' },
-  { id: 'product', label: 'Full product', kit: ['crm', 'inbox', 'calendar', 'docs', 'billing', 'chat', 'sheets', 'api'], note: 'Agent plus the software around it, design, build, cloud, launch.', price: 'Builds from $15,000' },
+  { id: 'leads', label: 'Lead engine', kit: ['crm', 'inbox', 'calendar', 'chat'], note: 'Qualify, reply and book in minutes, approval before anything sends.', price: 'Quoted after free audit' },
+  { id: 'support', label: 'Support copilot', kit: ['inbox', 'chat', 'docs', 'crm'], note: 'Grounded drafts from your help centre; your team approves and sends.', price: 'Quoted after free audit' },
+  { id: 'docops', label: 'Document ops', kit: ['docs', 'sheets', 'billing', 'api'], note: 'Extract, validate and file, invoices to IDs, straight into your systems.', price: 'Quoted after free audit' },
+  { id: 'product', label: 'Full product', kit: ['crm', 'inbox', 'calendar', 'docs', 'billing', 'chat', 'sheets', 'api'], note: 'Agent plus the software around it, design, build, cloud, launch.', price: 'Quoted after free audit' },
 ];
 
 export default function ProjectWorkbench() {

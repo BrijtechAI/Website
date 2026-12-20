@@ -29,7 +29,7 @@ function ExpandingPanels() {
               <div className="flex items-start justify-between gap-3">
                 <p className="font-kicker text-sm text-signal">/{s.n}</p>
                 <p className={`hidden font-kicker text-[10px] uppercase tracking-[0.16em] lg:block ${s.dark ? 'text-paper/65' : 'text-ink/65'}`}>
-                  From ${s.price.toLocaleString('en-US')}
+                  {s.scopeLabel}
                 </p>
               </div>
               <div className="mt-10 lg:mt-0">
@@ -92,7 +92,7 @@ function StackCard({ s, i, total, progress }: { s: Service; i: number; total: nu
               ))}
             </ul>
             <p className={`mt-4 font-kicker text-[11px] uppercase tracking-[0.16em] ${s.dark ? 'text-paper/55' : 'text-ink/55'}`}>
-              {s.priceLabel} · {s.timeline}
+              {s.scopeLabel} · {s.timeline}
             </p>
           </div>
         </div>
@@ -131,7 +131,7 @@ const Services: React.FC = () => {
                 Hover to open<span className="text-signal">.</span>
               </h2>
             </div>
-            <p className="max-w-sm text-ink/70">Each panel is a practice with its own page, deliverables and starting price. Start with one; expand when it pays for itself.</p>
+            <p className="max-w-sm text-ink/70">Each panel is a practice with its own page, deliverables and scope. Start with one; expand when it pays for itself.</p>
           </div>
           <ExpandingPanels />
         </div>

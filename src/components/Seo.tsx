@@ -20,7 +20,7 @@ const ROUTES: Record<string, { title: string; description: string }> = {
   '/services': {
     title: 'Services & USD Pricing · BrijTech',
     description:
-      'AI agents, automation, custom software, web and mobile apps, cloud/DevOps, UI/UX and data from BrijTech, working worldwide. Projects start from $8,000.',
+      'AI agents, automation, custom software, web and mobile apps, cloud/DevOps, UI/UX and data from BrijTech, working worldwide. Fixed scope, quoted after a free audit.',
   },
   '/work': {
     title: 'Work · Illustrative Projects | BrijTech',
@@ -38,9 +38,9 @@ const ROUTES: Record<string, { title: string; description: string }> = {
       'Interactive sample demos of BrijTech AI agents: playground with approvals, agent swarm, computer use, RAG, prompt to product and memory graph.',
   },
   '/pricing': {
-    title: 'Pricing · Fixed Scope from $8,000 | BrijTech',
+    title: 'Pricing · Fixed Scope, Quoted After Audit | BrijTech',
     description:
-      'Automation pilots from $8,000, product builds from $15,000, ongoing teams monthly. Fixed scope, USD pricing, ROI calculator included.',
+      'Automation pilots, product builds and ongoing teams, fixed scope and quoted after a free audit. USD pricing, ROI calculator included.',
   },
   '/blog': {
     title: 'Blog · AI Agents, Automation & Software Notes | BrijTech',
@@ -75,7 +75,7 @@ const CONTACT_FAQ = [
 const HOME_FAQ = [
   { q: 'How do you work across time zones?', a: 'We are a remote first studio working with clients across time zones worldwide. We keep daily overlap with your working day, price in USD, and reply within 1 business day.' },
   { q: 'What does an AI agent project actually include?', a: 'Process mapping, agent and workflow build, integration with your CRM/tools, human approval steps, testing, documentation and handover. You own the code and your data stays in your systems.' },
-  { q: 'How much does it cost to start?', a: 'Projects start from $8,000 depending on scope. Most clients begin with a fixed scope pilot, one workflow or an MVP, so value is proven before a larger commitment.' },
+  { q: 'How much does it cost to start?', a: 'Every project is quoted after a free audit, based on scope. Most clients begin with a fixed scope pilot, one workflow or an MVP, so value is proven before a larger commitment.' },
   { q: 'Can you build the product around the automation too?', a: 'Yes. Custom software, web and mobile apps, cloud/DevOps, UI/UX and data are in house, so the agent and the product it lives in ship from one team.' },
 ];
 
@@ -185,8 +185,7 @@ export default function Seo() {
                 offers: {
                   '@type': 'Offer',
                   priceCurrency: 'USD',
-                  price: service.price,
-                  description: service.priceLabel,
+                  description: service.scopeLabel,
                 },
               },
               {

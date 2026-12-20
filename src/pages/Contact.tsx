@@ -29,7 +29,7 @@ const Contact: React.FC = () => {
     name: '', email: '', company: '', phone: '',
     message: params.get('message') ?? '',
     service: params.get('service') ?? 'ai-ml',
-    budget: '8k-15k', timeline: '1-3-months',
+    budget: 'not-sure', timeline: '1-3-months',
   });
   const [showCalendly, setShowCalendly] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -65,7 +65,7 @@ const Contact: React.FC = () => {
       if (result.success) {
         trackEvent('form_submit', { form: 'contact' });
         setPlaneActive(true);
-        setFormData({ name: '', email: '', company: '', phone: '', message: '', service: 'ai-ml', budget: '8k-15k', timeline: '1-3-months' });
+        setFormData({ name: '', email: '', company: '', phone: '', message: '', service: 'ai-ml', budget: 'not-sure', timeline: '1-3-months' });
       }
     } catch {
       setSubmitStatus({ type: 'error', message: 'There was an error processing your request. Please try again or contact us directly at support@brijtech.in' });
@@ -148,11 +148,11 @@ const Contact: React.FC = () => {
                   <div>
                     <label htmlFor="c-budget" className={labelCls}>Budget range</label>
                     <select id="c-budget" name="budget" value={formData.budget} onChange={handleChange} className={inputCls}>
-                      <option value="8k-15k">$8k to $15k</option>
-                      <option value="15k-25k">$15k to $25k</option>
-                      <option value="25k-50k">$25k to $50k</option>
-                      <option value="50k-100k">$50k to $100k</option>
-                      <option value="100k+">$100k+</option>
+                      <option value="under-2k">Under $2k</option>
+                      <option value="2k-5k">$2k to $5k</option>
+                      <option value="5k-10k">$5k to $10k</option>
+                      <option value="10k+">$10k+</option>
+                      <option value="not-sure">Not sure yet</option>
                     </select>
                   </div>
                   <div>
@@ -187,7 +187,7 @@ const Contact: React.FC = () => {
                     ? <><span className="h-5 w-5 animate-spin rounded-full border-2 border-ink border-t-transparent" /> Sending…</>
                     : <><Send className="h-5 w-5" /> Fold &amp; send</>}
                 </button>
-                <p className="text-center text-sm text-ink/60">We reply within 1 business day. Pricing is in USD; projects typically start from $8,000.</p>
+                <p className="text-center text-sm text-ink/60">We reply within 1 business day. Pricing is in USD, fixed scope and quoted after a free audit.</p>
               </form>
             </div>
           </motion.div>
