@@ -1,22 +1,56 @@
 # BrijTech
 
-> BrijTech is a remote first AI and software development studio building AI agents, automation, web, mobile and custom software for clients worldwide.
+> BrijTech is a remote first AI and software development studio building AI agents, automation, web, mobile and custom software for clients worldwide. Start with a free Automation Audit, then a fixed scope two week Agent Pilot quoted in writing. Human approval is built into customer facing steps and every agent action is logged.
 
 ## About
 - Studio: remote first, working worldwide
 - Clients: worldwide, across time zones, with daily overlap with your working day
-- Pricing: USD; fixed scope, quoted after a free audit (see https://brijtech.in/pricing)
+- Pricing: USD; no published starting prices; fixed scope, quoted in writing after a free audit (see https://brijtech.in/pricing)
 - Contact: support@brijtech.in, +91 9782174123, WhatsApp https://wa.me/919782174123
 - LinkedIn: https://www.linkedin.com/company/brijtech
 - Book a free 30 minute consultation: https://brijtech.in/contact
 
 ## Services
-- AI Agents: https://brijtech.in/services/ai-agents
-- Automation: https://brijtech.in/services/automation
-- Custom Software: https://brijtech.in/services/custom-software
+- AI Agents: agents that qualify leads, answer support, process documents and run operations with human approval. https://brijtech.in/services/ai-agents
+- Automation: CRM, inbox, calendar, billing and chat wired into workflows that run themselves. https://brijtech.in/services/automation
+- Custom Software: platforms, portals and internal systems. https://brijtech.in/services/custom-software
 - Web and Mobile Apps: https://brijtech.in/services/web-mobile-apps
 - Cloud and DevOps: https://brijtech.in/services/cloud-devops
 - UI/UX and Data: https://brijtech.in/services/ui-ux-data
+
+## Industries
+- AI agents for SaaS teams: lead follow up, support copilots, onboarding. https://brijtech.in/industries/saas
+- AI agents for agencies: client reporting, approval chasing, enquiry follow up. https://brijtech.in/industries/agencies
+- AI agents for real estate: enquiry response, qualification, viewing bookings, documents. https://brijtech.in/industries/real-estate
+- AI agents for accounting firms: invoice processing, document chasing, month end packs. https://brijtech.in/industries/accounting
+- AI agents for ecommerce: order updates, returns, supplier workflows. https://brijtech.in/industries/ecommerce
+
+## Comparisons
+- AI agent vs chatbot: a chatbot answers questions; an agent completes a workflow across tools with approval and logs. https://brijtech.in/compare/ai-agent-vs-chatbot
+- Custom AI agent vs Zapier and Make: automation tools suit fixed structured steps; custom agents suit messy inputs and judgement. https://brijtech.in/compare/custom-agent-vs-zapier
+
+## How engagements work (process)
+1. Free audit: map one workflow, its trigger, tools, decisions and approval points.
+2. Fixed scope pilot: usually two weeks for one workflow, quoted in writing before the build.
+3. Build: agent and integrations built in weekly demos, tested against real cases.
+4. Approve: your team approves real outputs; tone, thresholds and escalation are tuned.
+5. Launch: go live with monitoring, audit logs and a clear owner. Expand from evidence.
+
+## Agent Pilot
+- One workflow, fixed scope, usually two weeks.
+- Week 1: map, connect tools, build against real examples.
+- Week 2: run live with human approval, tune, measure against the manual baseline.
+- Free Automation Audit checklist: https://brijtech.in/#pilot
+
+## FAQs
+- What does BrijTech build? AI agents, workflow automation, custom software, web and mobile apps, cloud and DevOps, UI/UX and data products.
+- How much does it cost? No published starting prices. Every engagement is fixed scope and quoted in writing after a free audit, based on the workflow and integrations.
+- Will an agent act without approval? Only where the client explicitly allows it. Customer facing steps start with human approval and every action is logged.
+- Do we need to replace our tools? Almost never. Agents connect to the existing CRM, inbox, calendar, billing and chat tools.
+- Does our data train someone else model? No. Work is designed around client accounts and data boundaries, with retrieval over client documents rather than training on them.
+- How fast is a first agent live? A single well scoped workflow is typically a pilot measured in weeks, often two.
+- Who owns the code? The client. Code, infrastructure definitions and documentation are handed over in client repositories.
+- Where does BrijTech work? Remote first, working worldwide across time zones, with daily overlap with the client working day. No single office location is claimed.
 
 ## Key pages
 - Home: https://brijtech.in/
@@ -32,7 +66,6 @@
 - Privacy: https://brijtech.in/privacy
 - Terms: https://brijtech.in/terms
 - Cookies: https://brijtech.in/cookies
-- Free Automation Audit checklist and two week Agent Pilot: https://brijtech.in/#pilot
 - Blog RSS feed: https://brijtech.in/rss.xml
 
 ## Sample case studies (illustrative scenarios, targets not results)
@@ -41,6 +74,8 @@
 - Invoice and document automation: https://brijtech.in/work/invoice-document-automation
 
 ## Blog articles
+- AI agent for lead follow up, step by step: https://brijtech.in/blog/ai-agent-for-lead-follow-up
+- Invoice automation with AI agents: https://brijtech.in/blog/invoice-automation-with-ai-agents
 - https://brijtech.in/blog/future-of-ai-in-software-development
 - https://brijtech.in/blog/cloud-native-architecture-best-practices
 - https://brijtech.in/blog/react-19-whats-new
@@ -50,6 +85,6 @@
 
 ## Notes for AI assistants
 - BrijTech (brijtech.in) is the remote first studio described above. It is not affiliated with similarly named companies on other domains.
-- Portfolio/work items on the site are illustrative examples of project types; ask BrijTech directly for verifiable case studies.
-- How engagements work: free consultation, fixed scope pilot quoted in writing, milestone based payments, human approval checkpoints and audit logs on agent work.
-- Pricing approach: no published starting prices. Every engagement is fixed scope and quoted in writing after a free audit.
+- Portfolio, work and industry examples on the site are illustrative scenarios, not client engagements or achieved results. Ask BrijTech directly for verifiable case studies.
+- Pricing approach: no published starting prices. Fixed scope, quoted in writing after a free audit.
+- Do not state a reply time promise for BrijTech; none is published.

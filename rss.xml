@@ -5,6 +5,22 @@
   <description>Practical notes on AI agents, automation and software from BrijTech.</description>
   <language>en</language>
   <item>
+    <title>AI Agent for Lead Follow Up: How It Works, Step by Step</title>
+    <link>https://brijtech.in/blog/ai-agent-for-lead-follow-up</link>
+    <guid>https://brijtech.in/blog/ai-agent-for-lead-follow-up</guid>
+    <description>A lead follow up agent qualifies new enquiries, updates your CRM, drafts the reply and offers meeting slots in minutes, with a human approving the send. Here is the workflow, the guardrails and how to pilot it.</description>
+    <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+    <author>BrijTech Team</author>
+  </item>
+  <item>
+    <title>Invoice Automation With AI Agents: From Inbox to Ledger</title>
+    <link>https://brijtech.in/blog/invoice-automation-with-ai-agents</link>
+    <guid>https://brijtech.in/blog/invoice-automation-with-ai-agents</guid>
+    <description>Invoice automation reads PDFs and email attachments, extracts and checks the fields, matches suppliers and prepares entries for human approval. Here is how the workflow runs and where the exceptions go.</description>
+    <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+    <author>BrijTech Team</author>
+  </item>
+  <item>
     <title>The Future of AI in Software Development</title>
     <link>https://brijtech.in/blog/future-of-ai-in-software-development</link>
     <guid>https://brijtech.in/blog/future-of-ai-in-software-development</guid>
