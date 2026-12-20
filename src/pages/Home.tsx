@@ -9,10 +9,15 @@ import NeonScriptPartners from '@/components/ui/neon-script-partners';
 import ScrollTextReveal from '@/components/ui/scroll-text-reveal';
 import VelocityMarquee from '@/components/ui/velocity-marquee';
 import MagneticButton from '@/components/ui/magnetic-button';
-import HorizontalWorkflow from '@/components/ui/horizontal-workflow';
-import BentoFeatures from '@/components/ui/bento-features';
+import ScrollJourney from '@/components/ui/scroll-journey';
+import OutlinedLetter from '@/components/ui/outlined-letter';
+import GradientReveal from '@/components/ui/gradient-reveal';
+import OrchestrationOrbit from '@/components/ui/orchestration-orbit';
+import VoiceDemo from '@/components/ui/voice-demo';
+import ExplodedStack from '@/components/ui/exploded-stack';
+import PathSteps from '@/components/ui/path-steps';
+import ProjectWorkbench from '@/components/ui/project-workbench';
 import UseCaseTabs from '@/components/ui/use-case-tabs';
-import ExpandingAccordion from '@/components/ui/expanding-accordion';
 import { SpotlightCard, Counter } from '@/components/ui/spotlight-card';
 import TracingBeam from '@/components/ui/tracing-beam';
 import Contact from '../components/Contact/Contact';
@@ -288,27 +293,46 @@ function AgentLayer() {
   );
 }
 
-/* ---------- Bento capabilities ---------- */
-function Capabilities() {
+/* ---------- Orchestration orbit + workbench ---------- */
+function OrbitSection() {
   return (
     <section className="bg-paper px-5 py-20 md:px-10 md:py-28">
       <div className="mx-auto max-w-[1440px]">
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <Kicker n="03">What agents handle</Kicker>
+            <Kicker n="03">Orchestration</Kicker>
             <h2 className="mt-4 font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-7xl">
-              The busywork,<br />
-              <span className="font-serif font-normal normal-case italic tracking-normal text-signal">itemised.</span>
+              Everything<br />
+              <span className="font-serif font-normal normal-case italic tracking-normal text-signal">in orbit.</span>
             </h2>
           </div>
-          <p className="max-w-sm text-ink/70">Start with one cell. Most clients expand once the first workflow has quietly paid for itself.</p>
+          <p className="max-w-sm text-ink/70">Models think, tools act, workflows ship — one agent core coordinating all three rings. Click around.</p>
         </div>
-        <BentoFeatures />
+        <OrchestrationOrbit />
       </div>
     </section>
   );
 }
 
+function WorkbenchSection() {
+  return (
+    <section className="border-y border-ink/15 bg-paper px-5 py-20 md:px-10 md:py-28">
+      <div className="mx-auto max-w-[1440px]">
+        <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <Kicker n="●">The workbench</Kicker>
+            <h2 className="mt-4 font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-7xl">
+              Pick a project.<br />
+              <span className="font-serif font-normal normal-case italic tracking-normal text-signal">We pack the kit.</span>
+            </h2>
+          </div>
+          <p className="max-w-sm text-ink/70">Your existing tools, lifted off the bench and wired together. Nothing rip-and-replace.</p>
+        </div>
+        <ProjectWorkbench />
+      </div>
+    </section>
+  );
+}
 
 /* ---------- Use-case tabs ---------- */
 function UseCases() {
@@ -330,69 +354,48 @@ function UseCases() {
           <p className="max-w-sm text-ink/70">Four starting points, one pattern: trigger, tools, human approval, audit log. Switch tabs — the transcript is the product.</p>
         </div>
         <UseCaseTabs />
+        <div className="mx-auto mt-14 max-w-3xl"><VoiceDemo /></div>
       </motion.div>
     </section>
   );
 }
 
-/* ---------- Expanding practice accordion ---------- */
-function PracticeAreas() {
+/* ---------- Exploded stack + path steps ---------- */
+function StackSection() {
   return (
     <section className="border-y border-ink/15 bg-paper px-5 py-20 md:px-10 md:py-28">
       <div className="mx-auto max-w-[1440px]">
-        <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <Kicker n="●">Practice areas</Kicker>
+            <Kicker n="06">Inside an agent</Kicker>
             <h2 className="mt-4 font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-7xl">
-              Five ways in.<br />
-              <span className="font-serif font-normal normal-case italic tracking-normal text-signal">Hover to open.</span>
+              The stack,<br />
+              <span className="font-serif font-normal normal-case italic tracking-normal text-signal">exploded.</span>
             </h2>
           </div>
-          <p className="max-w-sm text-ink/70">Agents first, product around them. Every practice ships from the same senior team — no hand-offs between vendors.</p>
+          <p className="max-w-sm text-ink/70">Six layers between your team and the busywork. Scroll to pull them apart; turn the autonomy dial.</p>
         </div>
-        <ExpandingAccordion />
+        <ExplodedStack />
       </div>
     </section>
   );
 }
 
-/* ---------- Container-scroll showcase ---------- */
-function Showcase() {
-  const reduce = useReducedMotion();
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'center center'] });
-  const rotateX = useTransform(scrollYProgress, [0, 1], [reduce ? 0 : 22, 0]);
-  const scale = useTransform(scrollYProgress, [0, 1], [reduce ? 1 : 0.9, 1]);
-  const rows = [
-    ['09:02', 'Lead arrives', 'Website form → agent qualifies budget + timeline'],
-    ['09:03', 'CRM updated', 'Record created, owner assigned, notes attached'],
-    ['09:04', 'Reply drafted', 'In your tone, two meeting slots in their timezone'],
-    ['09:05', 'You approve', 'One tap. Agent sends, books, and follows up if silent'],
-  ];
+function ProcessSection() {
   return (
-    <section className="grain grain-dark overflow-hidden bg-ink px-5 py-20 text-paper md:px-10 md:py-28">
-      <div className="relative z-10 mx-auto max-w-[1440px]">
-        <Kicker n="04" dark>One workflow, start to finish</Kicker>
-        <h2 className="mt-4 max-w-4xl font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-7xl">
-          A lead lands.<br /><span className="font-serif font-normal normal-case italic tracking-normal text-signal">Three minutes later,</span> it's booked.
-        </h2>
-        <div ref={ref} style={{ perspective: 1400 }} className="mt-14">
-          <motion.div style={{ rotateX, scale, transformStyle: 'preserve-3d' }} className="border border-paper/25 bg-[#161616]">
-            <div className="flex items-center justify-between border-b border-paper/15 px-6 py-3.5 font-kicker text-[11px] uppercase tracking-[0.16em] text-paper/55">
-              <span>workflow / lead-followup</span><span className="text-signal">human-in-the-loop</span>
-            </div>
-            {rows.map(([time, title, body], i) => (
-              <motion.div key={title} initial={reduce ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.6 }}
-                transition={{ duration: 0.55, delay: i * 0.1, ease: EASE }}
-                className="grid gap-2 border-b border-paper/10 px-6 py-6 last:border-0 md:grid-cols-12 md:items-baseline">
-                <span className="font-kicker text-sm text-signal md:col-span-2">{time}</span>
-                <span className="font-display text-2xl font-bold tracking-tight md:col-span-4">{title}</span>
-                <span className="text-paper/65 md:col-span-6">{body}</span>
-              </motion.div>
-            ))}
-          </motion.div>
+    <section className="bg-paper px-5 py-20 md:px-10 md:py-28">
+      <div className="mx-auto max-w-[1440px]">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <Kicker n="●">How it ships</Kicker>
+            <h2 className="mt-4 font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-7xl">
+              Map. Build. Approve.<br />
+              <span className="font-serif font-normal normal-case italic tracking-normal text-signal">Launch.</span>
+            </h2>
+          </div>
+          <p className="max-w-sm text-ink/70">Follow the orange node — that is your agent, taxiing from first workshop to go-live.</p>
         </div>
-        <p className="mt-8 max-w-2xl text-paper/65">This is the shape of most of our automation work: a concrete trigger, tools you already use, a human approving anything customer-facing, and a log of every step.</p>
+        <PathSteps />
       </div>
     </section>
   );
@@ -550,15 +553,18 @@ const Home: React.FC = () => (
   <>
     <Hero />
     <Manifesto />
+    <OutlinedLetter />
     <Services />
+    <GradientReveal />
     <AgentLayer />
-    <Capabilities />
+    <OrbitSection />
+    <WorkbenchSection />
     <UseCases />
-    <Showcase />
+    <ScrollJourney />
     <NeonScriptPartners />
     <Work />
-    <PracticeAreas />
-    <HorizontalWorkflow />
+    <StackSection />
+    <ProcessSection />
     <Pricing />
     <Faq />
     <BigCta />

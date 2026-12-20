@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Send, Calendar, CheckCircle, AlertCircle } from 'lucide-react';
 import CalendlyBooking from '../CalendlyBooking/CalendlyBooking';
 import EmailService from '../../services/emailService';
+import PaperPlaneSuccess from '../ui/paper-plane-success';
 
 const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -14,6 +15,7 @@ const Contact: React.FC = () => {
   });
   const [showCalendly, setShowCalendly] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [planeActive, setPlaneActive] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<{
     type: 'success' | 'error' | null;
     message: string;
@@ -32,6 +34,7 @@ const Contact: React.FC = () => {
       });
 
       if (result.success) {
+        setPlaneActive(true);
         // Reset form on successful submission
         setFormData({
           name: '',
@@ -106,7 +109,8 @@ const Contact: React.FC = () => {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <div className="card-shadow p-8 rounded-2xl">
+            <div className="card-shadow relative overflow-hidden p-8 rounded-2xl">
+              <PaperPlaneSuccess active={planeActive} message={submitStatus.message} onClose={() => setPlaneActive(false)} />
               <h3 className="text-2xl font-semibold mb-8 text-gray-900 dark:text-white">
                 Start Your Project
               </h3>
