@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Send, Calendar, CheckCircle, AlertCircle } from 'lucide-react';
 import CalendlyBooking from '../CalendlyBooking/CalendlyBooking';
 import EmailService from '../../services/emailService';
+import PaperPlaneSuccess from '../ui/paper-plane-success';
 
 const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -14,6 +15,7 @@ const Contact: React.FC = () => {
   });
   const [showCalendly, setShowCalendly] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [planeActive, setPlaneActive] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<{
     type: 'success' | 'error' | null;
     message: string;
@@ -32,6 +34,7 @@ const Contact: React.FC = () => {
       });
 
       if (result.success) {
+        setPlaneActive(true);
         // Reset form on successful submission
         setFormData({
           name: '',
@@ -69,13 +72,13 @@ const Contact: React.FC = () => {
       icon: Phone,
       title: 'Call Us',
       value: '+91 9782174123',
-      description: '24/7 support available'
+      description: 'We reply within 1 business day'
     },
     {
       icon: MapPin,
-      title: 'Visit Us',
-      value: 'San Francisco, CA\nBangalore, India',
-      description: 'Silicon Valley & India headquarters'
+      title: 'How We Work',
+      value: 'Remote first',
+      description: 'Working with clients across time zones worldwide'
     }
   ];
 
@@ -93,7 +96,7 @@ const Contact: React.FC = () => {
             Let's Build the <span className="gradient-text">Future</span> Together
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
-            Ready to transform your business with cutting-edge technology? 
+            Ready to transform your business with cutting edge technology? 
             Let's discuss your project and create something extraordinary
           </p>
         </motion.div>
@@ -106,7 +109,8 @@ const Contact: React.FC = () => {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <div className="card-shadow p-8 rounded-2xl">
+            <div className="card-shadow relative overflow-hidden p-8 rounded-2xl">
+              <PaperPlaneSuccess active={planeActive} message={submitStatus.message} onClose={() => setPlaneActive(false)} />
               <h3 className="text-2xl font-semibold mb-8 text-gray-900 dark:text-white">
                 Start Your Project
               </h3>
@@ -123,7 +127,7 @@ const Contact: React.FC = () => {
                       value={formData.name}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-white transition-all duration-300"
+                      className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-white transition-all duration-300"
                       placeholder="John Doe"
                     />
                   </div>
@@ -138,7 +142,7 @@ const Contact: React.FC = () => {
                       value={formData.email}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-white transition-all duration-300"
+                      className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-white transition-all duration-300"
                       placeholder="john@company.com"
                     />
                   </div>
@@ -154,7 +158,7 @@ const Contact: React.FC = () => {
                       name="company"
                       value={formData.company}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-white transition-all duration-300"
+                      className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-white transition-all duration-300"
                       placeholder="Your Company"
                     />
                   </div>
@@ -167,7 +171,7 @@ const Contact: React.FC = () => {
                       name="service"
                       value={formData.service}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-white transition-all duration-300"
+                      className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-white transition-all duration-300"
                     >
                       <option value="custom-development">Custom Development</option>
                       <option value="web-mobile">Web & Mobile Apps</option>
@@ -189,7 +193,7 @@ const Contact: React.FC = () => {
                     onChange={handleChange}
                     required
                     rows={5}
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-white transition-all duration-300 resize-none"
+                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-white dark:bg-gray-800 text-gray-900 dark:text-white transition-all duration-300 resize-none"
                     placeholder="Tell us about your project, requirements, and goals..."
                   />
                 </div>
@@ -239,7 +243,8 @@ const Contact: React.FC = () => {
                     </>
                   )}
                 </motion.button>
-              </form>
+              <p className="text-sm text-muted-foreground text-center">We reply within 1 business day. Pricing is in USD; projects typically start from $8,000.</p>
+                </form>
             </div>
           </motion.div>
 
@@ -300,7 +305,7 @@ const Contact: React.FC = () => {
                 <span>Schedule Free Consultation</span>
               </motion.button>
               <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">
-                Book a 30-minute free consultation with our experts
+                Book a 30 minute free consultation with our experts
               </p>
             </motion.div>
 

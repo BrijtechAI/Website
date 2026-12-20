@@ -8,13 +8,13 @@ const CookiePolicy: React.FC = () => {
       icon: Settings,
       title: 'Essential Cookies',
       description: 'Required for basic website functionality',
-      examples: ['Authentication tokens', 'Session management', 'Security features', 'Load balancing'],
+      examples: ['Cookie consent choice', 'Security features'],
       canDisable: false
     },
     {
       icon: BarChart,
       title: 'Analytics Cookies',
-      description: 'Help us understand how visitors use our website',
+      description: 'Help us understand how visitors use our website. Loaded only after you accept in the banner',
       examples: ['Google Analytics', 'Page views', 'User behavior', 'Performance metrics'],
       canDisable: true
     },
@@ -22,14 +22,14 @@ const CookiePolicy: React.FC = () => {
       icon: Cookie,
       title: 'Functional Cookies',
       description: 'Remember your preferences and settings',
-      examples: ['Language preferences', 'Theme selection', 'Form data', 'User preferences'],
+      examples: ['Theme selection', 'User preferences'],
       canDisable: true
     },
     {
       icon: Shield,
       title: 'Marketing Cookies',
-      description: 'Used to deliver relevant advertisements',
-      examples: ['Ad targeting', 'Conversion tracking', 'Social media integration', 'Remarketing'],
+      description: 'We do not run advertising or remarketing cookies on this website',
+      examples: ['None currently in use'],
       canDisable: true
     }
   ];
@@ -45,7 +45,7 @@ const CookiePolicy: React.FC = () => {
             transition={{ duration: 0.8 }}
             className="text-center"
           >
-            <h1 className="text-4xl md:text-6xl font-orbitron font-bold mb-6">
+            <h1 className="text-4xl md:text-6xl font-display font-bold mb-6">
               Cookie <span className="gradient-text">Policy</span>
             </h1>
             <p className="text-xl text-muted-foreground leading-relaxed mb-8">
@@ -54,7 +54,7 @@ const CookiePolicy: React.FC = () => {
             </p>
             <div className="glass p-4 rounded-2xl inline-block">
               <p className="text-sm text-muted-foreground">
-                Last updated: January 15, 2025
+                Last updated: December 21, 2026
               </p>
             </div>
           </motion.div>
@@ -71,7 +71,7 @@ const CookiePolicy: React.FC = () => {
             viewport={{ once: true }}
             className="glass p-8 rounded-3xl mb-12"
           >
-            <h2 className="text-3xl font-orbitron font-semibold mb-6">
+            <h2 className="text-3xl font-display font-semibold mb-6">
               What Are Cookies?
             </h2>
             <div className="text-muted-foreground leading-relaxed space-y-4">
@@ -81,7 +81,7 @@ const CookiePolicy: React.FC = () => {
                 analyzing how you use our site, and enabling certain functionality.
               </p>
               <p>
-                We use both first-party cookies (set by our website) and third-party cookies 
+                We use both first-party cookies (set by our website) and third party cookies 
                 (set by external services we use). Cookies can be session cookies (deleted when 
                 you close your browser) or persistent cookies (remain on your device for a set period).
               </p>
@@ -97,7 +97,7 @@ const CookiePolicy: React.FC = () => {
               viewport={{ once: true }}
               className="text-center mb-12"
             >
-              <h2 className="text-3xl font-orbitron font-semibold mb-4">
+              <h2 className="text-3xl font-display font-semibold mb-4">
                 Types of Cookies We Use
               </h2>
               <p className="text-muted-foreground">
@@ -122,7 +122,7 @@ const CookiePolicy: React.FC = () => {
                         <Icon className="w-6 h-6 text-white" />
                       </div>
                       <div>
-                        <h3 className="text-xl font-orbitron font-semibold">
+                        <h3 className="text-xl font-display font-semibold">
                           {type.title}
                         </h3>
                         <p className="text-sm text-muted-foreground">
@@ -167,7 +167,7 @@ const CookiePolicy: React.FC = () => {
             viewport={{ once: true }}
             className="glass p-8 rounded-3xl mt-12"
           >
-            <h2 className="text-2xl font-orbitron font-semibold mb-6">
+            <h2 className="text-2xl font-display font-semibold mb-6">
               Managing Your Cookie Preferences
             </h2>
             <div className="text-muted-foreground leading-relaxed space-y-4">
@@ -180,7 +180,7 @@ const CookiePolicy: React.FC = () => {
                   <ul className="list-disc list-inside space-y-1 ml-4 mt-2">
                     <li>View and delete cookies</li>
                     <li>Block cookies from specific sites</li>
-                    <li>Block third-party cookies</li>
+                    <li>Block third party cookies</li>
                     <li>Clear all cookies when you close the browser</li>
                   </ul>
                 </div>
@@ -194,10 +194,10 @@ const CookiePolicy: React.FC = () => {
                 </div>
 
                 <div>
-                  <h3 className="font-semibold text-foreground mb-2">Opt-out Links</h3>
+                  <h3 className="font-semibold text-foreground mb-2">Opt out Links</h3>
                   <p>For specific services, you can opt out directly:</p>
                   <ul className="list-disc list-inside space-y-1 ml-4 mt-2">
-                    <li>Google Analytics: <a href="https://tools.google.com/dlpage/gaoptout" className="text-primary hover:underline">Google Analytics Opt-out</a></li>
+                    <li>Google Analytics: <a href="https://tools.google.com/dlpage/gaoptout" className="text-primary hover:underline">Google Analytics Opt out</a></li>
                     <li>Google Ads: <a href="https://adssettings.google.com" className="text-primary hover:underline">Google Ads Settings</a></li>
                   </ul>
                 </div>
@@ -213,11 +213,11 @@ const CookiePolicy: React.FC = () => {
             viewport={{ once: true }}
             className="glass p-8 rounded-3xl mt-8"
           >
-            <h2 className="text-2xl font-orbitron font-semibold mb-6">
+            <h2 className="text-2xl font-display font-semibold mb-6">
               Third-Party Services
             </h2>
             <div className="text-muted-foreground leading-relaxed space-y-4">
-              <p>We use the following third-party services that may set cookies:</p>
+              <p>We use the following third party services that may set cookies:</p>
               
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-4">
@@ -252,7 +252,7 @@ const CookiePolicy: React.FC = () => {
             viewport={{ once: true }}
             className="glass p-8 rounded-3xl mt-8"
           >
-            <h2 className="text-2xl font-orbitron font-semibold mb-6">
+            <h2 className="text-2xl font-display font-semibold mb-6">
               Questions About Cookies?
             </h2>
             <div className="text-muted-foreground leading-relaxed">
@@ -263,7 +263,7 @@ const CookiePolicy: React.FC = () => {
               <div className="space-y-2">
                 <p><strong>Email:</strong> support@brijtech.in</p>
                 <p><strong>Phone:</strong> +91 9782174123</p>
-                <p><strong>Address:</strong> San Francisco, CA; Bangalore, India</p>
+                <p><strong>Studio:</strong> Remote first, working worldwide</p>
               </div>
             </div>
           </motion.div>

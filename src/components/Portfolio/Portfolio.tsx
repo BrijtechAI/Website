@@ -1,6 +1,7 @@
+import { Link } from 'react-router-dom';
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, Github, ArrowRight } from 'lucide-react';
+import { ExternalLink, ArrowRight } from 'lucide-react';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 
 const Portfolio: React.FC = () => {
@@ -21,10 +22,10 @@ const Portfolio: React.FC = () => {
       title: 'FinTech AI Dashboard',
       category: 'ai',
       industry: 'Financial Technology',
-      description: 'Advanced AI-powered financial analytics platform with real-time market insights and predictive modeling.',
-      challenge: 'Complex financial data visualization and real-time processing',
+      description: 'Advanced AI powered financial analytics platform with real time market insights and predictive modeling.',
+      challenge: 'Complex financial data visualization and real time processing',
       solution: 'Microservices architecture with ML pipelines and interactive dashboards',
-      result: '300% increase in user engagement and 40% faster decision making',
+      result: 'Illustrative example, ask us on a call for relevant, verifiable work.',
       image: 'https://images.pexels.com/photos/6802049/pexels-photo-6802049.jpeg?auto=compress&cs=tinysrgb&w=800',
       technologies: ['React', 'Python', 'TensorFlow', 'AWS'],
       gradient: 'brand-gradient-primary'
@@ -34,23 +35,23 @@ const Portfolio: React.FC = () => {
       title: 'Healthcare IoT Platform',
       category: 'enterprise',
       industry: 'Healthcare',
-      description: 'Comprehensive IoT platform connecting medical devices with cloud-based analytics for patient monitoring.',
-      challenge: 'Real-time data processing from multiple IoT devices',
-      solution: 'Edge computing with cloud integration and HIPAA compliance',
-      result: '50% reduction in response time and improved patient outcomes',
+      description: 'Comprehensive IoT platform connecting medical devices with cloud based analytics for patient monitoring.',
+      challenge: 'Real time data processing from multiple IoT devices',
+      solution: 'Edge computing with cloud integration and privacy conscious design',
+      result: 'Illustrative example, ask us on a call for relevant, verifiable work.',
       image: 'https://images.pexels.com/photos/4386431/pexels-photo-4386431.jpeg?auto=compress&cs=tinysrgb&w=800',
       technologies: ['Node.js', 'MongoDB', 'AWS IoT', 'React'],
       gradient: 'brand-gradient-secondary'
     },
     {
       id: 3,
-      title: 'E-Commerce Mobile App',
+      title: 'Ecommerce Mobile App',
       category: 'mobile',
       industry: 'Retail',
-      description: 'Cross-platform mobile application with AR features for virtual product visualization and seamless shopping.',
+      description: 'Cross platform mobile application with AR features for virtual product visualization and seamless shopping.',
       challenge: 'Complex AR integration and payment processing',
       solution: 'React Native with ARKit/ARCore and secure payment gateways',
-      result: '200% increase in mobile conversions and enhanced user experience',
+      result: 'Illustrative example, ask us on a call for relevant, verifiable work.',
       image: 'https://images.pexels.com/photos/4968664/pexels-photo-4968664.jpeg?auto=compress&cs=tinysrgb&w=800',
       technologies: ['React Native', 'ARKit', 'Stripe', 'Firebase'],
       gradient: 'brand-gradient-primary'
@@ -61,9 +62,9 @@ const Portfolio: React.FC = () => {
       category: 'web',
       industry: 'Government',
       description: 'Comprehensive platform for smart city operations including traffic management, energy optimization, and citizen services.',
-      challenge: 'Integration of multiple city systems and real-time data processing',
-      solution: 'Microservices architecture with real-time dashboards and IoT integration',
-      result: '35% improvement in city operations efficiency',
+      challenge: 'Integration of multiple city systems and real time data processing',
+      solution: 'Microservices architecture with real time dashboards and IoT integration',
+      result: 'Illustrative example, ask us on a call for relevant, verifiable work.',
       image: 'https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=800',
       technologies: ['Vue.js', 'Node.js', 'PostgreSQL', 'Docker'],
       gradient: 'brand-gradient-secondary'
@@ -73,10 +74,10 @@ const Portfolio: React.FC = () => {
       title: 'AI Content Generator',
       category: 'ai',
       industry: 'Marketing',
-      description: 'Advanced AI-powered content generation platform for marketing teams with natural language processing capabilities.',
+      description: 'Advanced AI powered content generation platform for marketing teams with natural language processing capabilities.',
       challenge: 'Natural language generation and content optimization',
       solution: 'GPT integration with custom training models and optimization algorithms',
-      result: '400% increase in content production speed',
+      result: 'Illustrative example, ask us on a call for relevant, verifiable work.',
       image: 'https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&cs=tinysrgb&w=800',
       technologies: ['Python', 'OpenAI API', 'React', 'PostgreSQL'],
       gradient: 'brand-gradient-primary'
@@ -87,9 +88,9 @@ const Portfolio: React.FC = () => {
       category: 'enterprise',
       industry: 'Logistics',
       description: 'End-to-end logistics management platform with route optimization, tracking, and automated scheduling.',
-      challenge: 'Complex route optimization and real-time tracking',
-      solution: 'AI-powered routing algorithms with GPS integration and predictive analytics',
-      result: '25% reduction in delivery costs and improved customer satisfaction',
+      challenge: 'Complex route optimization and real time tracking',
+      solution: 'AI powered routing algorithms with GPS integration and predictive analytics',
+      result: 'Illustrative example, ask us on a call for relevant, verifiable work.',
       image: 'https://images.pexels.com/photos/4482900/pexels-photo-4482900.jpeg?auto=compress&cs=tinysrgb&w=800',
       technologies: ['Angular', 'Spring Boot', 'MySQL', 'Google Maps API'],
       gradient: 'brand-gradient-secondary'
@@ -115,7 +116,7 @@ const Portfolio: React.FC = () => {
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
             Explore our collection of innovative projects that showcase our expertise 
-            in delivering cutting-edge solutions across various industries
+            in delivering cutting edge solutions across various industries
           </p>
         </motion.div>
 
@@ -162,18 +163,9 @@ const Portfolio: React.FC = () => {
                   <div className={`absolute inset-0 bg-gradient-to-br ${project.gradient} opacity-0 group-hover:opacity-80 transition-opacity duration-300`} />
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     <div className="flex space-x-4">
-                      <motion.button
-                        className="p-3 bg-white/20 backdrop-blur-sm rounded-full hover:bg-white/30 transition-colors"
-                        whileHover={{ scale: 1.1 }}
-                      >
+                      <Link to="/contact" aria-label="Discuss a similar project" className="p-3 bg-white/20 backdrop-blur-sm rounded-full hover:bg-white/30 transition-colors">
                         <ExternalLink className="w-6 h-6 text-white" />
-                      </motion.button>
-                      <motion.button
-                        className="p-3 bg-white/20 backdrop-blur-sm rounded-full hover:bg-white/30 transition-colors"
-                        whileHover={{ scale: 1.1 }}
-                      >
-                        <Github className="w-6 h-6 text-white" />
-                      </motion.button>
+                      </Link>
                     </div>
                   </div>
                 </div>
@@ -218,13 +210,12 @@ const Portfolio: React.FC = () => {
                     ))}
                   </div>
                   
-                  <motion.button
+                  <Link to="/contact"
                     className="group/btn flex items-center text-primary hover:text-primary/80 transition-colors duration-300 font-medium"
-                    whileHover={{ x: 5 }}
-                  >
-                    <span>View Case Study</span>
+>
+<span>Discuss a Similar Project</span>
                     <ArrowRight className="w-4 h-4 ml-2 group-hover/btn:translate-x-1 transition-transform" />
-                  </motion.button>
+                  </Link>
                 </div>
               </motion.div>
             </motion.div>

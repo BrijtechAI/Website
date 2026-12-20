@@ -25,6 +25,16 @@ jobs:
           node-version: 22
           cache: npm
 
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Generate binary assets
+        run: |
+          pip install pillow
+          python3 scripts/generate_assets.py
+
       - name: Install and build
         run: npm ci && npm run build
 

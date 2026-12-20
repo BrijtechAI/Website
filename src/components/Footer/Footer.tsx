@@ -1,305 +1,123 @@
-import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Twitter, Linkedin, Github, Instagram, ArrowRight } from 'lucide-react';
-import EmailService from '../../services/emailService';
-import { publicUrl } from '../../utils/publicUrl';
+import React, { useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { ArrowUp, ArrowUpRight } from 'lucide-react';
+import { Logo, LogoMark } from '../Logo/Logo';
+import VelocityMarquee from '../ui/velocity-marquee';
+import { COMPANY, LINKEDIN_URL, WHATSAPP_URL } from '../../data/company';
 
+const COLS: [string, [string, string][]][] = [
+  ['Studio', [['About', '/about'], ['Showcase', '/showcase'], ['Work', '/work'], ['Pricing', '/pricing'], ['Blog', '/blog'], ['Careers', '/careers']]],
+  ['Services', [['AI Agents', '/services/ai-agents'], ['Automation', '/services/automation'], ['Custom Software', '/services/custom-software'], ['Web & Mobile', '/services/web-mobile-apps'], ['Cloud & DevOps', '/services/cloud-devops'], ['UI/UX & Data', '/services/ui-ux-data']]],
+  ['Legal', [['Privacy', '/privacy'], ['Terms', '/terms'], ['Cookies', '/cookies'], ['Security', '/security']]],
+];
+const SOCIALS: [string, string][] = [
+  ['LinkedIn', LINKEDIN_URL],
+  ['X', 'https://x.com/BrijtechAI'], ['Instagram', 'https://www.instagram.com/brij.tech/'],
+  ['WhatsApp', WHATSAPP_URL], ['RSS', '/rss.xml'],
+];
+
+/** Footer with motion (21st.dev motion-footer pattern): velocity marquee
+ *  CTA band, giant wordmark letters staggering up with scroll parallax,
+ *  back-to-top. */
 const Footer: React.FC = () => {
-  const navigate = useNavigate();
-  const [newsletterEmail, setNewsletterEmail] = useState('');
-  const [newsletterSubmitting, setNewsletterSubmitting] = useState(false);
-  const [newsletterStatus, setNewsletterStatus] = useState<{
-    type: 'success' | 'error' | null;
-    message: string;
-  }>({ type: null, message: '' });
-
-  // Function to handle footer link clicks with scroll to top
-  const handleFooterLinkClick = (href: string) => {
-    // Navigate to the page
-    navigate(href);
-    
-    // Scroll to top after a short delay to ensure page has loaded
-    setTimeout(() => {
-      window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-      });
-    }, 100);
-  };
-
-  const footerLinks = {
-    company: [
-      { name: 'About Us', href: '/about' },
-      { name: 'Our Team', href: '/about#team' },
-      { name: 'Careers', href: '/careers' },
-      { name: 'Blog', href: '/blog' }
-    ],
-    services: [
-      { name: 'Custom Development', href: '/services#custom-development' },
-      { name: 'Web & Mobile Apps', href: '/services#web-mobile' },
-      { name: 'Cloud & DevOps', href: '/services#cloud-devops' },
-      { name: 'AI/ML Solutions', href: '/services#ai-ml' }
-    ],
-    resources: [
-      { name: 'Portfolio', href: '/portfolio' },
-      { name: 'Case Studies', href: '/portfolio#case-studies' },
-      { name: 'Blog', href: '/blog' },
-      { name: 'Contact', href: '/contact' }
-    ],
-    legal: [
-      { name: 'Privacy Policy', href: '/privacy' },
-      { name: 'Terms of Service', href: '/terms' },
-      { name: 'Cookie Policy', href: '/cookies' },
-      { name: 'Security', href: '/security' }
-    ]
-  };
-
-  const socialLinks = [
-    { icon: Twitter, href: 'https://x.com/BrijtechAI', name: 'Twitter' },
-    { icon: Linkedin, href: 'https://www.linkedin.com/in/brijtech/', name: 'LinkedIn' },
-    { icon: Github, href: 'https://github.com/BrijtechAI', name: 'GitHub' },
-    { icon: Instagram, href: 'https://www.instagram.com/brij.tech/', name: 'Instagram' }
-  ];
-
-  const handleNewsletterSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setNewsletterSubmitting(true);
-    setNewsletterStatus({ type: null, message: '' });
-
-    try {
-      const result = await EmailService.processNewsletterSignup({
-        email: newsletterEmail,
-        source: 'footer',
-      });
-      setNewsletterStatus({
-        type: result.success ? 'success' : 'error',
-        message: result.message,
-      });
-      if (result.success) {
-        setNewsletterEmail('');
-      }
-    } catch {
-      setNewsletterStatus({
-        type: 'error',
-        message:
-          'Could not complete signup. Please try again or email support@brijtech.in',
-      });
-    } finally {
-      setNewsletterSubmitting(false);
-    }
-  };
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] });
+  const wordY = useTransform(scrollYProgress, [0, 1], [reduce ? 0 : 70, 0]);
+  const wordOpacity = useTransform(scrollYProgress, [0, 0.7], [reduce ? 1 : 0.25, 1]);
 
   return (
-    <footer className="bg-background border-t border-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Main Footer Content */}
-        <div className="py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8">
-          {/* Company Info */}
-          <div className="lg:col-span-2">
-            <Link to="/">
-              <motion.div
-                className="flex items-center space-x-3 mb-6"
-                whileHover={{ scale: 1.05, y: -2 }}
-                transition={{ type: "spring", stiffness: 400, damping: 10 }}
-              >
-                <motion.img 
-                  src={publicUrl('logo.png')} 
-                  alt="Brijtech Logo" 
-                  className="w-12 h-12 object-contain"
-                  whileHover={{ rotate: 360 }}
-                  transition={{ duration: 0.6 }}
-                />
-                <motion.span 
-                  className="text-2xl font-orbitron font-bold brand-text-gradient"
-                  whileHover={{ scale: 1.05 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  BrijTech
-                </motion.span>
-              </motion.div>
-            </Link>
-            
-            <p className="text-muted-foreground mb-6 leading-relaxed">
-              Engineering the Future of Software. We transform ambitious ideas into 
-              scalable, intelligent solutions that drive innovation and business growth.
+    <footer ref={ref} className="grain grain-dark relative overflow-hidden bg-ink text-paper">
+      <Link to="/contact" aria-label="Start a project"
+        className="relative z-10 block border-b border-paper/15 bg-signal py-3 text-ink transition-colors hover:bg-paper">
+        <VelocityMarquee items={['Start a project', 'Book a free call', 'Automate the busywork', 'Reply within 1 business day']} />
+      </Link>
+      <div className="relative z-10 mx-auto max-w-[1440px] px-5 pt-16 md:px-10 md:pt-24">
+        <div className="grid gap-12 border-b border-paper/15 pb-14 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <Logo variant="paper" size={38} animate="hover" />
+            <p className="mt-6 font-kicker text-[11px] uppercase tracking-[0.2em] text-signal">AI first development studio</p>
+            <p className="mt-5 max-w-md font-display text-3xl font-bold leading-[1.05] tracking-tight">
+              One team.<br /><span className="font-serif font-normal italic text-signal">Working worldwide.</span>
             </p>
-            
-            {/* Contact Info */}
-            <div className="space-y-3">
-              <div className="flex items-center space-x-3 text-sm text-muted-foreground">
-                <Mail className="w-4 h-4 text-primary" />
-                <a href="mailto:support@brijtech.in" className="hover:text-primary transition-colors">
-                  support@brijtech.in
-                </a>
-              </div>
-              <div className="flex items-center space-x-3 text-sm text-muted-foreground">
-                <Phone className="w-4 h-4 text-primary" />
-                <a href="tel:+919782174123" className="hover:text-primary transition-colors">
-                  +91 9782174123
-                </a>
-              </div>
-              <div className="flex items-start space-x-3 text-sm text-muted-foreground">
-                <MapPin className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                <span className="leading-relaxed">
-                  San Francisco, CA
-                  <br />
-                  Bangalore, India
-                </span>
-              </div>
+            <div className="mt-8 space-y-1.5 font-kicker text-[13px] text-paper/70">
+              <p>Remote first · Working worldwide</p>
+              <p><a className="underline decoration-signal underline-offset-4 hover:text-signal" href="mailto:support@brijtech.in">support@brijtech.in</a></p>
+              <p><a className="hover:text-signal" href="tel:+919782174123">+91 9782174123</a> · <a className="underline decoration-signal underline-offset-4 hover:text-signal" href={WHATSAPP_URL} target="_blank" rel="noreferrer">WhatsApp us</a> · Reply within 1 business day</p>
+              {COMPANY.legalEntityName && <p>{COMPANY.legalEntityName}{COMPANY.legalAddress ? `, ${COMPANY.legalAddress}` : ''}</p>}
             </div>
           </div>
-
-          {/* Footer Links */}
-          <div>
-            <h4 className="font-orbitron font-semibold mb-4">Company</h4>
-            <ul className="space-y-3">
-              {footerLinks.company.map((link, index) => (
-                <li key={index}>
-                  <button
-                    onClick={() => handleFooterLinkClick(link.href)}
-                    className="text-muted-foreground hover:text-primary transition-colors duration-300 text-sm flex items-center group w-full text-left"
-                  >
-                    <span>{link.name}</span>
-                    <ArrowRight className="w-3 h-3 ml-1 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300" />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-orbitron font-semibold mb-4">Services</h4>
-            <ul className="space-y-3">
-              {footerLinks.services.map((link, index) => (
-                <li key={index}>
-                  <button
-                    onClick={() => handleFooterLinkClick(link.href)}
-                    className="text-muted-foreground hover:text-primary transition-colors duration-300 text-sm flex items-center group w-full text-left"
-                  >
-                    <span>{link.name}</span>
-                    <ArrowRight className="w-3 h-3 ml-1 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300" />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-orbitron font-semibold mb-4">Resources</h4>
-            <ul className="space-y-3">
-              {footerLinks.resources.map((link, index) => (
-                <li key={index}>
-                  <button
-                    onClick={() => handleFooterLinkClick(link.href)}
-                    className="text-muted-foreground hover:text-primary transition-colors duration-300 text-sm flex items-center group w-full text-left"
-                  >
-                    <span>{link.name}</span>
-                    <ArrowRight className="w-3 h-3 ml-1 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300" />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-orbitron font-semibold mb-4">Legal</h4>
-            <ul className="space-y-3">
-              {footerLinks.legal.map((link, index) => (
-                <li key={index}>
-                  <button
-                    onClick={() => handleFooterLinkClick(link.href)}
-                    className="text-muted-foreground hover:text-primary transition-colors duration-300 text-sm flex items-center group w-full text-left"
-                  >
-                    <span>{link.name}</span>
-                    <ArrowRight className="w-3 h-3 ml-1 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300" />
-                  </button>
-                </li>
+          {COLS.map(([title, links]) => (
+            <nav key={title} className="lg:col-span-2" aria-label={title}>
+              <p className="font-kicker text-[11px] uppercase tracking-[0.2em] text-paper/65">{title}</p>
+              <ul className="mt-5 space-y-3">
+                {links.map(([label, to]) => (
+                  <li key={label}>
+                    <Link to={to} className="group relative text-[15px] font-medium text-paper/85 transition-colors hover:text-signal">
+                      {label}
+                      <span className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-signal transition-transform duration-300 group-hover:scale-x-100" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+          <div className="lg:col-span-1">
+            <p className="font-kicker text-[11px] uppercase tracking-[0.2em] text-paper/65">Elsewhere</p>
+            <ul className="mt-5 space-y-3">
+              {SOCIALS.map(([label, href]) => (
+                <li key={label}><a href={href} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-1 text-[15px] font-medium text-paper/85 hover:text-signal">{label}<ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition-opacity group-hover:opacity-100" /></a></li>
               ))}
             </ul>
           </div>
         </div>
 
-        {/* Newsletter Subscription */}
-        <div className="py-8 border-t border-border">
-          <div className="grid md:grid-cols-2 gap-8 items-center">
-            <div>
-              <h4 className="font-orbitron font-semibold text-xl mb-2">
-                Stay Updated with Tech Insights
-              </h4>
-              <p className="text-muted-foreground">
-                Get the latest trends, insights, and updates on cutting-edge technology.
-              </p>
-            </div>
-            <form onSubmit={handleNewsletterSubmit} className="flex flex-col gap-3">
-              <div className="flex flex-col sm:flex-row gap-3 sm:space-x-3 sm:space-y-0">
-                <input
-                  type="email"
-                  name="newsletter-email"
-                  autoComplete="email"
-                  value={newsletterEmail}
-                  onChange={(e) => setNewsletterEmail(e.target.value)}
-                  placeholder="Enter your email"
-                  required
-                  disabled={newsletterSubmitting}
-                  className="flex-1 px-4 py-3 glass rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all duration-300 disabled:opacity-60"
-                />
-                <motion.button
-                  type="submit"
-                  disabled={newsletterSubmitting}
-                  className="brand-gradient-primary text-white px-6 py-3 rounded-2xl font-medium hover:shadow-lg transition-all duration-300 disabled:opacity-60 shrink-0"
-                  whileHover={newsletterSubmitting ? undefined : { scale: 1.05 }}
-                  whileTap={newsletterSubmitting ? undefined : { scale: 0.95 }}
-                >
-                  {newsletterSubmitting ? 'Subscribing…' : 'Subscribe'}
-                </motion.button>
-              </div>
-              {newsletterStatus.type && (
-                <p
-                  className={`text-sm ${
-                    newsletterStatus.type === 'success'
-                      ? 'text-green-600 dark:text-green-400'
-                      : 'text-destructive'
-                  }`}
-                  role="status"
-                >
-                  {newsletterStatus.message}
-                </p>
-              )}
-            </form>
-          </div>
-        </div>
+        <motion.div aria-hidden style={{ y: wordY, opacity: wordOpacity }}
+          className="flex select-none items-center gap-[2.5vw] whitespace-nowrap pb-4 pt-8 font-display text-[clamp(2.6rem,10vw,10rem)] font-extrabold leading-[1.05] tracking-[-0.05em] text-paper">
+          <motion.span
+            initial={reduce ? false : { rotate: -14, scale: 0.7, opacity: 0 }}
+            whileInView={{ rotate: 0, scale: 1, opacity: 1 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ type: 'spring', stiffness: 160, damping: 16 }}
+            className="shrink-0">
+            <LogoMark variant="paper" size="clamp(2.6rem,10vw,10rem)" animate="idle" />
+          </motion.span>
+          <span className="-mb-[0.24em] flex overflow-hidden pb-[0.24em] pt-[0.06em]">
+            {'brijtech'.split('').map((ch, i) => (
+              <motion.span key={i} className={`inline-block ${ch === 'i' ? 'text-signal' : ''}`}
+                initial={reduce ? false : { y: '70%', opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.7, delay: i * 0.055, ease: [0.22, 1, 0.36, 1] }}>
+                {ch}
+              </motion.span>
+            ))}
+            <motion.span className="inline-block text-signal"
+              initial={reduce ? false : { y: '60%', scale: 0.4 }}
+              whileInView={{ y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0 }}
+              transition={{ type: 'spring', stiffness: 300, damping: 14, delay: 0.5 }}>
+              .
+            </motion.span>
+          </span>
+        </motion.div>
 
-        {/* Bottom Footer */}
-        <div className="py-8 border-t border-border flex flex-col md:flex-row justify-between items-center">
-          <p className="text-muted-foreground text-sm mb-4 md:mb-0">
-            © 2025 Brijtech. All rights reserved. Engineering the Future of Software.
-          </p>
-          
-          {/* Social Links */}
-          <div className="flex space-x-4">
-            {socialLinks.map((social, index) => {
-              const Icon = social.icon;
-              return (
-                <motion.a
-                  key={index}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-10 h-10 glass rounded-full flex items-center justify-center hover:glow transition-all duration-300"
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.95 }}
-                  aria-label={social.name}
-                >
-                  <Icon className="w-5 h-5" />
-                </motion.a>
-              );
-            })}
-          </div>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-paper/15 pb-28 pt-6 font-kicker text-[11px] uppercase tracking-[0.14em] text-paper/65 md:pb-24">
+          <span>© {new Date().getFullYear()} {COMPANY.legalEntityName || 'BrijTech'} · Working worldwide</span>
+          <span className="hidden md:inline">AI agents · Automation · Custom software</span>
+          <span className="flex items-center gap-5">
+            <button type="button" onClick={() => window.dispatchEvent(new Event('brijtech:open-cookie-settings'))} className="hover:text-signal">Cookie settings</button>
+            <Link to="/contact" className="text-signal hover:underline">Start a project →</Link>
+            <button type="button" aria-label="Back to top"
+              onClick={() => window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })}
+              className="group inline-flex items-center gap-1.5 text-paper/70 hover:text-signal">
+              Top <ArrowUp className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5" />
+            </button>
+          </span>
         </div>
       </div>
     </footer>
   );
 };
-
 export default Footer;

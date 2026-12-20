@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { publicUrl } from '../../utils/publicUrl';
 import { ArrowRight, Play, CheckCircle, Users, Award, TrendingUp, Brain, Zap } from 'lucide-react';
@@ -35,7 +36,7 @@ const Hero: React.FC = () => {
               transition={{ duration: 0.6, delay: 0.2 }}
             >
               <Brain className="w-4 h-4 animate-pulse-slow" />
-              <span>AI-Powered Software Development</span>
+              <span>Remote first studio · Clients worldwide</span>
             </motion.div>
 
             {/* Main Headline */}
@@ -56,8 +57,9 @@ const Hero: React.FC = () => {
               animate={heroVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
               transition={{ duration: 0.8, delay: 0.4 }}
             >
-              Innovative software development powered by artificial intelligence. 
-              We transform businesses with cutting-edge AI-driven solutions.
+              BrijTech is a remote first AI and software development studio
+              building web, mobile and AI products for clients worldwide, 
+              with daily timezone overlap and USD pricing.
             </motion.p>
 
             {/* Key Benefits */}
@@ -68,10 +70,10 @@ const Hero: React.FC = () => {
               transition={{ duration: 0.8, delay: 0.6 }}
             >
               {[
-                'Enterprise-grade security',
-                'Agile development process',
-                'Innovative software architecture',
-                'Custom Software Development Solutions'
+                'Daily overlap with your working day',
+                'Clients across time zones',
+                'Agile, transparent delivery',
+                'Reply within 1 business day'
               ].map((benefit, index) => (
                 <motion.div 
                   key={index} 
@@ -95,30 +97,18 @@ const Hero: React.FC = () => {
               transition={{ duration: 0.8, delay: 0.8 }}
             >
               {/* Start Your AI Project Button */}
-              <motion.button
-                className="brand-gradient-primary text-white px-8 py-4 rounded-2xl font-semibold flex items-center space-x-2 hover:shadow-lg transition-all duration-300 hover-glow"
-                whileHover={{ scale: 1.05, y: -2 }}
-                whileTap={{ scale: 0.95 }}
-                initial={{ opacity: 0, x: -20 }}
-                animate={heroVisible ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
-                transition={{ duration: 0.6, delay: 0.9 }}
-              >
+              <Link to="/contact"
+                className="brand-gradient-primary text-white px-8 py-4 rounded-2xl font-semibold flex items-center space-x-2 hover:shadow-lg transition-all duration-300 hover-glow">
                 <span>Start Your AI Project</span>
                 <ArrowRight className="w-5 h-5 animate-pulse-slow" />
-              </motion.button>
+              </Link>
 
               {/* View AI Solutions Button */}
-              <motion.button
-                className="brand-gradient-secondary text-white px-8 py-4 rounded-2xl font-semibold flex items-center space-x-2 hover:shadow-lg transition-all duration-300 hover-glow"
-                whileHover={{ scale: 1.05, y: -2 }}
-                whileTap={{ scale: 0.95 }}
-                initial={{ opacity: 0, x: 20 }}
-                animate={heroVisible ? { opacity: 1, x: 0 } : { opacity: 0, x: 20 }}
-                transition={{ duration: 0.6, delay: 1.0 }}
-              >
+              <Link to="/services"
+                className="brand-gradient-secondary text-white px-8 py-4 rounded-2xl font-semibold flex items-center space-x-2 hover:shadow-lg transition-all duration-300 hover-glow">
                 <Play className="w-5 h-5 animate-pulse-slow" />
                 <span>View AI Solutions</span>
-              </motion.button>
+              </Link>
             </motion.div>
           </motion.div>
 
@@ -129,10 +119,10 @@ const Hero: React.FC = () => {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="relative flex justify-center items-center"
           >
-            <div className="w-[1000px] h-full flex items-center justify-center">
+            <div className="w-full max-w-[1000px] h-full flex items-center justify-center">
               <motion.img
-                src={publicUrl('bridge img.png')}
-                alt="Futuristic AI Bridge - Bridging Technology Gaps with AI"
+                src={publicUrl('bridge-hero.webp')}
+                alt="Illustration of an AI bridge connecting systems" loading="lazy" decoding="async"
                 className="w-full h-full max-w-4xl object-contain"
                 whileHover={{ scale: 1.05 }}
                 transition={{ duration: 0.3 }}
@@ -150,10 +140,10 @@ const Hero: React.FC = () => {
           transition={{ duration: 0.8, delay: 1 }}
         >
           {[
-            { icon: Users, number: '500+', label: 'AI Solutions Delivered' },
-            { icon: Award, number: '98%', label: 'Client Satisfaction' },
-            { icon: TrendingUp, number: '50+', label: 'Businesses Transformed' },
-            { icon: CheckCircle, number: '24/7', label: 'support & maintenance' },
+            { icon: Users, number: 'Remote', label: 'Remote first studio' },
+            { icon: Award, number: 'Global', label: 'Clients across time zones' },
+            { icon: TrendingUp, number: 'USD', label: 'Clear, upfront pricing' },
+            { icon: CheckCircle, number: '1 day', label: 'Response within 1 business day' },
           ].map((stat, index) => {
             const Icon = stat.icon;
             return (

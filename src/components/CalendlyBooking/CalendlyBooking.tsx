@@ -23,6 +23,18 @@ const CalendlyBooking: React.FC<CalendlyBookingProps> = ({
   calendlyUrl = 'https://calendly.com/brijtech2025/30min' // Set notification/reminder email to support@brijtech.in in Calendly account settings
 }) => {
   useEffect(() => {
+    if (isOpen && !window.Calendly) {
+      const css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = 'https://assets.calendly.com/assets/external/widget.css';
+      document.head.appendChild(css);
+      const js = document.createElement('script');
+      js.src = 'https://assets.calendly.com/assets/external/widget.js';
+      js.async = true;
+      js.onload = () => window.Calendly?.initPopupWidget({ url: calendlyUrl });
+      js.onerror = () => window.open(calendlyUrl, '_blank');
+      document.head.appendChild(js);
+    }
     if (isOpen && window.Calendly) {
       // Initialize Calendly popup widget
       window.Calendly.initPopupWidget({
@@ -68,7 +80,7 @@ const CalendlyBooking: React.FC<CalendlyBookingProps> = ({
                     Schedule Consultation
                   </h3>
                   <p className="text-sm text-gray-600 dark:text-gray-400">
-                    Book a free 30-minute consultation
+                    Book a free 30 minute consultation
                   </p>
                 </div>
               </div>
@@ -87,7 +99,7 @@ const CalendlyBooking: React.FC<CalendlyBookingProps> = ({
               <div className="flex items-center space-x-3">
                 <Clock className="w-5 h-5 text-primary" />
                 <span className="text-sm text-gray-700 dark:text-gray-300">
-                  30-minute free consultation
+                  30 minute free consultation
                 </span>
               </div>
               <div className="flex items-center space-x-3">
@@ -99,7 +111,7 @@ const CalendlyBooking: React.FC<CalendlyBookingProps> = ({
               <div className="flex items-center space-x-3">
                 <Mail className="w-5 h-5 text-accent" />
                 <span className="text-sm text-gray-700 dark:text-gray-300">
-                  Follow-up resources provided
+                  Follow up resources provided
                 </span>
               </div>
             </div>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <title>BrijTech Blog</title>
+  <link>https://brijtech.in/blog</link>
+  <description>Practical notes on AI agents, automation and software from BrijTech.</description>
+  <language>en</language>
+  <item>
+    <title>The Future of AI in Software Development</title>
+    <link>https://brijtech.in/blog/future-of-ai-in-software-development</link>
+    <guid>https://brijtech.in/blog/future-of-ai-in-software-development</guid>
+    <description>Exploring how artificial intelligence is revolutionizing the way we build and deploy software applications.</description>
+    <pubDate>Wed, 15 Jan 2025 00:00:00 +0000</pubDate>
+    <author>BrijTech Team</author>
+  </item>
+  <item>
+    <title>Cloud native Architecture: Best Practices for 2025</title>
+    <link>https://brijtech.in/blog/cloud-native-architecture-best-practices</link>
+    <guid>https://brijtech.in/blog/cloud-native-architecture-best-practices</guid>
+    <description>A comprehensive guide to building scalable, resilient applications using cloud native principles.</description>
+    <pubDate>Sun, 12 Jan 2025 00:00:00 +0000</pubDate>
+    <author>BrijTech Team</author>
+  </item>
+  <item>
+    <title>React 19: What's New and How It Changes Everything</title>
+    <link>https://brijtech.in/blog/react-19-whats-new</link>
+    <guid>https://brijtech.in/blog/react-19-whats-new</guid>
+    <description>Deep dive into the latest React features and how they improve developer experience and application performance.</description>
+    <pubDate>Fri, 10 Jan 2025 00:00:00 +0000</pubDate>
+    <author>BrijTech Team</author>
+  </item>
+  <item>
+    <title>Cybersecurity in the Age of Remote Work</title>
+    <link>https://brijtech.in/blog/cybersecurity-in-the-age-of-remote-work</link>
+    <guid>https://brijtech.in/blog/cybersecurity-in-the-age-of-remote-work</guid>
+    <description>Essential security practices and tools for protecting your applications and data in a distributed workforce.</description>
+    <pubDate>Wed, 08 Jan 2025 00:00:00 +0000</pubDate>
+    <author>BrijTech Team</author>
+  </item>
+  <item>
+    <title>Building Scalable APIs with GraphQL and Node.js</title>
+    <link>https://brijtech.in/blog/building-scalable-apis-with-graphql-and-nodejs</link>
+    <guid>https://brijtech.in/blog/building-scalable-apis-with-graphql-and-nodejs</guid>
+    <description>Learn how to create efficient, flexible APIs that can grow with your application needs.</description>
+    <pubDate>Sun, 05 Jan 2025 00:00:00 +0000</pubDate>
+    <author>BrijTech Team</author>
+  </item>
+  <item>
+    <title>The Rise of Low-Code/No code Platforms</title>
+    <link>https://brijtech.in/blog/rise-of-low-code-no-code-platforms</link>
+    <guid>https://brijtech.in/blog/rise-of-low-code-no-code-platforms</guid>
+    <description>Examining the impact of low-code solutions on traditional software development and when to use them.</description>
+    <pubDate>Fri, 03 Jan 2025 00:00:00 +0000</pubDate>
+    <author>BrijTech Team</author>
+  </item>
+</channel></rss>

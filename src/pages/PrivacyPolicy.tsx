@@ -1,192 +1,196 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Shield, Eye, Lock, Users } from 'lucide-react';
+import LegalLayout, { type LegalSection } from '@/components/ui/legal-layout';
 
-const PrivacyPolicy: React.FC = () => {
-  const sections = [
-    {
-      icon: Shield,
-      title: 'Information We Collect',
-      content: `We collect information you provide directly to us, such as when you create an account, contact us, or use our services. This may include:
-      
-      • Personal information (name, email address, phone number)
-      • Company information (company name, job title, industry)
-      • Technical information (IP address, browser type, device information)
-      • Usage data (how you interact with our services)
-      • Communication data (messages, feedback, support requests)`
-    },
-    {
-      icon: Eye,
-      title: 'How We Use Your Information',
-      content: `We use the information we collect to:
-      
-      • Provide, maintain, and improve our services
-      • Process transactions and send related information
-      • Send technical notices, updates, and support messages
-      • Respond to your comments, questions, and customer service requests
-      • Communicate with you about products, services, and events
-      • Monitor and analyze trends, usage, and activities
-      • Detect, investigate, and prevent fraudulent transactions`
-    },
-    {
-      icon: Lock,
-      title: 'Information Security',
-      content: `We implement appropriate technical and organizational measures to protect your personal information:
-      
-      • Encryption of data in transit and at rest
-      • Regular security assessments and audits
-      • Access controls and authentication mechanisms
-      • Employee training on data protection
-      • Incident response procedures
-      • Compliance with industry security standards
-      • Regular backup and disaster recovery procedures`
-    },
-    {
-      icon: Users,
-      title: 'Information Sharing',
-      content: `We do not sell, trade, or otherwise transfer your personal information to third parties except:
-      
-      • With your explicit consent
-      • To trusted service providers who assist in our operations
-      • When required by law or to protect our rights
-      • In connection with a merger, acquisition, or sale of assets
-      • To prevent fraud or security threats
-      • For legitimate business purposes with appropriate safeguards`
-    }
-  ];
+const List = ({ items }: { items: string[] }) => (
+  <ul>
+    {items.map((item) => (
+      <li key={item}>{item}</li>
+    ))}
+  </ul>
+);
 
-  return (
-    <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="py-24 bg-gradient-to-br from-background via-muted/20 to-background">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center"
-          >
-            <h1 className="text-4xl md:text-6xl font-orbitron font-bold mb-6">
-              Privacy <span className="gradient-text">Policy</span>
-            </h1>
-            <p className="text-xl text-muted-foreground leading-relaxed mb-8">
-              Your privacy is important to us. This policy explains how we collect, 
-              use, and protect your personal information.
-            </p>
-            <div className="glass p-4 rounded-2xl inline-block">
-              <p className="text-sm text-muted-foreground">
-                Last updated: January 15, 2025
-              </p>
-            </div>
-          </motion.div>
-        </div>
-      </section>
+const sections: LegalSection[] = [
+  {
+    id: 'information-we-collect',
+    title: 'Information We Collect',
+    body: (
+      <>
+        <p>
+          We collect information you provide directly to us, such as when you create an
+          account, contact us, or use our services. This may include:
+        </p>
+        <List
+          items={[
+            'Personal information (name, email address, phone number)',
+            'Company information (company name, job title, industry)',
+            'Technical information (IP address, browser type, device information)',
+            'Usage data (how you interact with our services)',
+            'Communication data (messages, feedback, support requests)',
+          ]}
+        />
+      </>
+    ),
+  },
+  {
+    id: 'how-we-use-your-information',
+    title: 'How We Use Your Information',
+    body: (
+      <>
+        <p>We use the information we collect to:</p>
+        <List
+          items={[
+            'Provide, maintain, and improve our services',
+            'Process transactions and send related information',
+            'Send technical notices, updates, and support messages',
+            'Respond to your comments, questions, and customer service requests',
+            'Communicate with you about products, services, and events',
+            'Monitor and analyze trends, usage, and activities',
+            'Detect, investigate, and prevent fraudulent transactions',
+          ]}
+        />
+      </>
+    ),
+  },
+  {
+    id: 'information-security',
+    title: 'Information Security',
+    body: (
+      <>
+        <p>
+          We implement appropriate technical and organizational measures to protect your
+          personal information:
+        </p>
+        <List
+          items={[
+            'Encryption of data in transit and at rest',
+            'Regular security assessments and audits',
+            'Access controls and authentication mechanisms',
+            'Employee training on data protection',
+            'Incident response procedures',
+            'Compliance with industry security standards',
+            'Regular backup and disaster recovery procedures',
+          ]}
+        />
+      </>
+    ),
+  },
+  {
+    id: 'information-sharing',
+    title: 'Information Sharing',
+    body: (
+      <>
+        <p>
+          We do not sell, trade, or otherwise transfer your personal information to third
+          parties except:
+        </p>
+        <List
+          items={[
+            'With your explicit consent',
+            'To trusted service providers who assist in our operations',
+            'When required by law or to protect our rights',
+            'In connection with a merger, acquisition, or sale of assets',
+            'To prevent fraud or security threats',
+            'For legitimate business purposes with appropriate safeguards',
+          ]}
+        />
+      </>
+    ),
+  },
+  {
+    id: 'your-rights-and-choices',
+    title: 'Your Rights and Choices',
+    body: (
+      <>
+        <p>You have the following rights regarding your personal information:</p>
+        <List
+          items={[
+            'Access: Request access to your personal information',
+            'Correction: Request correction of inaccurate information',
+            'Deletion: Request deletion of your personal information',
+            'Portability: Request transfer of your information',
+            'Objection: Object to processing of your information',
+            'Restriction: Request restriction of processing',
+          ]}
+        />
+        <p>
+          To exercise these rights, please contact us at{' '}
+          <a href="mailto:support@brijtech.in">support@brijtech.in</a>.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: 'cookies-and-tracking',
+    title: 'Cookies and Tracking',
+    body: (
+      <>
+        <p>We use cookies and similar tracking technologies to:</p>
+        <List
+          items={[
+            'Remember your preferences and settings',
+            'Analyze website traffic and usage patterns',
+            'Provide personalized content and advertisements',
+            'Improve our services and user experience',
+          ]}
+        />
+        <p>
+          Analytics cookies (Google Analytics and Google Tag Manager) load only after you
+          accept them in our cookie banner. If you decline, no analytics scripts run. You
+          can change your choice anytime from Cookie settings in the footer, or control
+          cookies through your browser settings.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: 'service-providers',
+    title: 'Service Providers We Use',
+    body: (
+      <>
+        <p>To run this website and reply to enquiries we use a small set of providers:</p>
+        <List
+          items={[
+            'EmailJS, to deliver contact form, audit checklist and newsletter emails',
+            'Calendly, to book consultation calls you schedule',
+            'Google Analytics and Google Tag Manager, only with your cookie consent',
+            'WhatsApp, only if you choose to message us there',
+          ]}
+        />
+        <p>
+          Each provider processes data under its own privacy policy. We do not sell your
+          personal information.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: 'contact-information',
+    title: 'Contact Information',
+    body: (
+      <>
+        <p>
+          If you have any questions about this Privacy Policy or our data practices, please
+          contact us:
+        </p>
+        <p>
+          <strong>Email:</strong>{' '}
+          <a href="mailto:support@brijtech.in">support@brijtech.in</a>
+          <br />
+          <strong>Studio:</strong> Remote first, working worldwide
+        </p>
+      </>
+    ),
+  },
+];
 
-      {/* Content Sections */}
-      <section className="py-24">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="space-y-12">
-            {sections.map((section, index) => {
-              const Icon = section.icon;
-              return (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 50 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  viewport={{ once: true }}
-                  className="glass p-8 rounded-3xl"
-                >
-                  <div className="flex items-center mb-6">
-                    <div className="w-12 h-12 brand-gradient-primary rounded-2xl flex items-center justify-center mr-4">
-                      <Icon className="w-6 h-6 text-white" />
-                    </div>
-                    <h2 className="text-2xl font-orbitron font-semibold">
-                      {section.title}
-                    </h2>
-                  </div>
-                  <div className="text-muted-foreground leading-relaxed whitespace-pre-line">
-                    {section.content}
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-
-          {/* Additional Sections */}
-          <div className="mt-12 space-y-8">
-            <motion.div
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-              className="glass p-8 rounded-3xl"
-            >
-              <h2 className="text-2xl font-orbitron font-semibold mb-6">
-                Your Rights and Choices
-              </h2>
-              <div className="text-muted-foreground leading-relaxed space-y-4">
-                <p>You have the following rights regarding your personal information:</p>
-                <ul className="list-disc list-inside space-y-2 ml-4">
-                  <li>Access: Request access to your personal information</li>
-                  <li>Correction: Request correction of inaccurate information</li>
-                  <li>Deletion: Request deletion of your personal information</li>
-                  <li>Portability: Request transfer of your information</li>
-                  <li>Objection: Object to processing of your information</li>
-                  <li>Restriction: Request restriction of processing</li>
-                </ul>
-                <p>To exercise these rights, please contact us at support@brijtech.in.</p>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-              className="glass p-8 rounded-3xl"
-            >
-              <h2 className="text-2xl font-orbitron font-semibold mb-6">
-                Cookies and Tracking
-              </h2>
-              <div className="text-muted-foreground leading-relaxed space-y-4">
-                <p>We use cookies and similar tracking technologies to:</p>
-                <ul className="list-disc list-inside space-y-2 ml-4">
-                  <li>Remember your preferences and settings</li>
-                  <li>Analyze website traffic and usage patterns</li>
-                  <li>Provide personalized content and advertisements</li>
-                  <li>Improve our services and user experience</li>
-                </ul>
-                <p>You can control cookies through your browser settings. However, disabling cookies may affect the functionality of our services.</p>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-              className="glass p-8 rounded-3xl"
-            >
-              <h2 className="text-2xl font-orbitron font-semibold mb-6">
-                Contact Information
-              </h2>
-              <div className="text-muted-foreground leading-relaxed">
-                <p className="mb-4">
-                  If you have any questions about this Privacy Policy or our data practices, please contact us:
-                </p>
-                <div className="space-y-2">
-                  <p><strong>Email:</strong> support@brijtech.in</p>
-                  <p><strong>Phone:</strong> +91 9782174123</p>
-                  <p><strong>Address:</strong> San Francisco, CA; Bangalore, India</p>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-    </div>
-  );
-};
+const PrivacyPolicy: React.FC = () => (
+  <LegalLayout
+    title="Privacy"
+    serifAccent="policy"
+    intro="Your privacy is important to us. This policy explains how we collect, use, and protect your personal information."
+    updated="December 21, 2026"
+    sections={sections}
+  />
+);
 
 export default PrivacyPolicy;

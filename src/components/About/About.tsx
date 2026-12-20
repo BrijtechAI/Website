@@ -7,12 +7,12 @@ const About: React.FC = () => {
     {
       icon: Target,
       title: 'Our Mission',
-      description: 'To innovate and empower businesses with next-generation technology solutions that drive sustainable growth and competitive advantage.'
+      description: 'To innovate and empower businesses with next generation technology solutions that drive sustainable growth and competitive advantage.'
     },
     {
       icon: Eye,
       title: 'Our Vision',
-      description: 'To be the global leader in futuristic software development, shaping the digital landscape of tomorrow through cutting-edge innovation.'
+      description: 'To be a trusted remote first engineering partner for ambitious teams around the world.'
     },
     {
       icon: Heart,
@@ -37,11 +37,11 @@ const About: React.FC = () => {
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-900 dark:text-white">
-            About <span className="gradient-text">Brijtech</span>
+            About <span className="gradient-text">BrijTech</span>
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
-            We are a forward-thinking software development company specializing in creating 
-            innovative, scalable solutions that transform businesses and accelerate digital transformation
+            BrijTech is a remote first software development studio working
+            with clients across time zones worldwide on AI, web and mobile products.
           </p>
         </motion.div>
 
@@ -86,10 +86,10 @@ const About: React.FC = () => {
         >
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {[
-              { number: '5+', label: 'Years of Excellence' },
-              { number: '100+', label: 'Expert Developers' },
-              { number: '25+', label: 'Countries Served' },
-              { number: '99.9%', label: 'Uptime Guarantee' },
+              { number: 'Remote', label: 'Remote first studio' },
+              { number: 'Global', label: 'Clients across time zones' },
+              { number: 'Overlap', label: 'Daily timezone overlap' },
+              { number: 'USD', label: 'Transparent pricing' },
             ].map((stat, index) => (
               <motion.div
                 key={index}
