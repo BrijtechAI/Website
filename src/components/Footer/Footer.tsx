@@ -50,7 +50,7 @@ const Footer: React.FC = () => {
           </div>
           {COLS.map(([title, links]) => (
             <nav key={title} className="lg:col-span-2" aria-label={title}>
-              <p className="font-kicker text-[11px] uppercase tracking-[0.2em] text-paper/50">{title}</p>
+              <p className="font-kicker text-[11px] uppercase tracking-[0.2em] text-paper/65">{title}</p>
               <ul className="mt-5 space-y-3">
                 {links.map(([label, to]) => (
                   <li key={label}>
@@ -64,7 +64,7 @@ const Footer: React.FC = () => {
             </nav>
           ))}
           <div className="lg:col-span-1">
-            <p className="font-kicker text-[11px] uppercase tracking-[0.2em] text-paper/50">Elsewhere</p>
+            <p className="font-kicker text-[11px] uppercase tracking-[0.2em] text-paper/65">Elsewhere</p>
             <ul className="mt-5 space-y-3">
               {SOCIALS.map(([label, href]) => (
                 <li key={label}><a href={href} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-1 text-[15px] font-medium text-paper/85 hover:text-signal">{label}<ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition-opacity group-hover:opacity-100" /></a></li>
@@ -103,7 +103,7 @@ const Footer: React.FC = () => {
           </span>
         </motion.div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-paper/15 pb-28 pt-6 font-kicker text-[11px] uppercase tracking-[0.14em] text-paper/50 md:pb-24">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-paper/15 pb-28 pt-6 font-kicker text-[11px] uppercase tracking-[0.14em] text-paper/65 md:pb-24">
           <span>© {new Date().getFullYear()} {COMPANY.legalEntityName || 'BrijTech'} · Working worldwide</span>
           <span className="hidden md:inline">AI agents · Automation · Custom software</span>
           <span className="flex items-center gap-5">

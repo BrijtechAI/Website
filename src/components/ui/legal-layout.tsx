@@ -88,7 +88,7 @@ export default function LegalLayout({ title, serifAccent, intro, updated, sectio
                 </li>
               ))}
             </ol>
-            <p className="mt-6 font-kicker text-[11px] uppercase leading-relaxed tracking-[0.16em] text-ink/50">
+            <p className="mt-6 font-kicker text-[11px] uppercase leading-relaxed tracking-[0.16em] text-ink/65">
               Questions?<br />
               <a href="mailto:support@brijtech.in" className="normal-case tracking-normal text-ink underline decoration-signal underline-offset-4 hover:text-signal">
                 support@brijtech.in

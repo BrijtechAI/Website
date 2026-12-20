@@ -65,7 +65,7 @@ export function CtaBand({ title = 'Automate', serif = 'the busywork.' }: { title
           </Link>
           <a href="mailto:support@brijtech.in" className="font-kicker text-[13px] uppercase tracking-[0.12em] text-paper/80 underline decoration-signal underline-offset-8 hover:text-signal">support@brijtech.in</a>
         </div>
-        <p className="mt-6 font-kicker text-[11px] uppercase tracking-[0.16em] text-paper/50">Working worldwide · Reply within 1 business day</p>
+        <p className="mt-6 font-kicker text-[11px] uppercase tracking-[0.16em] text-paper/65">Working worldwide · Reply within 1 business day</p>
       </div>
     </section>
   );

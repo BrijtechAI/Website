@@ -265,7 +265,7 @@ export default function RagPipeline({ className = '', defaultQueryId }: RagPipel
           {PHASE_LABEL[phase]}
         </p>
         <div className="flex items-center gap-4">
-          <p className="hidden font-kicker text-[10px] uppercase tracking-[0.14em] text-ink/50 sm:block">
+          <p className="hidden font-kicker text-[10px] uppercase tracking-[0.14em] text-ink/65 sm:block">
             4 sample docs · {CHUNKS.length} chunks · {showRetrieval ? query.nearest.length : 0} retrieved
           </p>
           {phase !== 'idle' && (
@@ -315,11 +315,11 @@ export default function RagPipeline({ className = '', defaultQueryId }: RagPipel
                 >
                   <p className="flex items-baseline justify-between gap-3">
                     <span className="min-w-0 truncate font-display text-sm font-bold tracking-tight">{doc.title}</span>
-                    <span className="shrink-0 font-kicker text-[10px] uppercase tracking-[0.12em] text-ink/50">
+                    <span className="shrink-0 font-kicker text-[10px] uppercase tracking-[0.12em] text-ink/65">
                       {doc.chunks} chunks
                     </span>
                   </p>
-                  <p className="mt-0.5 font-mono text-[11px] text-ink/50">{doc.meta} · sample</p>
+                  <p className="mt-0.5 font-mono text-[11px] text-ink/65">{doc.meta} · sample</p>
                 </motion.li>
               );
             })}
@@ -350,7 +350,7 @@ export default function RagPipeline({ className = '', defaultQueryId }: RagPipel
               );
             })}
           </div>
-          <p className="mt-2 font-kicker text-[10px] uppercase tracking-[0.14em] text-ink/50">
+          <p className="mt-2 font-kicker text-[10px] uppercase tracking-[0.14em] text-ink/65">
             {indexedDots} of {GRID_DOTS} sample vectors indexed
           </p>
         </div>
@@ -480,7 +480,7 @@ export default function RagPipeline({ className = '', defaultQueryId }: RagPipel
               )}
             </AnimatePresence>
           </svg>
-          <p className="mt-2 font-kicker text-[10px] uppercase leading-relaxed tracking-[0.14em] text-ink/50">
+          <p className="mt-2 font-kicker text-[10px] uppercase leading-relaxed tracking-[0.14em] text-ink/65">
             Each dot is a sample chunk. Nearest chunks to the query light up in orange.
           </p>
         </div>
@@ -494,7 +494,7 @@ export default function RagPipeline({ className = '', defaultQueryId }: RagPipel
 
             {phase === 'idle' || phase === 'indexing' || phase === 'searching' ? (
               <div className="mt-4 border border-dashed border-paper/25 px-4 py-8 text-center">
-                <p className="font-kicker text-[11px] uppercase tracking-[0.14em] text-paper/50">
+                <p className="font-kicker text-[11px] uppercase tracking-[0.14em] text-paper/65">
                   {phase === 'idle'
                     ? 'Run a sample query to see the answer'
                     : phase === 'indexing'
@@ -521,7 +521,7 @@ export default function RagPipeline({ className = '', defaultQueryId }: RagPipel
                       transition={{ duration: reduce ? 0 : 0.35 }}
                       className="mt-6 border-t border-paper/15 pt-4"
                     >
-                      <p className="font-kicker text-[10px] uppercase tracking-[0.16em] text-paper/50">Sources</p>
+                      <p className="font-kicker text-[10px] uppercase tracking-[0.16em] text-paper/65">Sources</p>
                       <ul className="mt-3 flex flex-wrap gap-2">
                         {query.sources.map((sourceId, index) => (
                           <li
@@ -549,7 +549,7 @@ export default function RagPipeline({ className = '', defaultQueryId }: RagPipel
               </>
             )}
 
-            <p className="mt-6 border-t border-paper/15 pt-4 text-xs leading-relaxed text-paper/50">
+            <p className="mt-6 border-t border-paper/15 pt-4 text-xs leading-relaxed text-paper/65">
               Sample simulation. The documents, chunks, and answers are invented to show the shape of a RAG
               pipeline, not results from a real knowledge base.
             </p>

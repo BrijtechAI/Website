@@ -615,7 +615,7 @@ export default function AgentPlayground({ className = '', defaultScenarioId }: A
                   <span className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center border border-dashed border-ink/30 bg-paper">
                     <span className="h-2 w-2 animate-pulse bg-signal" />
                   </span>
-                  <span className="font-kicker text-[11px] uppercase tracking-[0.14em] text-ink/50">
+                  <span className="font-kicker text-[11px] uppercase tracking-[0.14em] text-ink/65">
                     Working on the next step
                   </span>
                 </li>
@@ -697,7 +697,7 @@ export default function AgentPlayground({ className = '', defaultScenarioId }: A
                       <div key={label} className="min-w-0">
                         <dt
                           className={`font-kicker text-[10px] uppercase tracking-[0.14em] ${
-                            decision === 'approve' ? 'text-paper/50' : 'text-ink/50'
+                            decision === 'approve' ? 'text-paper/65' : 'text-ink/65'
                           }`}
                         >
                           {label}
@@ -715,14 +715,14 @@ export default function AgentPlayground({ className = '', defaultScenarioId }: A
         {/* Control rail */}
         <aside className="grain grain-dark relative border-t border-ink/15 bg-ink px-5 py-6 text-paper lg:border-l lg:border-t-0 md:px-6">
           <div className="relative z-10">
-            <p className="font-kicker text-[10px] uppercase tracking-[0.16em] text-paper/50">Trigger</p>
+            <p className="font-kicker text-[10px] uppercase tracking-[0.16em] text-paper/65">Trigger</p>
             <p className="mt-1.5 text-sm leading-relaxed text-paper/85">{scenario.trigger}</p>
-            <p className="mt-4 font-kicker text-[10px] uppercase tracking-[0.16em] text-paper/50">Goal</p>
+            <p className="mt-4 font-kicker text-[10px] uppercase tracking-[0.16em] text-paper/65">Goal</p>
             <p className="mt-1.5 text-sm leading-relaxed text-paper/85">{scenario.goal}</p>
 
             <div className="mt-6 grid grid-cols-2 gap-4 border-t border-paper/15 pt-5">
               <div>
-                <p className="flex items-center gap-1.5 font-kicker text-[10px] uppercase tracking-[0.14em] text-paper/50">
+                <p className="flex items-center gap-1.5 font-kicker text-[10px] uppercase tracking-[0.14em] text-paper/65">
                   <Gauge className="h-3.5 w-3.5" aria-hidden /> Sample tokens
                 </p>
                 <p className="mt-1 font-display text-2xl font-extrabold tabular-nums tracking-tight">
@@ -730,7 +730,7 @@ export default function AgentPlayground({ className = '', defaultScenarioId }: A
                 </p>
               </div>
               <div>
-                <p className="flex items-center gap-1.5 font-kicker text-[10px] uppercase tracking-[0.14em] text-paper/50">
+                <p className="flex items-center gap-1.5 font-kicker text-[10px] uppercase tracking-[0.14em] text-paper/65">
                   <Timer className="h-3.5 w-3.5" aria-hidden /> Sample time
                 </p>
                 <p className="mt-1 font-display text-2xl font-extrabold tabular-nums tracking-tight">
@@ -746,7 +746,7 @@ export default function AgentPlayground({ className = '', defaultScenarioId }: A
                   style={{ width: `${(visible / scenario.steps.length) * 100}%` }}
                 />
               </div>
-              <p className="mt-2 font-kicker text-[10px] uppercase tracking-[0.14em] text-paper/50">
+              <p className="mt-2 font-kicker text-[10px] uppercase tracking-[0.14em] text-paper/65">
                 Step {visible} of {scenario.steps.length} · {statusText.split('.')[0]}
               </p>
             </div>
@@ -793,7 +793,7 @@ export default function AgentPlayground({ className = '', defaultScenarioId }: A
               )}
             </div>
 
-            <p className="mt-6 border-t border-paper/15 pt-4 text-xs leading-relaxed text-paper/50">
+            <p className="mt-6 border-t border-paper/15 pt-4 text-xs leading-relaxed text-paper/65">
               Sample simulation with invented data. Counters are illustrative, and no real tools, inboxes, or
               records are touched.
             </p>

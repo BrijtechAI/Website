@@ -63,7 +63,7 @@ const Showcase: React.FC = () => (
           </a>
         ))}
       </div>
-      <p className="mt-8 font-kicker text-[11px] uppercase tracking-[0.16em] text-paper/50">
+      <p className="mt-8 font-kicker text-[11px] uppercase tracking-[0.16em] text-paper/65">
         Want one of these on your workflow?{' '}
         <Link to="/contact" className="text-signal underline underline-offset-4">Book a free consultation</Link>
       </p>

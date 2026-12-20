@@ -63,7 +63,7 @@ export default function ProjectWorkbench() {
             <p className="font-display text-2xl font-extrabold tracking-tight">{project.label} <span className="font-serif font-normal italic text-signal">kit</span>
               <span className="ml-3 align-middle font-kicker text-[11px] uppercase tracking-[0.14em] text-ink/55">{project.price}</span></p>
             <p className="mt-1 max-w-xl text-ink/70">{project.note}</p>
-            <p className="mt-2 font-kicker text-[11px] uppercase tracking-[0.12em] text-ink/50">
+            <p className="mt-2 font-kicker text-[11px] uppercase tracking-[0.12em] text-ink/65">
               {project.kit.map((id) => TOOLS.find((t) => t.id === id)?.label).join(' · ')}
             </p>
           </motion.div>

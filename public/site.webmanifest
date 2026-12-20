@@ -2,11 +2,28 @@
   "name": "brijtech.",
   "short_name": "brijtech.",
   "icons": [
-    { "src": "/favicon-192x192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/favicon-512x512.png", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ],
   "theme_color": "#f7f7f5",
   "background_color": "#f7f7f5",
   "display": "standalone",
-  "start_url": "/"
+  "start_url": "/",
+  "id": "/",
+  "scope": "/",
+  "lang": "en",
+  "description": "BrijTech builds AI agents, automation and custom software for clients worldwide.",
+  "categories": [
+    "business",
+    "productivity"
+  ]
 }

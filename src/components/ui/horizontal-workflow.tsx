@@ -70,7 +70,7 @@ export default function HorizontalWorkflow() {
           Four steps from busywork to a system that runs itself, keep scrolling, the process moves sideways.
         </p>
       </div>
-      <p className="mt-10 hidden font-kicker text-[11px] uppercase tracking-[0.18em] text-ink/50 md:block">
+      <p className="mt-10 hidden font-kicker text-[11px] uppercase tracking-[0.18em] text-ink/65 md:block">
         Scroll <span className="text-signal">→</span> to move through the process
       </p>
     </div>

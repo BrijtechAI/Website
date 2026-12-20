@@ -134,8 +134,31 @@ const sections: LegalSection[] = [
           ]}
         />
         <p>
-          You can control cookies through your browser settings. However, disabling cookies
-          may affect the functionality of our services.
+          Analytics cookies (Google Analytics and Google Tag Manager) load only after you
+          accept them in our cookie banner. If you decline, no analytics scripts run. You
+          can change your choice anytime from Cookie settings in the footer, or control
+          cookies through your browser settings.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: 'service-providers',
+    title: 'Service Providers We Use',
+    body: (
+      <>
+        <p>To run this website and reply to enquiries we use a small set of providers:</p>
+        <List
+          items={[
+            'EmailJS, to deliver contact form, audit checklist and newsletter emails',
+            'Calendly, to book consultation calls you schedule',
+            'Google Analytics and Google Tag Manager, only with your cookie consent',
+            'WhatsApp, only if you choose to message us there',
+          ]}
+        />
+        <p>
+          Each provider processes data under its own privacy policy. We do not sell your
+          personal information.
         </p>
       </>
     ),
@@ -165,7 +188,7 @@ const PrivacyPolicy: React.FC = () => (
     title="Privacy"
     serifAccent="policy"
     intro="Your privacy is important to us. This policy explains how we collect, use, and protect your personal information."
-    updated="January 15, 2025"
+    updated="December 21, 2026"
     sections={sections}
   />
 );

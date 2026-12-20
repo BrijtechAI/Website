@@ -279,7 +279,7 @@ export default function ComputerUseDemo({ className = '', autoplay = true }: Com
 
             {/* Page body, the cursor is confined to this box */}
             <div className="relative px-4 py-5 sm:px-6">
-              <p className="font-kicker text-[10px] uppercase tracking-[0.16em] text-ink/50">
+              <p className="font-kicker text-[10px] uppercase tracking-[0.16em] text-ink/65">
                 Sample billing portal
               </p>
               <p className="mt-1 font-display text-lg font-extrabold tracking-tight">Invoices</p>
@@ -494,10 +494,10 @@ export default function ComputerUseDemo({ className = '', autoplay = true }: Com
                   style={{ width: `${(crmCount / ROWS.length) * 100}%` }}
                 />
               </div>
-              <p className="mt-2 font-kicker text-[10px] uppercase tracking-[0.14em] text-paper/50">
+              <p className="mt-2 font-kicker text-[10px] uppercase tracking-[0.14em] text-paper/65">
                 {crmCount} of {ROWS.length} sample rows extracted
               </p>
-              <p className="mt-4 text-xs leading-relaxed text-paper/50">
+              <p className="mt-4 text-xs leading-relaxed text-paper/65">
                 Sample simulation with invented accounts and amounts. Hover to pause, use the dots to jump to a
                 step, or replay the run.
               </p>

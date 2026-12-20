@@ -44,7 +44,7 @@ export default function IntegrationsWall() {
           </motion.div>
         ))}
       </div>
-      <p className="mt-4 font-kicker text-[11px] uppercase tracking-[0.16em] text-ink/50">
+      <p className="mt-4 font-kicker text-[11px] uppercase tracking-[0.16em] text-ink/65">
         Works with your stack, integrations we build, not partnerships we claim. Don’t see your tool? If it has an API, it connects.
       </p>
     </div>

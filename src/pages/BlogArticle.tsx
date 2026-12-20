@@ -106,10 +106,20 @@ const BlogArticle: React.FC = () => {
                 <p className="mt-3 font-display text-3xl font-extrabold tracking-tight">
                   Want this working in <span className="font-serif font-normal italic text-signal">your</span> stack?
                 </p>
-                <Link to="/contact"
-                  className="group mt-6 inline-flex items-center gap-2 bg-signal px-6 py-3.5 font-kicker text-[12px] font-medium uppercase tracking-[0.12em] text-ink">
-                  Book a free call <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </Link>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <Link to="/contact"
+                    className="group inline-flex items-center gap-2 bg-signal px-6 py-3.5 font-kicker text-[12px] font-medium uppercase tracking-[0.12em] text-ink">
+                    Book a free call <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </Link>
+                  <Link to="/services/ai-agents"
+                    className="inline-flex items-center gap-2 border border-paper/40 px-6 py-3.5 font-kicker text-[12px] font-medium uppercase tracking-[0.12em] text-paper hover:border-paper">
+                    AI agent services
+                  </Link>
+                  <Link to="/showcase"
+                    className="inline-flex items-center gap-2 border border-paper/40 px-6 py-3.5 font-kicker text-[12px] font-medium uppercase tracking-[0.12em] text-paper hover:border-paper">
+                    See live demos
+                  </Link>
+                </div>
               </div>
             </div>
           </article>

@@ -121,8 +121,8 @@ const Hero: React.FC = () => {
           >
             <div className="w-full max-w-[1000px] h-full flex items-center justify-center">
               <motion.img
-                src={publicUrl('bridge img.png')}
-                alt="Futuristic AI Bridge, bridging Technology Gaps with AI"
+                src={publicUrl('bridge-hero.webp')}
+                alt="Illustration of an AI bridge connecting systems" loading="lazy" decoding="async"
                 className="w-full h-full max-w-4xl object-contain"
                 whileHover={{ scale: 1.05 }}
                 transition={{ duration: 0.3 }}

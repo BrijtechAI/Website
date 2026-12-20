@@ -105,12 +105,12 @@ export default function UseCaseTabs() {
                     initial={reduce ? false : { opacity: 0, x: -14 }} animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.35, delay: reduce ? 0 : 0.12 + i * 0.22, ease: [0.22, 1, 0.36, 1] }}
                     className="mb-4 flex gap-3">
-                    <span className={kind === 'done' ? 'text-signal' : 'text-paper/40'}>{kind === 'done' ? '✓' : `0${i + 1}`}</span>
+                    <span className={kind === 'done' ? 'text-signal' : 'text-paper/60'}>{kind === 'done' ? '✓' : `0${i + 1}`}</span>
                     <span><span className="mr-2 uppercase text-signal">{kind}</span>{text}</span>
                   </motion.p>
                 ))}
                 <motion.p initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }}
-                  transition={{ delay: reduce ? 0 : 1.05 }} className="text-paper/50">
+                  transition={{ delay: reduce ? 0 : 1.05 }} className="text-paper/65">
                   $ agent run --use-case {c.id}<span className="ml-1 inline-block h-4 w-2 animate-blink bg-signal align-middle" />
                 </motion.p>
               </motion.div>

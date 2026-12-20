@@ -255,7 +255,7 @@ const About: React.FC = () => {
               <ArrowUpRight className="h-4 w-4" aria-hidden />
             </Link>
           </div>
-          <p className="mt-10 font-kicker text-[11px] uppercase tracking-[0.16em] text-paper/50">
+          <p className="mt-10 font-kicker text-[11px] uppercase tracking-[0.16em] text-paper/65">
             Remote first · Working worldwide · Reply within 1 business day
           </p>
         </div>

@@ -39,6 +39,7 @@ const Blog: React.FC = () => {
   const reduce = useReducedMotion();
   const [cat, setCat] = useState('All');
   const [email, setEmail] = useState('');
+  const [honeypot, setHoneypot] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState<{ type: 'success' | 'error' | null; message: string }>({ type: null, message: '' });
 
@@ -47,6 +48,7 @@ const Blog: React.FC = () => {
 
   const subscribe = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (honeypot) return;
     setSubmitting(true);
     setStatus({ type: null, message: '' });
     try {
@@ -123,11 +125,14 @@ const Blog: React.FC = () => {
           </div>
           <div className="lg:col-span-6">
             <form onSubmit={subscribe} className="border border-ink px-6 py-7 md:px-8">
+                <div className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+                  <label>Leave this field empty<input type="text" name="website" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} /></label>
+                </div>
               <label htmlFor="newsletter-email" className="font-kicker text-[11px] uppercase tracking-[0.16em] text-ink/60">Email address</label>
               <div className="mt-3 flex flex-col gap-3 sm:flex-row">
                 <input id="newsletter-email" type="email" autoComplete="email" required value={email}
                   onChange={(e) => setEmail(e.target.value)} placeholder="you@company.com" disabled={submitting}
-                  className="min-w-0 flex-1 border border-ink/30 bg-paper px-4 py-3.5 focus:border-signal focus:outline-none disabled:opacity-60" />
+                  className="min-w-0 flex-1 border border-ink/30 bg-paper px-4 py-3.5 focus:border-signal disabled:opacity-60" />
                 <button type="submit" disabled={submitting}
                   className="btn-shine shrink-0 bg-signal px-7 py-3.5 font-kicker text-[12px] font-medium uppercase tracking-[0.12em] text-ink disabled:opacity-60">
                   {submitting ? 'Subscribing…' : 'Subscribe'}

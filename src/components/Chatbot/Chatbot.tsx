@@ -311,7 +311,7 @@ const Chatbot: React.FC = () => {
             <div className="border-t border-ink/15 px-4 py-3">
               {leadOptions.length > 0 ? (
                 <div className="mb-3">
-                  <p className="mb-2 font-kicker text-[10px] uppercase tracking-[0.18em] text-ink/50">Pick one, or type your own</p>
+                  <p className="mb-2 font-kicker text-[10px] uppercase tracking-[0.18em] text-ink/65">Pick one, or type your own</p>
                   <div className="flex flex-wrap gap-1.5">
                     {leadOptions.map((option) => (
                       <button
@@ -327,7 +327,7 @@ const Chatbot: React.FC = () => {
                 </div>
               ) : messages.length <= 2 && leadStage === 'idle' ? (
                 <div className="mb-3">
-                  <p className="mb-2 font-kicker text-[10px] uppercase tracking-[0.18em] text-ink/50">Quick actions</p>
+                  <p className="mb-2 font-kicker text-[10px] uppercase tracking-[0.18em] text-ink/65">Quick actions</p>
                   <div className="flex flex-wrap gap-1.5">
                     {QUICK_ACTIONS.map((action) => (
                       <button
@@ -378,7 +378,7 @@ const Chatbot: React.FC = () => {
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
                   placeholder={leadStage === 'build' ? 'What do you want to build?' : 'Ask about agents, pricing, process'}
-                  className="min-w-0 flex-1 border border-ink/30 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink/40 focus:border-ink focus:outline-none"
+                  className="min-w-0 flex-1 border border-ink/30 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink/40 focus:border-ink"
                 />
                 <button
                   type="submit"

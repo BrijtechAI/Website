@@ -460,7 +460,7 @@ export default function AgentSwarmThree({ className = '' }: { className?: string
             <span className="h-2 w-2 border border-paper/70" aria-hidden />
             Specialist agent
           </span>
-          <span className="font-kicker text-[11px] uppercase tracking-[0.14em] text-paper/40">
+          <span className="font-kicker text-[11px] uppercase tracking-[0.14em] text-paper/60">
             Illustrative scene, not a live system
           </span>
         </div>

@@ -23,6 +23,18 @@ const CalendlyBooking: React.FC<CalendlyBookingProps> = ({
   calendlyUrl = 'https://calendly.com/brijtech2025/30min' // Set notification/reminder email to support@brijtech.in in Calendly account settings
 }) => {
   useEffect(() => {
+    if (isOpen && !window.Calendly) {
+      const css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = 'https://assets.calendly.com/assets/external/widget.css';
+      document.head.appendChild(css);
+      const js = document.createElement('script');
+      js.src = 'https://assets.calendly.com/assets/external/widget.js';
+      js.async = true;
+      js.onload = () => window.Calendly?.initPopupWidget({ url: calendlyUrl });
+      js.onerror = () => window.open(calendlyUrl, '_blank');
+      document.head.appendChild(js);
+    }
     if (isOpen && window.Calendly) {
       // Initialize Calendly popup widget
       window.Calendly.initPopupWidget({

@@ -24,12 +24,11 @@ Actions production build picks them up with no extra setup. Copy
   already verified by DNS and the sitemap is submitted (2026-12-20).
 - `VITE_CHATBOT_PROXY_URL`: optional chatbot proxy endpoint.
 
-## Switching on founder, proof and legal details
+## Switching on proof and legal details
 
 Edit `src/data/company.ts`. Sections render only when filled, so the
 site never shows placeholder proof. Akshat must supply:
 
-- Founder name, title, photo URL, LinkedIn URL and short bio.
 - Real testimonials with permission: quote, name, role, company.
 - Client logos with permission: name, logo file, optional link.
 - Registered legal entity name and, if wanted publicly, address.

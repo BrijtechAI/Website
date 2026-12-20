@@ -321,7 +321,7 @@ export default function PromptToProduct({ className = '' }: { className?: string
           </div>
 
           <div className="mt-5 border border-ink/25 bg-ink/[0.03] px-4 py-4">
-            <p className="flex items-center gap-2 font-kicker text-[10px] uppercase tracking-[0.18em] text-ink/50">
+            <p className="flex items-center gap-2 font-kicker text-[10px] uppercase tracking-[0.18em] text-ink/65">
               <Sparkles className="h-3.5 w-3.5 text-signal" aria-hidden />
               Your prompt
             </p>
@@ -406,7 +406,7 @@ export default function PromptToProduct({ className = '' }: { className?: string
                 <span className="h-2 w-2 border border-ink/50" aria-hidden />
                 <span className="h-2 w-2 border border-ink/50" aria-hidden />
                 <span className="h-2 w-2 bg-signal" aria-hidden />
-                <span className="ml-2 truncate font-kicker text-[10px] uppercase tracking-[0.14em] text-ink/50">
+                <span className="ml-2 truncate font-kicker text-[10px] uppercase tracking-[0.14em] text-ink/65">
                   {sample.product} / sample
                 </span>
               </div>
@@ -468,7 +468,7 @@ export default function PromptToProduct({ className = '' }: { className?: string
                   <div className="mt-3 border border-ink/20 px-3 py-2.5">
                     {blockClass('chart') ? (
                       <motion.div {...fade}>
-                        <p className="truncate font-kicker text-[9px] uppercase tracking-[0.14em] text-ink/50">
+                        <p className="truncate font-kicker text-[9px] uppercase tracking-[0.14em] text-ink/65">
                           {sample.chartLabel}
                         </p>
                         <div className="mt-2 flex h-16 items-end gap-1.5" aria-hidden>
@@ -498,7 +498,7 @@ export default function PromptToProduct({ className = '' }: { className?: string
                         <thead>
                           <tr className="border-b border-ink/25">
                             {sample.columns.map((col) => (
-                              <th key={col} className="py-1.5 pr-2 font-kicker text-[9px] font-medium uppercase tracking-[0.12em] text-ink/50">
+                              <th key={col} className="py-1.5 pr-2 font-kicker text-[9px] font-medium uppercase tracking-[0.12em] text-ink/65">
                                 {col}
                               </th>
                             ))}
@@ -578,7 +578,7 @@ export default function PromptToProduct({ className = '' }: { className?: string
                         <code
                           className={
                             line.startsWith('//')
-                              ? 'text-paper/40'
+                              ? 'text-paper/60'
                               : line.includes('export') || line.includes('import')
                                 ? 'text-signal'
                                 : 'text-paper/85'

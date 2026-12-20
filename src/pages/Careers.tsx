@@ -272,15 +272,15 @@ const Careers: React.FC = () => {
                             <p className="max-w-xl text-base leading-relaxed text-ink/70">{role.description}</p>
                             <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-ink/15 pt-5 font-kicker text-[11px] uppercase tracking-[0.16em]">
                               <div>
-                                <dt className="text-ink/50">Department</dt>
+                                <dt className="text-ink/65">Department</dt>
                                 <dd className="mt-1 break-words text-ink">{role.department}</dd>
                               </div>
                               <div>
-                                <dt className="text-ink/50">Location</dt>
+                                <dt className="text-ink/65">Location</dt>
                                 <dd className="mt-1 text-ink">{role.location}</dd>
                               </div>
                               <div>
-                                <dt className="text-ink/50">Type</dt>
+                                <dt className="text-ink/65">Type</dt>
                                 <dd className="mt-1 text-ink">{role.type}</dd>
                               </div>
                             </dl>
@@ -347,7 +347,7 @@ const Careers: React.FC = () => {
               <ArrowUpRight className="h-4 w-4" aria-hidden />
             </Link>
           </div>
-          <p className="mt-10 font-kicker text-[11px] uppercase tracking-[0.16em] text-paper/50">
+          <p className="mt-10 font-kicker text-[11px] uppercase tracking-[0.16em] text-paper/65">
             Remote first · Async-friendly · Working worldwide
           </p>
         </div>

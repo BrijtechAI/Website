@@ -159,7 +159,7 @@ export default function AgentOsPanel({ className = '' }: { className?: string })
         <p className="flex items-center gap-2.5 font-kicker text-[11px] uppercase tracking-[0.18em]">
           <Activity className="h-4 w-4 text-signal" aria-hidden />
           Agentic OS
-          <span className="text-paper/40">/</span>
+          <span className="text-paper/60">/</span>
           <span className="text-paper/70">Operations</span>
         </p>
         <p className="border border-signal px-2.5 py-1 font-kicker text-[10px] uppercase tracking-[0.16em] text-signal">

@@ -12,11 +12,11 @@ import { Kicker, PageHero } from '../components/ui/page-hero';
 import { LogoMark } from '../components/Logo/Logo';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-const inputCls = 'w-full border border-ink/30 bg-paper px-4 py-3.5 focus:border-signal focus:outline-none disabled:opacity-60';
+const inputCls = 'w-full border border-ink/30 bg-paper px-4 py-3.5 focus:border-signal disabled:opacity-60';
 const labelCls = 'mb-2 block font-kicker text-[11px] uppercase tracking-[0.16em] text-ink/60';
 
 const FAQS = [
-  { q: 'How long does a typical project take?', a: 'Project timelines vary based on complexity and scope. Simple web applications typically take 4-8 weeks, while complex enterprise solutions may take 3-6 months. We provide detailed timelines during our initial consultation.' },
+  { q: 'How long does a typical project take?', a: 'Project timelines vary based on complexity and scope. Simple web applications typically take 4 to 8 weeks, while complex enterprise solutions may take 3 to 6 months. We provide detailed timelines during our initial consultation.' },
   { q: 'What is your development process?', a: 'We follow an agile methodology with regular client communication. Our process includes discovery, planning, design, development, testing, and deployment phases with continuous feedback loops.' },
   { q: 'Do you provide ongoing support and maintenance?', a: 'Yes, we offer comprehensive support and maintenance packages including bug fixes, security updates, performance optimization, and feature enhancements.' },
   { q: 'Can you work with our existing team?', a: 'Absolutely! We can integrate with your existing development team, provide consulting services, or work as an extended team to supplement your capabilities.' },
@@ -35,13 +35,32 @@ const Contact: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [planeActive, setPlaneActive] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<{ type: 'success' | 'error' | null; message: string }>({ type: null, message: '' });
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [honeypot, setHoneypot] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (honeypot) return; // spam bot filled the hidden field
+    const next: Record<string, string> = {};
+    if (formData.name.trim().length < 2) next.name = 'Please enter your name.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) next.email = 'Please enter a valid email address.';
+    if (formData.message.trim().length < 20) next.message = 'Tell us a little more, at least 20 characters, so we can reply with something useful.';
+    setErrors(next);
+    if (Object.keys(next).length > 0) {
+      document.getElementById('c-' + Object.keys(next)[0])?.focus();
+      return;
+    }
     setIsSubmitting(true);
     setSubmitStatus({ type: null, message: '' });
     try {
-      const result = await EmailService.processProjectForm(formData);
+      const source = params.get('source') || params.get('utm_source') || '';
+      const campaign = params.get('utm_campaign') || '';
+      const leadNote = [source && `Source: ${source}`, campaign && `Campaign: ${campaign}`,
+        document.referrer && `Referrer: ${document.referrer}`].filter(Boolean).join(' · ');
+      const result = await EmailService.processProjectForm({
+        ...formData,
+        message: leadNote ? `${formData.message}\n\n[${leadNote}]` : formData.message,
+      });
       setSubmitStatus({ type: result.success ? 'success' : 'error', message: result.message });
       if (result.success) {
         trackEvent('form_submit', { form: 'contact' });
@@ -88,15 +107,22 @@ const Contact: React.FC = () => {
                 <LogoMark size={40} animate="idle" />
               </div>
               <p className="mt-2 text-ink/65">Prefilled from the agent builder or ROI calculator? Edit freely before sending.</p>
-              <form onSubmit={handleSubmit} className="mt-8 space-y-6">
+              <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-6">
+                <div className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+                  <label htmlFor="c-website">Leave this field empty</label>
+                  <input id="c-website" type="text" name="website" tabIndex={-1} autoComplete="off"
+                    value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
+                </div>
                 <div className="grid gap-6 md:grid-cols-2">
                   <div>
                     <label htmlFor="c-name" className={labelCls}>Full name *</label>
-                    <input id="c-name" type="text" name="name" autoComplete="name" value={formData.name} onChange={handleChange} required className={inputCls} placeholder="Your name" />
+                    <input id="c-name" type="text" name="name" autoComplete="name" value={formData.name} onChange={handleChange} required className={inputCls} placeholder="Your name"aria-invalid={!!errors.name} aria-describedby={errors.name ? 'c-name-error' : undefined} />
+                    {errors.name && <p id="c-name-error" role="alert" className="mt-2 text-sm font-medium text-[#b63e00]">{errors.name}</p>}
                   </div>
                   <div>
                     <label htmlFor="c-email" className={labelCls}>Email address *</label>
-                    <input id="c-email" type="email" name="email" autoComplete="email" value={formData.email} onChange={handleChange} required className={inputCls} placeholder="you@company.com" />
+                    <input id="c-email" type="email" name="email" autoComplete="email" value={formData.email} onChange={handleChange} required className={inputCls} placeholder="you@company.com"aria-invalid={!!errors.email} aria-describedby={errors.email ? 'c-email-error' : undefined} />
+                    {errors.email && <p id="c-email-error" role="alert" className="mt-2 text-sm font-medium text-[#b63e00]">{errors.email}</p>}
                   </div>
                   <div>
                     <label htmlFor="c-company" className={labelCls}>Company</label>
@@ -133,9 +159,9 @@ const Contact: React.FC = () => {
                     <label htmlFor="c-timeline" className={labelCls}>Timeline</label>
                     <select id="c-timeline" name="timeline" value={formData.timeline} onChange={handleChange} className={inputCls}>
                       <option value="asap">ASAP</option>
-                      <option value="1-3-months">1-3 months</option>
-                      <option value="3-6-months">3-6 months</option>
-                      <option value="6-12-months">6-12 months</option>
+                      <option value="1-3-months">1 to 3 months</option>
+                      <option value="3-6-months">3 to 6 months</option>
+                      <option value="6-12-months">6 to 12 months</option>
                       <option value="flexible">Flexible</option>
                     </select>
                   </div>
@@ -144,7 +170,8 @@ const Contact: React.FC = () => {
                   <label htmlFor="c-message" className={labelCls}>Project details *</label>
                   <textarea id="c-message" name="message" value={formData.message} onChange={handleChange} required rows={6}
                     className={`${inputCls} resize-none`}
-                    placeholder="Tell us about your project, requirements, goals, and any specific challenges you're facing..." />
+                    placeholder="Tell us about your project, requirements, goals, and any specific challenges you're facing..." aria-invalid={!!errors.message} aria-describedby={errors.message ? 'c-message-error' : undefined} />
+                  {errors.message && <p id="c-message-error" role="alert" className="mt-2 text-sm font-medium text-[#b63e00]">{errors.message}</p>}
                 </div>
                 {submitStatus.type && !planeActive && (
                   <div role="status" className={`flex items-start gap-3 border px-4 py-3.5 ${submitStatus.type === 'success' ? 'border-ink bg-ink text-paper' : 'border-signal bg-signal/10 text-ink'}`}>

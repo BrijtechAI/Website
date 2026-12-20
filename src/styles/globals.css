@@ -19,6 +19,10 @@
   h1,h2,h3,h4,h5,h6 { @apply font-display; letter-spacing: -0.03em; }
   ::selection { background: #ff6a13; color: #111; }
   :focus-visible { outline: 2px solid #ff6a13; outline-offset: 3px; }
+  /* signal orange as small text on paper fails contrast, darken it there,
+     keep the bright brand orange on ink backgrounds */
+  .text-signal { color: #b63e00; }
+  .bg-ink .text-signal, .grain-dark .text-signal, footer .text-signal, header .text-signal { color: #ff6a13; }
   ::-webkit-scrollbar { width: 10px; } ::-webkit-scrollbar-track { background: #f7f7f5; }
   ::-webkit-scrollbar-thumb { background: #111; border: 2px solid #f7f7f5; border-radius: 8px; }
   @media (prefers-reduced-motion: reduce) {

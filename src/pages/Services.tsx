@@ -28,7 +28,7 @@ function ExpandingPanels() {
             <div className="relative z-10 flex h-full flex-col justify-between px-5 py-6 md:px-7 md:py-8">
               <div className="flex items-start justify-between gap-3">
                 <p className="font-kicker text-sm text-signal">/{s.n}</p>
-                <p className={`hidden font-kicker text-[10px] uppercase tracking-[0.16em] lg:block ${s.dark ? 'text-paper/50' : 'text-ink/50'}`}>
+                <p className={`hidden font-kicker text-[10px] uppercase tracking-[0.16em] lg:block ${s.dark ? 'text-paper/65' : 'text-ink/65'}`}>
                   From ${s.price.toLocaleString('en-US')}
                 </p>
               </div>

@@ -42,7 +42,7 @@ const NotFound: React.FC = () => {
           <label className="sr-only" htmlFor="nf-search">Search the site</label>
           <input id="nf-search" value={q} onChange={(e) => setQ(e.target.value)}
             placeholder="Try “pricing”, “agents”, “blog”…"
-            className="min-w-0 flex-1 bg-transparent px-5 py-4 text-paper placeholder:text-paper/40 focus:outline-none" />
+            className="min-w-0 flex-1 bg-transparent px-5 py-4 text-paper placeholder:text-paper/60" />
           <button type="submit" className="inline-flex shrink-0 items-center gap-2 bg-signal px-6 py-4 font-kicker text-[12px] font-medium uppercase tracking-[0.12em] text-ink">
             <Search className="h-4 w-4" /> Search
           </button>

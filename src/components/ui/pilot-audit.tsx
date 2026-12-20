@@ -26,11 +26,13 @@ const AUDIT_ITEMS = [
  */
 const PilotAudit: React.FC = () => {
   const [email, setEmail] = useState('');
+  const [honeypot, setHoneypot] = useState('');
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
   const [message, setMessage] = useState('');
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (honeypot) return;
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       setState('error');
       setMessage('Please enter a valid email address.');
@@ -119,6 +121,9 @@ const PilotAudit: React.FC = () => {
               </div>
             ) : (
               <form onSubmit={submit} className="mt-8">
+                <div className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+                  <label>Leave this field empty<input type="text" name="website" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} /></label>
+                </div>
                 <label htmlFor="audit-email" className="mb-2 block font-kicker text-[11px] uppercase tracking-[0.16em] text-paper/60">
                   Work email
                 </label>
@@ -130,7 +135,7 @@ const PilotAudit: React.FC = () => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@company.com"
-                    className="w-full border border-paper/40 bg-transparent px-4 py-3.5 text-paper placeholder:text-paper/40 focus:border-signal focus:outline-none"
+                    className="w-full border border-paper/40 bg-transparent px-4 py-3.5 text-paper placeholder:text-paper/60 focus:border-signal"
                   />
                   <button
                     type="submit"
@@ -143,7 +148,7 @@ const PilotAudit: React.FC = () => {
                 {state === 'error' && (
                   <p className="mt-3 text-signal" role="alert">{message}</p>
                 )}
-                <p className="mt-3 text-sm text-paper/50">
+                <p className="mt-3 text-sm text-paper/65">
                   One email with the checklist. No spam, unsubscribe anytime.
                 </p>
               </form>

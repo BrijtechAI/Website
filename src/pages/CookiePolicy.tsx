@@ -8,13 +8,13 @@ const CookiePolicy: React.FC = () => {
       icon: Settings,
       title: 'Essential Cookies',
       description: 'Required for basic website functionality',
-      examples: ['Authentication tokens', 'Session management', 'Security features', 'Load balancing'],
+      examples: ['Cookie consent choice', 'Security features'],
       canDisable: false
     },
     {
       icon: BarChart,
       title: 'Analytics Cookies',
-      description: 'Help us understand how visitors use our website',
+      description: 'Help us understand how visitors use our website. Loaded only after you accept in the banner',
       examples: ['Google Analytics', 'Page views', 'User behavior', 'Performance metrics'],
       canDisable: true
     },
@@ -22,14 +22,14 @@ const CookiePolicy: React.FC = () => {
       icon: Cookie,
       title: 'Functional Cookies',
       description: 'Remember your preferences and settings',
-      examples: ['Language preferences', 'Theme selection', 'Form data', 'User preferences'],
+      examples: ['Theme selection', 'User preferences'],
       canDisable: true
     },
     {
       icon: Shield,
       title: 'Marketing Cookies',
-      description: 'Used to deliver relevant advertisements',
-      examples: ['Ad targeting', 'Conversion tracking', 'Social media integration', 'Remarketing'],
+      description: 'We do not run advertising or remarketing cookies on this website',
+      examples: ['None currently in use'],
       canDisable: true
     }
   ];
@@ -54,7 +54,7 @@ const CookiePolicy: React.FC = () => {
             </p>
             <div className="glass p-4 rounded-2xl inline-block">
               <p className="text-sm text-muted-foreground">
-                Last updated: January 15, 2025
+                Last updated: December 21, 2026
               </p>
             </div>
           </motion.div>

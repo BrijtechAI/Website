@@ -38,7 +38,7 @@ export default function OutlinedLetter() {
       </motion.p>
       <div className="relative z-10 mx-auto max-w-[1440px] pt-[13vw] md:pt-[10vw]">
         <div className="mx-auto max-w-2xl rotate-[-1.2deg] border border-ink bg-[#fffdf8] p-8 shadow-[14px_14px_0_#111] md:p-12">
-          <p className="font-kicker text-[11px] uppercase tracking-[0.22em] text-ink/50">A note, <span className="text-signal">self written</span></p>
+          <p className="font-kicker text-[11px] uppercase tracking-[0.22em] text-ink/65">A note, <span className="text-signal">self written</span></p>
           <p className="mt-6 min-h-[9rem] font-serif text-3xl italic leading-snug text-ink md:text-4xl">
             {NOTE.slice(0, chars)}
             {chars < NOTE.length && <span className="ml-1 inline-block h-7 w-[3px] animate-blink bg-signal align-middle" />}

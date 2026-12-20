@@ -27,8 +27,13 @@ const posts = [...postsText.matchAll(
   /slug: "([^"]+)",\s+title: "([^"]+)",\s+excerpt: "([^"]+)".*?date: "([^"]+)".*?author: "([^"]+)"/gs,
 )].map((m) => ({ slug: m[1], title: m[2], excerpt: m[3], date: m[4], author: m[5] }));
 
-if (services.length !== 6 || posts.length !== 6) {
-  throw new Error(`Prerender data parse failed: ${services.length} services, ${posts.length} posts`);
+const caseText = readFileSync(join(root, 'src/data/caseStudies.ts'), 'utf8');
+const caseStudies = [...caseText.matchAll(
+  /slug: '([^']+)',\s+title: '([^']+)',\s+sector: '([^']+)',.*?summary:\s+'([^']+)',\s+description:\s+'([^']+)'/gs,
+)].map((m) => ({ slug: m[1], title: m[2], sector: m[3], summary: m[4], description: m[5] }));
+
+if (services.length !== 6 || posts.length !== 6 || caseStudies.length !== 3) {
+  throw new Error(`Prerender data parse failed: ${services.length} services, ${posts.length} posts, ${caseStudies.length} case studies`);
 }
 
 const NAV = [
@@ -38,11 +43,11 @@ const NAV = [
 ];
 
 const ROUTES = [
-  { path: '/', og: 'home', title: 'BrijTech · AI Agents, Automation & Software Development, Working Worldwide',
-    description: 'BrijTech is a remote first AI and software development studio building web, mobile and AI products for clients worldwide. USD pricing, reply within 1 business day.',
+  { path: '/', og: 'home', title: 'BrijTech · AI Agents, Automation & Software, Worldwide',
+    description: 'Remote first AI and software studio building agents, automation, web and mobile products worldwide. USD pricing, reply within 1 business day.',
     h1: 'We build AI agents, automations and products that do the work.',
     body: 'BrijTech is a remote first AI first development studio working worldwide. We build AI agents, automation, custom software, web and mobile apps, cloud and DevOps, UI/UX and data products. Start with a free Automation Audit checklist or a two week Agent Pilot, fixed scope and quoted in writing. Projects start from $8,000, reply within 1 business day.' },
-  { path: '/about', og: 'about', title: 'About BrijTech · Remote first Software Studio Working Worldwide',
+  { path: '/about', og: 'about', title: 'About BrijTech · Remote First Software Studio',
     description: 'BrijTech is a remote first studio working with clients worldwide on AI, web and mobile products, with daily overlap across your working day.',
     h1: 'One team, working worldwide.',
     body: 'BrijTech is a remote first AI and software studio. One senior team designs, builds and launches AI agents, automation and software for clients worldwide, with daily overlap with your working day and honest, illustrative labelling of work examples.' },
@@ -59,7 +64,7 @@ const ROUTES = [
     h1: 'Illustrative work, honestly labelled.',
     body: 'Examples of the kinds of AI, web and mobile systems BrijTech builds, labelled as illustrative rather than dressed up as client proof.' },
   { path: '/showcase', og: 'showcase', title: 'Agentic Showcase · Live AI Agent Demos | BrijTech',
-    description: 'Interactive sample simulations of BrijTech AI agents: agent playground with approvals, multi agent swarm, computer use, RAG pipeline, prompt to product, memory graph and agentic OS.',
+    description: 'Interactive sample demos of BrijTech AI agents: playground with approvals, agent swarm, computer use, RAG, prompt to product and memory graph.',
     h1: 'Agents, live on stage.',
     body: 'Interactive sample simulations: a live agent playground with approval checkpoints, a multi agent swarm in Three.js, a computer use demo, a RAG pipeline, prompt to product, an agent memory graph and an agentic OS panel. All demos are labelled samples, no real data is sent.' },
   { path: '/pricing', og: 'pricing', title: 'Pricing · Fixed Scope from $8,000 | BrijTech',
@@ -102,6 +107,12 @@ const ROUTES = [
       areaServed: 'Worldwide',
       offers: { '@type': 'Offer', priceCurrency: 'USD', price: s.price, description: s.priceLabel },
     },
+  })),
+  ...caseStudies.map((c) => ({
+    path: `/work/${c.slug}`, og: `case-${c.slug}`,
+    title: `${c.title} · Sample Case Study | BrijTech`, description: c.description,
+    h1: c.title,
+    body: `Illustrative case study, a sample scenario not a client engagement. ${c.summary} Outcomes on the page are targets we would agree and measure, not achieved results.`,
   })),
   ...posts.map((p) => ({
     path: `/blog/${p.slug}`, og: `blog-${p.slug}`,

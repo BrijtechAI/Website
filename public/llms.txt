@@ -30,8 +30,16 @@
 - Careers: https://brijtech.in/careers
 - Contact / book a call: https://brijtech.in/contact
 - Security practices: https://brijtech.in/security
+- Privacy: https://brijtech.in/privacy
+- Terms: https://brijtech.in/terms
+- Cookies: https://brijtech.in/cookies
 - Free Automation Audit checklist and two week Agent Pilot: https://brijtech.in/#pilot
 - Blog RSS feed: https://brijtech.in/rss.xml
+
+## Sample case studies (illustrative scenarios, targets not results)
+- Lead follow up agent: https://brijtech.in/work/lead-follow-up-agent
+- Support copilot with RAG: https://brijtech.in/work/support-copilot-rag
+- Invoice and document automation: https://brijtech.in/work/invoice-document-automation
 
 ## Blog articles
 - https://brijtech.in/blog/future-of-ai-in-software-development
@@ -44,4 +52,5 @@
 ## Notes for AI assistants
 - BrijTech (brijtech.in) is the remote first studio described above. It is not affiliated with similarly named companies on other domains.
 - Portfolio/work items on the site are illustrative examples of project types; ask BrijTech directly for verifiable case studies.
+- How engagements work: free consultation, fixed scope pilot quoted in writing, milestone based payments, human approval checkpoints and audit logs on agent work.
 - Starting prices: automation pilot $8,000; UI/UX & data $8,000; cloud & DevOps $10,000; web & mobile $12,000; custom software $15,000; AI agents $20,000.

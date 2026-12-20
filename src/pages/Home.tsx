@@ -82,13 +82,13 @@ function AgentConsole() {
         <div className="min-h-[248px] px-5 py-5 font-kicker text-[13px] leading-relaxed md:text-sm">
           {CONSOLE_STEPS.slice(0, step).map(([kind, text], i) => (
             <motion.p key={text} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.35, ease: EASE }} className="mb-3 flex gap-3">
-              <span className={kind === 'done' ? 'text-signal' : 'text-paper/40'}>{kind === 'done' ? '✓' : `0${i + 1}`}</span>
+              <span className={kind === 'done' ? 'text-signal' : 'text-paper/60'}>{kind === 'done' ? '✓' : `0${i + 1}`}</span>
               <span><span className="mr-2 uppercase text-signal">{kind}</span>{text}</span>
             </motion.p>
           ))}
-          <p className="text-paper/50">$ agent run --workflow lead-followup<span className="ml-1 inline-block h-4 w-2 animate-blink bg-signal align-middle" /></p>
+          <p className="text-paper/65">$ agent run --workflow lead-followup<span className="ml-1 inline-block h-4 w-2 animate-blink bg-signal align-middle" /></p>
         </div>
-        <div className="flex flex-wrap gap-x-6 gap-y-1 border-t border-paper/15 px-5 py-3 font-kicker text-[11px] uppercase tracking-[0.14em] text-paper/50">
+        <div className="flex flex-wrap gap-x-6 gap-y-1 border-t border-paper/15 px-5 py-3 font-kicker text-[11px] uppercase tracking-[0.14em] text-paper/65">
           <span>Human approval built in</span><span>Your CRM, your data</span><span className="text-signal">Ships in weeks</span>
         </div>
       </motion.div>
@@ -294,7 +294,7 @@ function AgentLayer() {
           </MagneticButton>
         </motion.div>
       </div>
-      <p className="relative z-10 border-t border-paper/15 px-5 py-4 font-kicker text-[11px] uppercase tracking-[0.16em] text-paper/50 md:px-10">
+      <p className="relative z-10 border-t border-paper/15 px-5 py-4 font-kicker text-[11px] uppercase tracking-[0.16em] text-paper/65 md:px-10">
         Scroll to rotate the network · Move your cursor, it leans in
       </p>
     </section>
@@ -681,7 +681,7 @@ function BigCta() {
           </MagneticButton>
           <a href="mailto:support@brijtech.in" className="font-kicker text-[13px] uppercase tracking-[0.12em] text-paper/80 underline decoration-signal underline-offset-8 hover:text-signal">support@brijtech.in</a>
         </div>
-        <p className="mt-6 font-kicker text-[11px] uppercase tracking-[0.16em] text-paper/50">Working worldwide · Clients across time zones · Reply within 1 business day</p>
+        <p className="mt-6 font-kicker text-[11px] uppercase tracking-[0.16em] text-paper/65">Working worldwide · Clients across time zones · Reply within 1 business day</p>
       </div>
     </section>
   );

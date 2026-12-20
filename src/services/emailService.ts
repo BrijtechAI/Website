@@ -96,7 +96,7 @@ class EmailService {
         submission_kind: 'Project request',
         user_intro:
           'Your project enquiry is in hand, and we are grateful that you considered BrijTech. Our team will review your requirements with care and respond within the timeframe shown in the summary that follows. Should something require immediate attention, you may write to us at support@brijtech.in.',
-        response_time: 'Within 12 hours',
+        response_time: 'Within 1 business day',
       };
     }
     if (args.kind === 'contact') {
@@ -105,7 +105,7 @@ class EmailService {
         submission_kind: 'Contact message',
         user_intro:
           'We have received your message securely and appreciate your taking the time to reach out. A colleague will review your note and aim to respond within the period indicated below. If your matter is urgent, please contact us at support@brijtech.in.',
-        response_time: 'Within 24 hours',
+        response_time: 'Within 1 business day',
       };
     }
     return {
@@ -338,12 +338,12 @@ class EmailService {
       if (companyEmailSent && userEmailSent) {
         return {
           success: true,
-          message: 'Thank you! We have received your project request and sent you a confirmation email. Our team will review your details and get back to you within 12 hours.'
+          message: 'Thank you! We have received your project request and sent you a confirmation email. Our team will review your details and get back to you within 1 business day.'
         };
       } else if (companyEmailSent) {
         return {
           success: true,
-          message: 'Thank you! We have received your project request. Our team will review your details and get back to you within 12 hours.'
+          message: 'Thank you! We have received your project request. Our team will review your details and get back to you within 1 business day.'
         };
       } else {
         return {
@@ -377,12 +377,12 @@ class EmailService {
       if (companyEmailSent && userEmailSent) {
         return {
           success: true,
-          message: 'Thank you! We have received your message and sent you a confirmation email. Our team will review your details and get back to you within 24 hours.'
+          message: 'Thank you! We have received your message and sent you a confirmation email. Our team will review your details and get back to you within 1 business day.'
         };
       } else if (companyEmailSent) {
         return {
           success: true,
-          message: 'Thank you! We have received your message. Our team will review your details and get back to you within 24 hours.'
+          message: 'Thank you! We have received your message. Our team will review your details and get back to you within 1 business day.'
         };
       } else {
         return {

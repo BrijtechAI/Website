@@ -81,7 +81,7 @@ export default function ScrollJourney() {
               {STAGES.map((s, i) => <StagePanel key={s.title} s={s} i={i} total={STAGES.length} progress={scrollYProgress} />)}
             </div>
             <div className="mt-6 flex items-center gap-4">
-              <span className="font-kicker text-[11px] uppercase tracking-[0.16em] text-paper/50">09:02</span>
+              <span className="font-kicker text-[11px] uppercase tracking-[0.16em] text-paper/65">09:02</span>
               <div className="h-[3px] flex-1 bg-paper/15"><motion.div style={{ scaleX: barScale }} className="h-full origin-left bg-signal" /></div>
               <span className="font-kicker text-[11px] uppercase tracking-[0.16em] text-signal">09:05 booked</span>
             </div>

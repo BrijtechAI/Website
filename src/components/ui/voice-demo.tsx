@@ -106,7 +106,7 @@ export default function VoiceDemo() {
       </div>
       <div className="px-6 pb-6 md:px-8">
         <p className="min-h-[3.5rem] font-serif text-2xl italic leading-snug md:text-3xl" aria-live="polite">
-          {words.length ? `“${words.join(' ')}”` : <span className="text-paper/40">Say the busywork out loud…</span>}
+          {words.length ? `“${words.join(' ')}”` : <span className="text-paper/60">Say the busywork out loud…</span>}
         </p>
         {phase !== 'idle' && (
           <div className="mt-4 flex flex-wrap gap-2" aria-label="Detected intents">

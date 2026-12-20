@@ -89,7 +89,7 @@ export default function OrchestrationOrbit() {
             <p className="mt-4 max-w-md text-lg leading-relaxed text-ink/70">{selected.detail}</p>
           </motion.div>
         </AnimatePresence>
-        <p className="mt-8 border-t border-ink/15 pt-5 font-kicker text-[11px] uppercase tracking-[0.16em] text-ink/50">
+        <p className="mt-8 border-t border-ink/15 pt-5 font-kicker text-[11px] uppercase tracking-[0.16em] text-ink/65">
           Click any node · Tap the core to {paused ? 'resume' : 'pause'} · Models think, tools act, workflows ship
         </p>
       </div>
