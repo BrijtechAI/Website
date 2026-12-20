@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Generate per page OG images, RSS feed and audit checklist PDF.
+"""Generate every binary asset the site ships, plus RSS.
 
-Run manually when titles change: python3 scripts/generate_assets.py
-Outputs are committed under public/ so CI needs no Python imaging.
+CI runs this before `npm run build` so a text only push still produces a
+complete site: favicons, apple touch icon, logo, bridge hero graphic,
+per page OG images, RSS feed and the audit checklist PDF.
+Run manually any time: python3 scripts/generate_assets.py
 """
+import math
 import pathlib
 import re
 import textwrap
@@ -49,6 +52,96 @@ def parse_posts():
     return out
 
 
+def draw_mark(d, x, y, scale, color=INK):
+    """Aperture B mark from public/favicon.svg, 64 unit tall coordinate space."""
+    s = scale
+    d.rectangle([x + 9 * s, y + 5 * s, x + 18 * s, y + 59 * s], fill=color)
+    width = max(1, round(8.5 * s))
+    # Upper bowl: dashed circle with one orange segment, rotated -18 degrees.
+    for i in range(4):
+        start = -18 + i * 90
+        d.arc([x + 23 * s, y + 6 * s, x + 47 * s, y + 30 * s],
+              start=start, end=start + 62, fill=color, width=width)
+    d.arc([x + 23 * s, y + 6 * s, x + 47 * s, y + 30 * s],
+          start=-72, end=-18, fill=SIGNAL, width=width)
+    # Lower bowl: dashed circle, rotated 14 degrees.
+    for i in range(4):
+        start = 14 + i * 90
+        d.arc([x + 23.5 * s, y + 30.5 * s, x + 50.5 * s, y + 57.5 * s],
+              start=start, end=start + 66, fill=color, width=width)
+
+
+def favicon(size, bg=None, color=INK):
+    ss = 4  # supersample for clean arcs at small sizes
+    big = size * ss
+    img = Image.new("RGBA", (big, big), bg + (255,) if bg else (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    scale = big / 72
+    draw_mark(d, (big - 56 * scale) / 2 - 4 * scale, (big - 64 * scale) / 2, scale, color)
+    return img.resize((size, size), Image.LANCZOS)
+
+
+def brand_assets():
+    pub = ROOT / "public"
+    for size in (16, 32, 48, 192, 512):
+        favicon(size).save(pub / f"favicon-{size}x{size}.png", optimize=True)
+    favicon(48).save(pub / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
+    favicon(180, bg=PAPER).convert("RGB").save(pub / "apple-touch-icon.png", optimize=True)
+
+    # Logo lockup, 1200x630 on ink.
+    img = Image.new("RGB", (1200, 630), INK)
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 606, 1200, 630], fill=SIGNAL)
+    draw_mark(d, 300, 205, 2.6, PAPER)
+    x = 480
+    for word, col in [("br", PAPER), ("i", SIGNAL), ("jtech", PAPER), (".", SIGNAL)]:
+        d.text((x, 232), word, font=font(BOLD, 104), fill=col)
+        x += d.textlength(word, font=font(BOLD, 104))
+    tag = "AI AGENTS  ·  AUTOMATION  ·  SOFTWARE"
+    d.text(((1200 - d.textlength(tag, font=font(MONO, 27))) / 2, 430),
+           tag, font=font(MONO, 27), fill=(170, 170, 170))
+    img.save(pub / "logo.png", optimize=True)
+
+    # Bridge hero graphic: cable stayed bridge, ink and signal on transparent.
+    img = Image.new("RGBA", (1200, 1200), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    deck_y = 820
+    towers = [420, 800]
+    for tx in towers:
+        d.rectangle([tx - 16, 300, tx + 16, deck_y + 60], fill=INK + (255,))
+        d.rectangle([tx - 16, 300, tx + 16, 330], fill=SIGNAL + (255,))
+    # Cables fanning from tower tops to the deck.
+    for tx in towers:
+        for i in range(7):
+            spread = 60 + i * 52
+            for sign in (-1, 1):
+                d.line([tx, 330 + i * 8, tx + sign * spread, deck_y],
+                       fill=INK + (140,), width=3)
+    # Deck with perspective edge and lane line.
+    d.polygon([(60, deck_y), (1140, deck_y), (1080, deck_y + 90), (140, deck_y + 90)],
+              fill=INK + (255,))
+    d.line([90, deck_y + 34, 1110, deck_y + 34], fill=SIGNAL + (255,), width=8)
+    # Agent nodes above the deck, linked.
+    nodes = [(250, 520), (420, 420), (610, 500), (800, 420), (960, 540), (610, 300)]
+    for a, b in [(0, 1), (1, 2), (2, 3), (3, 4), (1, 5), (5, 3), (2, 5)]:
+        d.line([nodes[a], nodes[b]], fill=INK + (110,), width=3)
+    for i, (nx, ny) in enumerate(nodes):
+        r = 20 if i == 5 else 14
+        col = SIGNAL if i in (2, 5) else INK
+        d.ellipse([nx - r, ny - r, nx + r, ny + r], fill=col + (255,))
+        d.ellipse([nx - 5, ny - 5, nx + 5, ny + 5], fill=PAPER + (255,))
+    # Ground wave.
+    pts = [(x, 1010 + 46 * math.sin(x / 1200 * 6.28)) for x in range(80, 1121, 20)]
+    d.line(pts, fill=SIGNAL + (200,), width=6)
+    img.save(pub / "bridge-hero.webp", quality=88, method=6)
+
+
+def parse_cases():
+    text = (ROOT / "src/data/caseStudies.ts").read_text()
+    return [{"slug": m.group(1), "title": m.group(2)} for m in re.finditer(
+        r"slug: '([^']+)',\s+title: '([^']+)'", text)]
+
+
 def draw_aperture(d, cx, cy, r, color=PAPER):
     # Segmented rings forming a stylised B beside a stem.
     d.rectangle([cx - r, cy - r, cx - r + 14, cy + r], fill=color)
@@ -84,10 +177,13 @@ def og_image(path, kicker, title, serif=""):
 
 
 def main():
+    brand_assets()
     services = parse_services()
     posts = parse_posts()
+    cases = parse_cases()
     assert len(services) == 6, services
     assert len(posts) == 6, posts
+    assert len(cases) == 3, cases
     pages = [
         ("home", "AI first development studio", "WE BUILD AI AGENTS", "that do the work."),
         ("about", "About BrijTech", "ONE TEAM", "working worldwide."),
@@ -112,6 +208,9 @@ def main():
     for p in posts:
         og_image(ROOT / f"public/og/blog-{p['slug']}.png", "BrijTech blog",
                  p["title"], "")
+    for c in cases:
+        og_image(ROOT / f"public/og/case-{c['slug']}.png",
+                 "Illustrative case study, sample scenario", c["title"], "")
 
     # RSS feed
     def esc(s):
@@ -207,7 +306,8 @@ def main():
         pages_img.append(img)
     pages_img[0].save(ROOT / "public/automation-audit-checklist.pdf",
                       save_all=True, append_images=pages_img[1:], resolution=150.0)
-    print(f"OG images: {len(pages) + len(services) + len(posts)}, RSS items: {len(posts)}, checklist PDF written")
+    print(f"Brand assets, OG images: {len(pages) + len(services) + len(posts) + len(cases)}, "
+          f"RSS items: {len(posts)}, checklist PDF written")
 
 
 if __name__ == "__main__":
