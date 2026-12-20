@@ -45,7 +45,7 @@ const Blog: React.FC = () => {
       title: 'The Future of AI in Software Development',
       excerpt: 'Exploring how artificial intelligence is revolutionizing the way we build and deploy software applications.',
       content: 'Artificial Intelligence is transforming every aspect of software development...',
-      author: 'Sarah Chen',
+      author: 'BrijTech Team',
       date: '2025-01-15',
       readTime: '8 min read',
       category: 'AI/ML',
@@ -57,7 +57,7 @@ const Blog: React.FC = () => {
       title: 'Cloud-Native Architecture: Best Practices for 2025',
       excerpt: 'A comprehensive guide to building scalable, resilient applications using cloud-native principles.',
       content: 'Cloud-native architecture has become the standard for modern applications...',
-      author: 'Michael Rodriguez',
+      author: 'BrijTech Team',
       date: '2025-01-12',
       readTime: '12 min read',
       category: 'Cloud',
@@ -69,7 +69,7 @@ const Blog: React.FC = () => {
       title: 'React 19: What\'s New and How It Changes Everything',
       excerpt: 'Deep dive into the latest React features and how they improve developer experience and application performance.',
       content: 'React 19 introduces several groundbreaking features that will change how we build web applications...',
-      author: 'Emily Davis',
+      author: 'BrijTech Team',
       date: '2025-01-10',
       readTime: '10 min read',
       category: 'Frontend',
@@ -81,7 +81,7 @@ const Blog: React.FC = () => {
       title: 'Cybersecurity in the Age of Remote Work',
       excerpt: 'Essential security practices and tools for protecting your applications and data in a distributed workforce.',
       content: 'The shift to remote work has fundamentally changed the cybersecurity landscape...',
-      author: 'Alex Johnson',
+      author: 'BrijTech Team',
       date: '2025-01-08',
       readTime: '15 min read',
       category: 'Security',
@@ -93,7 +93,7 @@ const Blog: React.FC = () => {
       title: 'Building Scalable APIs with GraphQL and Node.js',
       excerpt: 'Learn how to create efficient, flexible APIs that can grow with your application needs.',
       content: 'GraphQL has emerged as a powerful alternative to REST APIs...',
-      author: 'David Kumar',
+      author: 'BrijTech Team',
       date: '2025-01-05',
       readTime: '11 min read',
       category: 'Backend',
@@ -105,7 +105,7 @@ const Blog: React.FC = () => {
       title: 'The Rise of Low-Code/No-Code Platforms',
       excerpt: 'Examining the impact of low-code solutions on traditional software development and when to use them.',
       content: 'Low-code and no-code platforms are democratizing software development...',
-      author: 'Lisa Thompson',
+      author: 'BrijTech Team',
       date: '2025-01-03',
       readTime: '9 min read',
       category: 'Trends',
@@ -116,6 +116,7 @@ const Blog: React.FC = () => {
 
   const categories = ['All', 'AI/ML', 'Cloud', 'Frontend', 'Backend', 'Security', 'Trends'];
   const [selectedCategory, setSelectedCategory] = React.useState('All');
+  const [expandedPost, setExpandedPost] = React.useState<number | null>(null);
 
   const filteredPosts = selectedCategory === 'All' 
     ? blogPosts 
@@ -235,11 +236,16 @@ const Blog: React.FC = () => {
                       ))}
                     </div>
 
+                    {expandedPost === post.id && (
+                      <p className="text-muted-foreground leading-relaxed mb-4">{post.content} Full articles are being prepared — email support@brijtech.in if you would like us to cover a topic for your team.</p>
+                    )}
                     <motion.button
                       className="group/btn flex items-center text-primary hover:text-secondary transition-colors duration-300 font-medium"
                       whileHover={{ x: 5 }}
+                      onClick={() => setExpandedPost(expandedPost === post.id ? null : post.id)}
+                      aria-expanded={expandedPost === post.id}
                     >
-                      <span>Read More</span>
+                      <span>{expandedPost === post.id ? 'Show Less' : 'Read More'}</span>
                       <ArrowRight className="w-4 h-4 ml-2 group-hover/btn:translate-x-1 transition-transform" />
                     </motion.button>
                   </div>

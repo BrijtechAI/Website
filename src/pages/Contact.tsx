@@ -12,7 +12,7 @@ const Contact: React.FC = () => {
     phone: '',
     message: '',
     service: 'custom-development',
-    budget: '10k-25k',
+    budget: '15k-25k',
     timeline: '1-3-months'
   });
   const [showCalendly, setShowCalendly] = useState(false);
@@ -43,7 +43,7 @@ const Contact: React.FC = () => {
           phone: '',
           message: '',
           service: 'custom-development',
-          budget: '10k-25k',
+          budget: '15k-25k',
           timeline: '1-3-months'
         });
       }
@@ -76,29 +76,29 @@ const Contact: React.FC = () => {
       icon: Phone,
       title: 'Call Us',
       value: '+91 9782174123',
-      description: '24/7 support available',
+      description: 'We reply within 1 business day',
       link: 'tel:+919782174123'
     },
     {
       icon: MapPin,
       title: 'Visit Us',
-      value: 'San Francisco, CA\nBangalore, India',
-      description: 'Silicon Valley & India headquarters',
+      value: 'Bangalore, India',
+      description: 'India-based, working with clients globally',
       link: '#'
     },
     {
       icon: Globe,
       title: 'Global Reach',
-      value: '25+ Countries',
-      description: 'Serving clients worldwide',
+      value: 'US · UK · EU · Australia',
+      description: 'Working with clients globally from India',
       link: '#'
     }
   ];
 
   const officeHours = [
-    { day: 'Monday - Friday', hours: '9:00 AM - 6:00 PM PST' },
-    { day: 'Saturday', hours: '10:00 AM - 4:00 PM PST' },
-    { day: 'Sunday', hours: 'Emergency support only' }
+    { day: 'Monday - Friday', hours: '9:00 AM - 6:00 PM IST (UTC+5:30)' },
+    { day: 'Timezone overlap', hours: 'UK/EU daytime · US Eastern mornings' },
+    { day: 'Response time', hours: 'Reply within 1 business day' }
   ];
 
   return (
@@ -116,8 +116,7 @@ const Contact: React.FC = () => {
               Let's Build the <span className="gradient-text">Future</span> Together
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              Ready to transform your business with cutting-edge technology? 
-              Let's discuss your project and create something extraordinary that drives real results.
+              Tell us about your project. BrijTech is based in Bangalore, India and works with clients in the US, UK, EU and Australia — we reply within 1 business day.
             </p>
           </motion.div>
         </div>
@@ -232,8 +231,8 @@ const Contact: React.FC = () => {
                         onChange={handleChange}
                         className="w-full px-4 py-3 glass rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all duration-300"
                       >
-                        <option value="5k-10k">$5k - $10k</option>
-                        <option value="10k-25k">$10k - $25k</option>
+                        <option value="8k-15k">$8k - $15k</option>
+                        <option value="15k-25k">$15k - $25k</option>
                         <option value="25k-50k">$25k - $50k</option>
                         <option value="50k-100k">$50k - $100k</option>
                         <option value="100k+">$100k+</option>
@@ -322,6 +321,7 @@ const Contact: React.FC = () => {
                       </>
                     )}
                   </motion.button>
+                <p className="text-sm text-muted-foreground text-center">We reply within 1 business day. Pricing is in USD; projects typically start from $8,000.</p>
                 </form>
               </div>
             </motion.div>

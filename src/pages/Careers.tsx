@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import React from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Clock, DollarSign, Users, Heart, Zap, Globe, Award } from 'lucide-react';
@@ -8,7 +9,7 @@ const Careers: React.FC = () => {
       id: 1,
       title: 'Senior Full-Stack Developer',
       department: 'Engineering',
-      location: 'San Francisco, CA / Bangalore, India / Remote',
+      location: 'Bangalore, India / Remote',
       type: 'Full-time',
       salary: '$120k - $180k',
       description: 'Join our engineering team to build cutting-edge web applications using React, Node.js, and cloud technologies.',
@@ -30,7 +31,7 @@ const Careers: React.FC = () => {
       id: 3,
       title: 'UI/UX Designer',
       department: 'Design',
-      location: 'San Francisco, CA / Bangalore, India',
+      location: 'Bangalore, India',
       type: 'Full-time',
       salary: '$90k - $130k',
       description: 'Create beautiful, intuitive user experiences for web and mobile applications that delight users and drive business results.',
@@ -52,7 +53,7 @@ const Careers: React.FC = () => {
       id: 5,
       title: 'Product Manager',
       department: 'Product',
-      location: 'San Francisco, CA / Bangalore, India',
+      location: 'Bangalore, India',
       type: 'Full-time',
       salary: '$130k - $170k',
       description: 'Drive product strategy and roadmap for our client solutions, working closely with engineering and design teams.',
@@ -137,10 +138,10 @@ const Careers: React.FC = () => {
           {/* Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
-              { number: '100+', label: 'Team Members' },
-              { number: '25+', label: 'Countries' },
-              { number: '4.9/5', label: 'Employee Rating' },
-              { number: '95%', label: 'Retention Rate' },
+              { number: 'India', label: 'Bangalore / Remote' },
+              { number: 'Global', label: 'Clients worldwide' },
+              { number: 'Remote', label: 'Flexible collaboration' },
+              { number: 'Growth', label: 'Learning budget' },
             ].map((stat, index) => (
               <motion.div
                 key={index}
@@ -322,13 +323,12 @@ const Careers: React.FC = () => {
                     </ul>
                   </div>
 
-                  <motion.button
-                    className="w-full brand-gradient-primary text-white px-6 py-3 rounded-2xl font-semibold hover:shadow-lg transition-all duration-300"
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
+                  <a
+                    href={`mailto:support@brijtech.in?subject=${encodeURIComponent('Application: ' + job.title)}`}
+                    className="block text-center w-full brand-gradient-primary text-white px-6 py-3 rounded-2xl font-semibold hover:shadow-lg transition-all duration-300"
                   >
                     Apply Now
-                  </motion.button>
+                  </a>
                 </motion.div>
               </motion.div>
             ))}
@@ -354,20 +354,16 @@ const Careers: React.FC = () => {
               Send us your resume and let's explore opportunities together.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <motion.button
+              <a href="mailto:support@brijtech.in?subject=Resume%20—%20BrijTech"
                 className="brand-gradient-primary text-white px-8 py-4 rounded-2xl font-semibold hover:shadow-lg transition-all duration-300"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
+>
                 Send Resume
-              </motion.button>
-              <motion.button
+              </a>
+              <Link to="/about"
                 className="glass px-8 py-4 rounded-2xl font-semibold hover:glow transition-all duration-300"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                Learn More
-              </motion.button>
+>
+Learn More
+              </Link>
             </div>
           </motion.div>
         </div>

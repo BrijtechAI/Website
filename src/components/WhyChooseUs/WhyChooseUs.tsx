@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Rocket, Shield, Brain, Cloud, Lightbulb, TrendingUp } from 'lucide-react';
@@ -8,42 +9,42 @@ const WhyChooseUs: React.FC = () => {
       icon: Rocket,
       title: 'Fast & Scalable Development',
       description: 'Agile methodologies and modern frameworks ensure rapid delivery without compromising on quality or scalability.',
-      stat: '3x Faster',
+      stat: 'Agile',
       color: 'primary'
     },
     {
       icon: Shield,
       title: 'Enterprise-Grade Security',
-      description: 'Bank-level security protocols, encryption, and compliance standards protect your data and users.',
-      stat: '99.9% Secure',
+      description: 'Secure-by-design development: encryption in transit, access controls and careful handling of client data.',
+      stat: 'Secure',
       color: 'secondary'
     },
     {
       icon: Brain,
       title: 'AI-Driven Innovation',
       description: 'Leverage cutting-edge artificial intelligence and machine learning to create intelligent solutions.',
-      stat: '50+ AI Projects',
+      stat: 'AI-first',
       color: 'accent'
     },
     {
       icon: Cloud,
       title: 'Cloud-Native & Future-Ready',
       description: 'Built for the cloud with auto-scaling, high availability, and future-proof architecture.',
-      stat: '100% Uptime',
+      stat: 'Cloud',
       color: 'primary'
     },
     {
       icon: TrendingUp,
-      title: 'Proven Success Stories',
-      description: 'Track record of delivering projects that drive measurable business growth and ROI.',
-      stat: '500+ Projects',
+      title: 'Transparent Delivery',
+      description: 'Clear scope, milestones and regular demos — you always know what is built, what is next and what it costs in USD.',
+      stat: 'USD pricing',
       color: 'secondary'
     },
     {
       icon: Lightbulb,
       title: 'Innovation-First Approach',
       description: 'Stay ahead of the curve with emerging technologies and forward-thinking solutions.',
-      stat: '95% Innovation',
+      stat: 'Practical',
       color: 'accent'
     }
   ];
@@ -75,8 +76,8 @@ const WhyChooseUs: React.FC = () => {
             Why Choose <span className="brand-text-gradient">BrijTech</span>
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
-            We combine cutting-edge technology with proven expertise to deliver 
-            solutions that drive innovation and accelerate business growth
+            An India-based team with daily timezone overlap for UK/EU clients and
+            overlap with US Eastern mornings — without US-agency overhead.
           </p>
         </motion.div>
 
@@ -131,13 +132,11 @@ const WhyChooseUs: React.FC = () => {
           viewport={{ once: true }}
           className="text-center mt-16"
         >
-          <motion.button
+          <Link to="/contact"
             className="btn-primary px-12 py-4 text-lg"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            Start Your Project Today
-          </motion.button>
+>
+Start Your Project Today
+                  </Link>
         </motion.div>
       </div>
     </section>

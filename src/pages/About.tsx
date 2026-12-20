@@ -1,6 +1,7 @@
+import { Link } from 'react-router-dom';
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Target, Eye, Heart, Users, Award, Globe, Lightbulb, TrendingUp } from 'lucide-react';
+import { Target, Eye, Heart, Users, Award, Globe, TrendingUp } from 'lucide-react';
 
 const About: React.FC = () => {
   const values = [
@@ -12,7 +13,7 @@ const About: React.FC = () => {
     {
       icon: Eye,
       title: 'Our Vision',
-      description: 'To be the global leader in futuristic software development, shaping the digital landscape of tomorrow through cutting-edge innovation.'
+      description: 'To be a trusted India-based engineering partner for ambitious teams around the world.'
     },
     {
       icon: Heart,
@@ -27,38 +28,12 @@ const About: React.FC = () => {
   ];
 
   const achievements = [
-    { icon: Award, number: '500+', label: 'Projects Delivered', color: 'primary' },
-    { icon: Globe, number: '25+', label: 'Countries Served', color: 'secondary' },
-    { icon: Users, number: '100+', label: 'Expert Developers', color: 'accent' },
-    { icon: TrendingUp, number: '98%', label: 'Client Satisfaction', color: 'primary' }
+    { icon: Award, number: 'India', label: 'Bangalore-based studio', color: 'primary' },
+    { icon: Globe, number: 'Global', label: 'US · UK · EU · Australia', color: 'secondary' },
+    { icon: Users, number: 'Overlap', label: 'Daily timezone overlap', color: 'accent' },
+    { icon: TrendingUp, number: 'USD', label: 'Transparent pricing', color: 'primary' }
   ];
 
-  const teamMembers = [
-    {
-      name: 'Alex Johnson',
-      position: 'CEO & Founder',
-      image: 'https://images.pexels.com/photos/2182970/pexels-photo-2182970.jpeg?auto=compress&cs=tinysrgb&w=300&h=300',
-      bio: 'Visionary leader with 15+ years in software development and business strategy.'
-    },
-    {
-      name: 'Sarah Chen',
-      position: 'CTO',
-      image: 'https://images.pexels.com/photos/3785077/pexels-photo-3785077.jpeg?auto=compress&cs=tinysrgb&w=300&h=300',
-      bio: 'Technology expert specializing in AI, cloud architecture, and scalable systems.'
-    },
-    {
-      name: 'Michael Rodriguez',
-      position: 'Head of Design',
-      image: 'https://images.pexels.com/photos/3777931/pexels-photo-3777931.jpeg?auto=compress&cs=tinysrgb&w=300&h=300',
-      bio: 'Creative director with expertise in UX/UI design and digital product strategy.'
-    },
-    {
-      name: 'Emily Davis',
-      position: 'VP of Engineering',
-      image: 'https://images.pexels.com/photos/3760263/pexels-photo-3760263.jpeg?auto=compress&cs=tinysrgb&w=300&h=300',
-      bio: 'Engineering leader focused on building high-performance, scalable applications.'
-    }
-  ];
 
   return (
     <div className="min-h-screen">
@@ -72,7 +47,7 @@ const About: React.FC = () => {
             className="text-center mb-16"
           >
             <h1 className="text-4xl md:text-6xl font-orbitron font-bold mb-6">
-              About <span className="gradient-text">Brijtech</span>
+              About <span className="gradient-text">BrijTech</span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
               We are a forward-thinking software development company specializing in creating 
@@ -143,63 +118,21 @@ const About: React.FC = () => {
         </div>
       </section>
 
-      {/* Team Section */}
+      {/* How we work */}
       <section id="team" className="py-24 bg-muted/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-4xl md:text-5xl font-orbitron font-bold mb-6">
-              Meet Our <span className="gradient-text">Team</span>
-            </h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              Our diverse team of experts brings together decades of experience in 
-              software development, design, and business strategy
-            </p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {teamMembers.map((member, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className="group"
-              >
-                <motion.div
-                  className="glass p-6 rounded-3xl text-center hover:glow transition-all duration-300"
-                  whileHover={{ y: -5 }}
-                >
-                  <div className="relative mb-6">
-                    <img
-                      src={member.image}
-                      alt={member.name}
-                      className="w-24 h-24 rounded-full object-cover mx-auto ring-4 ring-primary/20 group-hover:ring-primary/40 transition-all duration-300"
-                    />
-                    <div className="absolute -bottom-2 -right-2 w-8 h-8 brand-gradient-primary rounded-full flex items-center justify-center">
-                      <Lightbulb className="w-4 h-4 text-white" />
-                    </div>
-                  </div>
-                  
-                  <h3 className="text-xl font-orbitron font-semibold mb-2">
-                    {member.name}
-                  </h3>
-                  <p className="text-primary font-medium mb-4">
-                    {member.position}
-                  </p>
-                  <p className="text-muted-foreground text-sm leading-relaxed">
-                    {member.bio}
-                  </p>
-                </motion.div>
-              </motion.div>
-            ))}
-          </div>
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-4xl md:text-5xl font-orbitron font-bold mb-6">
+            India-Based, <span className="gradient-text">Working Globally</span>
+          </h2>
+          <p className="text-xl text-muted-foreground leading-relaxed mb-8">
+            BrijTech is based in Bangalore, India and works remotely with clients in the
+            US, UK, EU and Australia. We keep daily overlap with UK/EU working hours and
+            overlap with US Eastern mornings, price in USD, and reply within 1 business day.
+            Book a call to meet the people who would actually work on your project.
+          </p>
+          <Link to="/contact" className="inline-block brand-gradient-primary text-white px-8 py-4 rounded-2xl font-semibold hover:shadow-lg transition-all duration-300">
+            Book a Free Consultation
+          </Link>
         </div>
       </section>
 
@@ -218,23 +151,19 @@ const About: React.FC = () => {
               </h2>
               <div className="space-y-6 text-muted-foreground leading-relaxed">
                 <p>
-                  Founded in 2020, Brijtech emerged from a simple yet powerful vision: 
-                  to bridge the gap between ambitious ideas and cutting-edge technology solutions. 
-                  Our founders, seasoned veterans in software development and business strategy, 
-                  recognized the need for a development partner that could truly understand 
-                  both technical complexity and business objectives.
+                  BrijTech is an AI and software development studio based in Bangalore, India.
+                  We help founders and businesses around the world turn ambitious ideas into
+                  working web, mobile and AI products.
                 </p>
                 <p>
-                  What started as a small team of passionate developers has grown into a 
-                  global technology partner, serving clients across 25+ countries. We've 
-                  delivered over 500 projects, ranging from innovative startups to 
-                  enterprise-level transformations.
+                  We work remotely across time zones — daily overlap with the UK and EU,
+                  and overlap with US Eastern mornings — with clear USD pricing, written
+                  milestones and regular demos so you always know where your project stands.
                 </p>
                 <p>
-                  Today, Brijtech stands at the forefront of technological innovation, 
-                  specializing in AI/ML solutions, cloud-native architectures, and 
-                  next-generation web and mobile applications. Our commitment to excellence 
-                  and innovation continues to drive us forward as we shape the future of software development.
+                  Our focus areas are AI/ML and automation, cloud-native architecture, and
+                  modern web and mobile applications. Tell us what you are building and we
+                  will reply within 1 business day with honest next steps.
                 </p>
               </div>
             </motion.div>
@@ -256,9 +185,7 @@ const About: React.FC = () => {
                   Innovation at Our Core
                 </h3>
                 <p className="text-muted-foreground">
-                  From our headquarters in San Francisco and Bangalore to our global team, 
-                  we're united by a shared passion for creating technology 
-                  that makes a difference.
+                  Based in Bangalore, India, working with clients in the US, UK, EU and Australia.
                 </p>
               </div>
             </motion.div>

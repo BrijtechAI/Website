@@ -7,9 +7,9 @@ const TermsOfService: React.FC = () => {
     {
       icon: FileText,
       title: 'Service Agreement',
-      content: `By accessing and using Brijtech's services, you agree to be bound by these Terms of Service:
+      content: `By accessing and using BrijTech's services, you agree to be bound by these Terms of Service:
       
-      • These terms constitute a legally binding agreement between you and Brijtech
+      • These terms constitute a legally binding agreement between you and BrijTech
       • You must be at least 18 years old to use our services
       • You represent that you have the authority to enter into this agreement
       • These terms apply to all users, clients, and visitors of our services
@@ -18,7 +18,7 @@ const TermsOfService: React.FC = () => {
     {
       icon: Scale,
       title: 'Scope of Services',
-      content: `Brijtech provides software development and technology consulting services including:
+      content: `BrijTech provides software development and technology consulting services including:
       
       • Custom software development and programming
       • Web and mobile application development
@@ -47,10 +47,10 @@ const TermsOfService: React.FC = () => {
       content: `Intellectual property rights are handled as follows:
       
       • Client retains ownership of their pre-existing intellectual property
-      • Brijtech retains ownership of our pre-existing tools and methodologies
+      • BrijTech retains ownership of our pre-existing tools and methodologies
       • Custom code developed specifically for client becomes client's property upon full payment
       • Open source components remain subject to their respective licenses
-      • Brijtech may use general knowledge and experience gained from projects
+      • BrijTech may use general knowledge and experience gained from projects
       • Both parties respect and protect confidential information`
     }
   ];
@@ -70,7 +70,7 @@ const TermsOfService: React.FC = () => {
               Terms of <span className="gradient-text">Service</span>
             </h1>
             <p className="text-xl text-muted-foreground leading-relaxed mb-8">
-              These terms govern your use of Brijtech's services and establish 
+              These terms govern your use of BrijTech's services and establish 
               the rights and responsibilities of both parties.
             </p>
             <div className="glass p-4 rounded-2xl inline-block">
@@ -150,7 +150,7 @@ const TermsOfService: React.FC = () => {
               </h2>
               <div className="text-muted-foreground leading-relaxed space-y-4">
                 <p>
-                  To the maximum extent permitted by law, Brijtech's liability is limited to the amount 
+                  To the maximum extent permitted by law, BrijTech's liability is limited to the amount 
                   paid for the specific service that gave rise to the claim. We are not liable for:
                 </p>
                 <ul className="list-disc list-inside space-y-2 ml-4">
@@ -202,7 +202,7 @@ const TermsOfService: React.FC = () => {
                 <div className="space-y-2">
                   <p><strong>Email:</strong> support@brijtech.in</p>
                   <p><strong>Phone:</strong> +91 9782174123</p>
-                  <p><strong>Address:</strong> San Francisco, CA; Bangalore, India</p>
+                  <p><strong>Address:</strong> Bangalore, India</p>
                 </div>
               </div>
             </motion.div>

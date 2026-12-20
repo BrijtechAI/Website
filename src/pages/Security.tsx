@@ -12,7 +12,7 @@ const Security: React.FC = () => {
         'End-to-end encryption for all data transmission',
         'AES-256 encryption for data at rest',
         'Regular security audits and penetration testing',
-        'GDPR and CCPA compliance',
+        'Privacy-conscious data handling',
         'Secure data backup and recovery procedures'
       ]
     },
@@ -43,24 +43,24 @@ const Security: React.FC = () => {
     {
       icon: Eye,
       title: 'Monitoring & Compliance',
-      description: '24/7 security monitoring and compliance',
+      description: 'Monitoring and incident response appropriate to your deployment',
       features: [
         'Real-time security monitoring',
         'Automated threat detection',
         'Security incident response procedures',
-        'Compliance with industry standards',
+        'Documented security practices',
         'Regular security training for staff'
       ]
     }
   ];
 
   const certifications = [
-    { name: 'SOC 2 Type II', description: 'Security, availability, and confidentiality' },
-    { name: 'ISO 27001', description: 'Information security management' },
-    { name: 'GDPR Compliant', description: 'European data protection regulation' },
-    { name: 'CCPA Compliant', description: 'California consumer privacy act' },
-    { name: 'HIPAA Ready', description: 'Healthcare information protection' },
-    { name: 'PCI DSS', description: 'Payment card industry standards' }
+    { name: 'Encryption in Transit', description: 'TLS for data moving between users, apps and APIs' },
+    { name: 'Access Controls', description: 'Least-privilege access and strong authentication where supported' },
+    { name: 'Secure Development', description: 'Code review, dependency updates and vulnerability scanning' },
+    { name: 'Privacy by Design', description: 'Data minimisation and clear retention choices for client projects' },
+    { name: 'Backups & Recovery', description: 'Backup and recovery planning appropriate to each deployment' },
+    { name: 'Transparent Communication', description: 'Prompt, honest communication if an issue affects your project' }
   ];
 
   const securityPractices = [
@@ -85,7 +85,7 @@ const Security: React.FC = () => {
     {
       title: 'Incident Response',
       practices: [
-        '24/7 security operations center',
+        'Clear incident escalation path',
         'Incident response team and procedures',
         'Regular security drills and testing',
         'Transparent communication during incidents'
@@ -108,18 +108,17 @@ const Security: React.FC = () => {
               Security & <span className="gradient-text">Compliance</span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              Your security is our top priority. We implement enterprise-grade security measures 
-              to protect your data and ensure compliance with industry standards.
+              How we approach security on client projects — practical controls, honest limits, and clear communication.
             </p>
           </motion.div>
 
           {/* Security Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
-              { number: '99.9%', label: 'Uptime SLA' },
-              { number: '256-bit', label: 'Encryption' },
-              { number: '24/7', label: 'Monitoring' },
-              { number: '0', label: 'Data Breaches' },
+              { number: 'TLS', label: 'Encryption in transit' },
+              { number: 'Access', label: 'Least-privilege controls' },
+              { number: 'Review', label: 'Code & dependency checks' },
+              { number: '1 day', label: 'Security reply target' },
             ].map((stat, index) => (
               <motion.div
                 key={index}
@@ -211,10 +210,10 @@ const Security: React.FC = () => {
             className="text-center mb-16"
           >
             <h2 className="text-4xl md:text-5xl font-orbitron font-bold mb-6">
-              Certifications & <span className="gradient-text">Compliance</span>
+              Security <span className="gradient-text">Practices</span>
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              We maintain industry-leading certifications and comply with global security standards
+              Practical security practices we apply to client projects. If your project needs a specific certification or compliance regime, tell us upfront and we will be honest about fit.
             </p>
           </motion.div>
 
@@ -308,16 +307,14 @@ const Security: React.FC = () => {
             </p>
             <div className="space-y-4 mb-8">
               <p><strong>Security Email:</strong> support@brijtech.in</p>
-              <p><strong>Emergency Hotline:</strong> +91 9782174123</p>
-              <p><strong>Response Time:</strong> Within 24 hours</p>
+              <p><strong>Phone:</strong> +91 9782174123</p>
+              <p><strong>Response Time:</strong> Within 1 business day</p>
             </div>
-            <motion.button
+            <a href="mailto:support@brijtech.in?subject=Security%20issue%20report"
               className="brand-gradient-primary text-white px-8 py-4 rounded-2xl font-semibold hover:shadow-lg transition-all duration-300"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
+>
               Report Security Issue
-            </motion.button>
+              </a>
           </motion.div>
         </div>
       </section>

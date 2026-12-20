@@ -79,7 +79,7 @@ const Technologies: React.FC = () => {
             Technologies & <span className="gradient-text">Tools</span>
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
-            We leverage the latest technologies and industry-leading tools to build 
+            We use proven, widely supported technologies to build 
             robust, scalable, and future-ready solutions
           </p>
         </motion.div>

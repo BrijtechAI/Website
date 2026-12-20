@@ -69,13 +69,13 @@ const Contact: React.FC = () => {
       icon: Phone,
       title: 'Call Us',
       value: '+91 9782174123',
-      description: '24/7 support available'
+      description: 'We reply within 1 business day'
     },
     {
       icon: MapPin,
       title: 'Visit Us',
-      value: 'San Francisco, CA\nBangalore, India',
-      description: 'Silicon Valley & India headquarters'
+      value: 'Bangalore, India',
+      description: 'India-based, working with clients globally'
     }
   ];
 
@@ -239,7 +239,8 @@ const Contact: React.FC = () => {
                     </>
                   )}
                 </motion.button>
-              </form>
+              <p className="text-sm text-muted-foreground text-center">We reply within 1 business day. Pricing is in USD; projects typically start from $8,000.</p>
+                </form>
             </div>
           </motion.div>
 

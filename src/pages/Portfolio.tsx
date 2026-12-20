@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ExternalLink, Github, ArrowRight, Calendar, Users, TrendingUp } from 'lucide-react';
@@ -22,13 +23,13 @@ const Portfolio: React.FC = () => {
       description: 'Advanced AI-powered financial analytics platform with real-time market insights and predictive modeling capabilities.',
       challenge: 'Complex financial data visualization and real-time processing of market data from multiple sources.',
       solution: 'Implemented microservices architecture with ML pipelines, real-time data streaming, and interactive dashboards.',
-      result: '300% increase in user engagement, 40% faster decision making, and $2M+ in cost savings for the client.',
+      result: 'Illustrative example — ask us on a call for relevant, verifiable work.',
       image: 'https://images.pexels.com/photos/6802049/pexels-photo-6802049.jpeg?auto=compress&cs=tinysrgb&w=800',
       technologies: ['React', 'Python', 'TensorFlow', 'AWS', 'PostgreSQL'],
       gradient: 'brand-gradient-primary',
-      duration: '12 months',
-      teamSize: '8 developers',
-      clientSatisfaction: '98%'
+      duration: 'Scoped per project',
+      teamSize: 'Sized to scope',
+      clientSatisfaction: 'Example'
     },
     {
       id: 2,
@@ -36,15 +37,15 @@ const Portfolio: React.FC = () => {
       category: 'enterprise',
       industry: 'Healthcare',
       description: 'Comprehensive IoT platform connecting medical devices with cloud-based analytics for real-time patient monitoring.',
-      challenge: 'Real-time data processing from multiple IoT devices while maintaining HIPAA compliance and security.',
+      challenge: 'Real-time data processing from multiple IoT devices while maintaining privacy-conscious design and security.',
       solution: 'Edge computing architecture with cloud integration, encrypted data transmission, and compliance frameworks.',
-      result: '50% reduction in response time, improved patient outcomes, and seamless integration with existing systems.',
+      result: 'Illustrative example — ask us on a call for relevant, verifiable work.',
       image: 'https://images.pexels.com/photos/4386431/pexels-photo-4386431.jpeg?auto=compress&cs=tinysrgb&w=800',
       technologies: ['Node.js', 'MongoDB', 'AWS IoT', 'React', 'Docker'],
       gradient: 'brand-gradient-secondary',
-      duration: '10 months',
-      teamSize: '6 developers',
-      clientSatisfaction: '96%'
+      duration: 'Scoped per project',
+      teamSize: 'Sized to scope',
+      clientSatisfaction: 'Example'
     },
     {
       id: 3,
@@ -54,13 +55,13 @@ const Portfolio: React.FC = () => {
       description: 'Cross-platform mobile application with AR features for virtual product visualization and seamless shopping experience.',
       challenge: 'Complex AR integration, payment processing, and maintaining performance across different devices.',
       solution: 'React Native with ARKit/ARCore integration, secure payment gateways, and optimized performance.',
-      result: '200% increase in mobile conversions, enhanced user experience, and 4.8-star app store rating.',
+      result: 'Illustrative example — ask us on a call for relevant, verifiable work.',
       image: 'https://images.pexels.com/photos/4968664/pexels-photo-4968664.jpeg?auto=compress&cs=tinysrgb&w=800',
       technologies: ['React Native', 'ARKit', 'Stripe', 'Firebase', 'Redux'],
       gradient: 'brand-gradient-primary',
-      duration: '8 months',
-      teamSize: '5 developers',
-      clientSatisfaction: '99%'
+      duration: 'Scoped per project',
+      teamSize: 'Sized to scope',
+      clientSatisfaction: 'Example'
     },
     {
       id: 4,
@@ -70,13 +71,13 @@ const Portfolio: React.FC = () => {
       description: 'Comprehensive platform for smart city operations including traffic management, energy optimization, and citizen services.',
       challenge: 'Integration of multiple city systems, real-time data processing, and scalable architecture for growing cities.',
       solution: 'Microservices architecture with real-time dashboards, IoT integration, and citizen-facing mobile applications.',
-      result: '35% improvement in city operations efficiency, reduced energy consumption, and enhanced citizen satisfaction.',
+      result: 'Illustrative example — ask us on a call for relevant, verifiable work.',
       image: 'https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=800',
       technologies: ['Vue.js', 'Node.js', 'PostgreSQL', 'Docker', 'Kubernetes'],
       gradient: 'brand-gradient-secondary',
-      duration: '14 months',
-      teamSize: '12 developers',
-      clientSatisfaction: '97%'
+      duration: 'Scoped per project',
+      teamSize: 'Sized to scope',
+      clientSatisfaction: 'Example'
     },
     {
       id: 5,
@@ -86,13 +87,13 @@ const Portfolio: React.FC = () => {
       description: 'Advanced AI-powered content generation platform for marketing teams with natural language processing capabilities.',
       challenge: 'Natural language generation, content optimization, and maintaining brand voice consistency across different content types.',
       solution: 'GPT integration with custom training models, brand voice analysis, and content optimization algorithms.',
-      result: '400% increase in content production speed, improved content quality, and significant cost reduction.',
+      result: 'Illustrative example — ask us on a call for relevant, verifiable work.',
       image: 'https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&cs=tinysrgb&w=800',
       technologies: ['Python', 'OpenAI API', 'React', 'PostgreSQL', 'Redis'],
       gradient: 'brand-gradient-primary',
-      duration: '6 months',
-      teamSize: '4 developers',
-      clientSatisfaction: '95%'
+      duration: 'Scoped per project',
+      teamSize: 'Sized to scope',
+      clientSatisfaction: 'Example'
     },
     {
       id: 6,
@@ -102,13 +103,13 @@ const Portfolio: React.FC = () => {
       description: 'End-to-end logistics management platform with route optimization, real-time tracking, and automated scheduling.',
       challenge: 'Complex route optimization, real-time tracking across multiple vehicles, and integration with existing systems.',
       solution: 'AI-powered routing algorithms, GPS integration, predictive analytics, and comprehensive dashboard system.',
-      result: '25% reduction in delivery costs, improved customer satisfaction, and streamlined operations.',
+      result: 'Illustrative example — ask us on a call for relevant, verifiable work.',
       image: 'https://images.pexels.com/photos/4482900/pexels-photo-4482900.jpeg?auto=compress&cs=tinysrgb&w=800',
       technologies: ['Angular', 'Spring Boot', 'MySQL', 'Google Maps API', 'Apache Kafka'],
       gradient: 'brand-gradient-primary',
-      duration: '9 months',
-      teamSize: '7 developers',
-      clientSatisfaction: '94%'
+      duration: 'Scoped per project',
+      teamSize: 'Sized to scope',
+      clientSatisfaction: 'Example'
     }
   ];
 
@@ -131,18 +132,17 @@ const Portfolio: React.FC = () => {
               Our <span className="gradient-text">Portfolio</span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              Explore our collection of innovative projects that showcase our expertise 
-              in delivering cutting-edge solutions across various industries
+              Illustrative examples of the kinds of products we build. We are happy to walk through relevant, verifiable work on a call.
             </p>
           </motion.div>
 
           {/* Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16">
             {[
-              { number: '500+', label: 'Projects Completed' },
-              { number: '25+', label: 'Industries Served' },
-              { number: '98%', label: 'Client Satisfaction' },
-              { number: '50+', label: 'Countries Reached' },
+              { number: 'India', label: 'Bangalore-based' },
+              { number: 'Global', label: 'US · UK · EU · Australia' },
+              { number: 'USD', label: 'Transparent pricing' },
+              { number: '1 day', label: 'Response within 1 business day' },
             ].map((stat, index) => (
               <motion.div
                 key={index}
@@ -207,18 +207,12 @@ const Portfolio: React.FC = () => {
                     <div className={`absolute inset-0 ${project.gradient} opacity-0 group-hover:opacity-80 transition-opacity duration-300`} />
                     <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                       <div className="flex space-x-4">
-                        <motion.button
-                          className="p-3 bg-white/20 backdrop-blur-sm rounded-full hover:bg-white/30 transition-colors"
-                          whileHover={{ scale: 1.1 }}
-                        >
+                        <Link to="/contact" aria-label="Discuss a similar project" className="p-3 bg-white/20 backdrop-blur-sm rounded-full hover:bg-white/30 transition-colors">
                           <ExternalLink className="w-6 h-6 text-white" />
-                        </motion.button>
-                        <motion.button
-                          className="p-3 bg-white/20 backdrop-blur-sm rounded-full hover:bg-white/30 transition-colors"
-                          whileHover={{ scale: 1.1 }}
-                        >
+                        </Link>
+                        <a href="https://github.com/BrijtechAI" target="_blank" rel="noopener noreferrer" aria-label="BrijTech on GitHub" className="p-3 bg-white/20 backdrop-blur-sm rounded-full hover:bg-white/30 transition-colors">
                           <Github className="w-6 h-6 text-white" />
-                        </motion.button>
+                        </a>
                       </div>
                     </div>
                   </div>
@@ -251,7 +245,7 @@ const Portfolio: React.FC = () => {
                       </div>
                       <div className="text-center">
                         <TrendingUp className="w-5 h-5 text-accent mx-auto mb-1" />
-                        <p className="text-xs text-muted-foreground">Satisfaction</p>
+                        <p className="text-xs text-muted-foreground">Type</p>
                         <p className="text-sm font-semibold">{project.clientSatisfaction}</p>
                       </div>
                     </div>
@@ -282,14 +276,12 @@ const Portfolio: React.FC = () => {
                       ))}
                     </div>
                     
-                    <motion.button
+                    <Link to="/contact"
                       className="group/btn w-full brand-gradient-primary text-white px-6 py-3 rounded-2xl font-semibold flex items-center justify-center space-x-2 hover:shadow-lg transition-all duration-300"
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                    >
-                      <span>View Case Study</span>
+>
+<span>Discuss a Similar Project</span>
                       <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
-                    </motion.button>
+                  </Link>
                   </div>
                 </motion.div>
               </motion.div>
@@ -315,20 +307,16 @@ const Portfolio: React.FC = () => {
               Join our growing list of satisfied clients and transform your business with innovative technology solutions.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <motion.button
+              <Link to="/contact"
                 className="brand-gradient-primary text-white px-8 py-4 rounded-2xl font-semibold hover:shadow-lg transition-all duration-300"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                Start Your Project
-              </motion.button>
-              <motion.button
+>
+Start Your Project
+                  </Link>
+              <Link to="/contact"
                 className="glass px-8 py-4 rounded-2xl font-semibold hover:glow transition-all duration-300"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                Schedule Consultation
-              </motion.button>
+>
+Schedule Consultation
+                  </Link>
             </div>
           </motion.div>
         </div>

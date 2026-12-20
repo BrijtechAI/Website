@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Code2, Smartphone, Cloud, Brain, Palette, ArrowRight, CheckCircle } from 'lucide-react';
@@ -80,7 +81,7 @@ const Services: React.FC = () => {
     {
       step: '04',
       title: 'Deployment & Support',
-      description: 'Seamless deployment with ongoing maintenance and 24/7 technical support.'
+      description: 'Deployment, handover and ongoing maintenance options agreed upfront.'
     }
   ];
 
@@ -178,14 +179,12 @@ const Services: React.FC = () => {
                       </div>
                     </div>
                     
-                    <motion.button
+                    <Link to="/contact"
                       className="group/btn w-full brand-gradient-primary text-white px-6 py-3 rounded-2xl font-semibold flex items-center justify-center space-x-2 hover:shadow-lg transition-all duration-300"
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                    >
-                      <span>Get Started</span>
+>
+<span>Get Started</span>
                       <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
-                    </motion.button>
+                  </Link>
                   </motion.div>
                 </motion.div>
               );
@@ -261,20 +260,16 @@ const Services: React.FC = () => {
               Let's discuss your requirements and create a custom solution that drives your business forward.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <motion.button
+              <Link to="/contact"
                 className="brand-gradient-primary text-white px-8 py-4 rounded-2xl font-semibold hover:shadow-lg transition-all duration-300"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                Get Free Consultation
-              </motion.button>
-              <motion.button
+>
+Get Free Consultation
+              </Link>
+              <Link to="/portfolio"
                 className="glass px-8 py-4 rounded-2xl font-semibold hover:glow transition-all duration-300"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                View Portfolio
-              </motion.button>
+>
+View Portfolio
+              </Link>
             </div>
           </motion.div>
         </div>

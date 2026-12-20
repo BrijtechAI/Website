@@ -67,7 +67,7 @@ const Header: React.FC = () => {
             >
               <motion.img 
                 src={publicUrl('logo.png')} 
-                alt="Brijtech Logo" 
+                alt="BrijTech Logo" 
                 className="w-12 h-12 object-contain"
                 whileHover={{ rotate: 360 }}
                 transition={{ duration: 0.6 }}

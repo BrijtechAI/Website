@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Brain, Zap, BarChart3, ArrowRight, Code2, Smartphone, Cloud, Palette } from 'lucide-react';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
@@ -13,7 +14,7 @@ const Services: React.FC = () => {
       description: 'Scalable enterprise solutions built with cutting-edge technologies and best practices for maximum performance and reliability.',
       features: ['Full-stack Development', 'Microservices Architecture', 'API Integration', 'Performance Optimization'],
       gradient: 'brand-gradient-primary',
-      percentage: '98%'
+      percentage: 'Custom'
     },
     {
       icon: Smartphone,
@@ -21,7 +22,7 @@ const Services: React.FC = () => {
       description: 'Cross-platform applications using React, Next.js, React Native, and Flutter for seamless user experiences across all devices.',
       features: ['Responsive Design', 'Cross-platform Apps', 'PWA Development', 'App Store Publishing'],
       gradient: 'brand-gradient-secondary',
-      percentage: '95%'
+      percentage: 'Cross-platform'
     },
     {
       icon: Cloud,
@@ -29,7 +30,7 @@ const Services: React.FC = () => {
       description: 'AWS, Azure, and GCP implementations with Kubernetes, CI/CD pipelines, and infrastructure automation for scalable deployments.',
       features: ['Cloud Migration', 'Container Orchestration', 'Infrastructure as Code', 'Automated Deployment'],
       gradient: 'brand-gradient-primary',
-      percentage: '96%'
+      percentage: 'Cloud'
     },
     {
       icon: Brain,
@@ -37,7 +38,7 @@ const Services: React.FC = () => {
       description: 'Intelligent solutions including predictive analytics, chatbots, and automated workflows powered by machine learning algorithms.',
       features: ['Predictive Analytics', 'Natural Language Processing', 'Computer Vision', 'Process Automation'],
       gradient: 'brand-gradient-secondary',
-      percentage: '94%'
+      percentage: 'AI-first'
     },
     {
       icon: Palette,
@@ -45,7 +46,7 @@ const Services: React.FC = () => {
       description: 'Futuristic design thinking and product strategy focused on user-centric experiences that drive engagement and conversion.',
       features: ['User Research', 'Design Systems', 'Prototyping', 'Usability Testing'],
       gradient: 'brand-gradient-primary',
-      percentage: '97%'
+      percentage: 'Design'
     },
     {
       icon: BarChart3,
@@ -53,7 +54,7 @@ const Services: React.FC = () => {
       description: 'Transform your data into actionable insights with advanced analytics and visualization tools that drive business growth.',
       features: ['Data Visualization', 'Business Intelligence', 'Real-time Analytics', 'Data Mining'],
       gradient: 'brand-gradient-secondary',
-      percentage: '92%'
+      percentage: 'Data'
     }
   ];
 
@@ -119,12 +120,12 @@ const Services: React.FC = () => {
                     {service.title}
                   </h3>
                   
-                  {/* Performance Percentage */}
+                  {/* Focus label */}
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-2xl font-bold brand-text-gradient">{service.percentage}</span>
                     <div className="flex items-center space-x-1">
                       <Zap className="w-4 h-4 text-accent" />
-                      <span className="text-sm text-muted-foreground">Performance</span>
+                      <span className="text-sm text-muted-foreground">Focus</span>
                     </div>
                   </div>
                   
@@ -150,13 +151,13 @@ const Services: React.FC = () => {
                   </ul>
                   
                   {/* Learn More Button */}
-                  <motion.button
+                  <Link
+                    to="/services"
                     className="group/btn flex items-center text-primary hover:text-primary/80 transition-colors duration-300 font-medium"
-                    whileHover={{ x: 5 }}
                   >
                     <span>Learn More</span>
                     <ArrowRight className="w-4 h-4 ml-2 group-hover/btn:translate-x-1 transition-transform" />
-                  </motion.button>
+                  </Link>
                 </motion.div>
               </motion.div>
             );

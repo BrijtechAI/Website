@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { ThemeProvider } from './contexts/ThemeContext';
 import Header from './components/Header/Header';
+import Seo from './components/Seo';
 import Footer from './components/Footer/Footer';
 import { Chatbot } from './components/Chatbot';
 import Home from './pages/Home';
@@ -23,6 +24,7 @@ function App() {
     <ThemeProvider>
       <Router basename={getRouterBasename()}>
         <div className="min-h-screen bg-background text-foreground transition-colors duration-300">
+          <Seo />
           <Header />
           <main className="pt-20">
             <Routes>

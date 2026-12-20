@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Twitter, Linkedin, Github, Instagram, ArrowRight } from 'lucide-react';
 import EmailService from '../../services/emailService';
 import { publicUrl } from '../../utils/publicUrl';
 
 const Footer: React.FC = () => {
-  const navigate = useNavigate();
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterSubmitting, setNewsletterSubmitting] = useState(false);
   const [newsletterStatus, setNewsletterStatus] = useState<{
@@ -14,24 +13,10 @@ const Footer: React.FC = () => {
     message: string;
   }>({ type: null, message: '' });
 
-  // Function to handle footer link clicks with scroll to top
-  const handleFooterLinkClick = (href: string) => {
-    // Navigate to the page
-    navigate(href);
-    
-    // Scroll to top after a short delay to ensure page has loaded
-    setTimeout(() => {
-      window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-      });
-    }, 100);
-  };
-
   const footerLinks = {
     company: [
       { name: 'About Us', href: '/about' },
-      { name: 'Our Team', href: '/about#team' },
+      { name: 'How We Work', href: '/about#team' },
       { name: 'Careers', href: '/careers' },
       { name: 'Blog', href: '/blog' }
     ],
@@ -43,7 +28,7 @@ const Footer: React.FC = () => {
     ],
     resources: [
       { name: 'Portfolio', href: '/portfolio' },
-      { name: 'Case Studies', href: '/portfolio#case-studies' },
+      { name: 'Example Projects', href: '/portfolio' },
       { name: 'Blog', href: '/blog' },
       { name: 'Contact', href: '/contact' }
     ],
@@ -56,9 +41,9 @@ const Footer: React.FC = () => {
   };
 
   const socialLinks = [
-    { icon: Twitter, href: 'https://x.com/BrijtechAI', name: 'Twitter' },
+    { icon: Twitter, href: 'https://x.com/BrijTechAI', name: 'Twitter' },
     { icon: Linkedin, href: 'https://www.linkedin.com/in/brijtech/', name: 'LinkedIn' },
-    { icon: Github, href: 'https://github.com/BrijtechAI', name: 'GitHub' },
+    { icon: Github, href: 'https://github.com/BrijTechAI', name: 'GitHub' },
     { icon: Instagram, href: 'https://www.instagram.com/brij.tech/', name: 'Instagram' }
   ];
 
@@ -105,7 +90,7 @@ const Footer: React.FC = () => {
               >
                 <motion.img 
                   src={publicUrl('logo.png')} 
-                  alt="Brijtech Logo" 
+                  alt="BrijTech logo" 
                   className="w-12 h-12 object-contain"
                   whileHover={{ rotate: 360 }}
                   transition={{ duration: 0.6 }}
@@ -121,8 +106,7 @@ const Footer: React.FC = () => {
             </Link>
             
             <p className="text-muted-foreground mb-6 leading-relaxed">
-              Engineering the Future of Software. We transform ambitious ideas into 
-              scalable, intelligent solutions that drive innovation and business growth.
+              India-based AI and software studio in Bangalore, building web, mobile and AI products for clients in the US, UK, EU and Australia.
             </p>
             
             {/* Contact Info */}
@@ -142,9 +126,9 @@ const Footer: React.FC = () => {
               <div className="flex items-start space-x-3 text-sm text-muted-foreground">
                 <MapPin className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                 <span className="leading-relaxed">
-                  San Francisco, CA
-                  <br />
                   Bangalore, India
+                  <br />
+                  Clients in US · UK · EU · Australia
                 </span>
               </div>
             </div>
@@ -156,13 +140,13 @@ const Footer: React.FC = () => {
             <ul className="space-y-3">
               {footerLinks.company.map((link, index) => (
                 <li key={index}>
-                  <button
-                    onClick={() => handleFooterLinkClick(link.href)}
+                  <Link
+                    to={link.href}
                     className="text-muted-foreground hover:text-primary transition-colors duration-300 text-sm flex items-center group w-full text-left"
                   >
                     <span>{link.name}</span>
                     <ArrowRight className="w-3 h-3 ml-1 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300" />
-                  </button>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -173,13 +157,13 @@ const Footer: React.FC = () => {
             <ul className="space-y-3">
               {footerLinks.services.map((link, index) => (
                 <li key={index}>
-                  <button
-                    onClick={() => handleFooterLinkClick(link.href)}
+                  <Link
+                    to={link.href}
                     className="text-muted-foreground hover:text-primary transition-colors duration-300 text-sm flex items-center group w-full text-left"
                   >
                     <span>{link.name}</span>
                     <ArrowRight className="w-3 h-3 ml-1 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300" />
-                  </button>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -190,13 +174,13 @@ const Footer: React.FC = () => {
             <ul className="space-y-3">
               {footerLinks.resources.map((link, index) => (
                 <li key={index}>
-                  <button
-                    onClick={() => handleFooterLinkClick(link.href)}
+                  <Link
+                    to={link.href}
                     className="text-muted-foreground hover:text-primary transition-colors duration-300 text-sm flex items-center group w-full text-left"
                   >
                     <span>{link.name}</span>
                     <ArrowRight className="w-3 h-3 ml-1 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300" />
-                  </button>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -207,13 +191,13 @@ const Footer: React.FC = () => {
             <ul className="space-y-3">
               {footerLinks.legal.map((link, index) => (
                 <li key={index}>
-                  <button
-                    onClick={() => handleFooterLinkClick(link.href)}
+                  <Link
+                    to={link.href}
                     className="text-muted-foreground hover:text-primary transition-colors duration-300 text-sm flex items-center group w-full text-left"
                   >
                     <span>{link.name}</span>
                     <ArrowRight className="w-3 h-3 ml-1 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300" />
-                  </button>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -273,7 +257,7 @@ const Footer: React.FC = () => {
         {/* Bottom Footer */}
         <div className="py-8 border-t border-border flex flex-col md:flex-row justify-between items-center">
           <p className="text-muted-foreground text-sm mb-4 md:mb-0">
-            © 2025 Brijtech. All rights reserved. Engineering the Future of Software.
+            © {new Date().getFullYear()} BrijTech. All rights reserved. Bangalore, India · Working globally.
           </p>
           
           {/* Social Links */}
