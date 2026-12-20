@@ -26,7 +26,7 @@ const QUICK_ACTIONS: { label: string; to?: string; external?: boolean; action?: 
   { label: 'AI agents', to: '/services/ai-agents' },
   { label: 'Pricing and ROI', to: '/pricing' },
   { label: 'Build my agent', to: '/#builder' },
-  { label: 'Book a call', to: 'https://calendly.com/brijtech2025/30min', external: true },
+  { label: 'Book a call', to: 'https://calendly.com/brijtech-support/30min', external: true },
   { label: 'WhatsApp us', to: WHATSAPP_URL, external: true },
   { label: 'Start a project', action: 'lead' },
 ];

@@ -14,7 +14,7 @@ export interface ChatReply {
   suggestions: string[];
 }
 
-const CALENDLY = 'https://calendly.com/brijtech2025/30min';
+const CALENDLY = 'https://calendly.com/brijtech-support/30min';
 const WHATSAPP = 'https://wa.me/919782174123?text=' + encodeURIComponent('Hello BrijTech, I would like to talk about a project.');
 const LINKEDIN = 'https://www.linkedin.com/company/brijtech';
 
