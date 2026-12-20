@@ -2,17 +2,27 @@ Website
 
 ## Environment variables
 
-Copy `.env.example` to `.env.local` or set values in hosting or CI.
+Production measurement IDs are committed in `.env.production`
+(public values, supplied by Akshat on 2026-12-20), so the GitHub
+Actions production build picks them up with no extra setup. Copy
+`.env.example` to `.env.local` to override locally.
 
-- `VITE_GA_MEASUREMENT_ID`: Google Analytics 4 ID. Loads only after cookie consent.
-- `VITE_PLAUSIBLE_DOMAIN`: Plausible domain. Loads only after cookie consent.
-- `VITE_GOOGLE_SITE_VERIFICATION`: Search Console HTML tag code, injected at build.
+- `VITE_GTM_ID`: Google Tag Manager container `GTM-567TNXSK`.
+  Loads only after cookie consent.
+- `VITE_GA_MEASUREMENT_ID`: GA4 ID `G-L0971T236H`. Consent gated,
+  SPA pageviews sent manually on route change.
+- `VITE_GA_DIRECT_CONFIG`: `true` by default, the site sends the GA4
+  config and page_view events directly. If the GTM container also
+  contains a GA4 pageview tag for the same measurement ID, pageviews
+  will double count. Check the container: either remove that tag or
+  set this to `false`. GTM also receives `virtual_pageview` and
+  conversion events (`cta_click`, `form_submit`, `booking_click`,
+  `chat_lead`) on the dataLayer for its own triggers.
+- `VITE_PLAUSIBLE_DOMAIN`: not set up, left unset.
+- `VITE_GOOGLE_SITE_VERIFICATION`: Search Console HTML tag code,
+  injected at build into every prerendered route. Search Console is
+  already verified by DNS and the sitemap is submitted (2026-12-20).
 - `VITE_CHATBOT_PROXY_URL`: optional chatbot proxy endpoint.
-
-No real analytics or verification IDs are committed. Akshat must supply
-the GA4 or Plausible account and the Search Console code to switch
-measurement on, then submit `https://brijtech.in/sitemap.xml` in
-Search Console.
 
 ## Switching on founder, proof and legal details
 

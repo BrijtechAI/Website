@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect } from 'react';
+import React, { Suspense, lazy, useEffect, useRef } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { ThemeProvider } from './contexts/ThemeContext';
 import Header from './components/Header/Header';
@@ -31,9 +31,13 @@ const NotFound = lazy(() => import('./pages/NotFound'));
 
 function AnalyticsTracker() {
   const { pathname, hash } = useLocation();
+  const lastPath = useRef<string | null>(null);
   useEffect(() => {
     initAnalytics();
-    trackPageview(pathname);
+    if (lastPath.current !== pathname) {
+      lastPath.current = pathname;
+      trackPageview(pathname);
+    }
     if (hash) {
       let tries = 0;
       const t = window.setInterval(() => {
