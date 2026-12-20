@@ -1,12 +1,18 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import { Logo } from '../Logo/Logo';
 
 const LINKS = [
-  ['Services', '/services'], ['Work', '/portfolio'], ['About', '/about'],
+  ['Work', '/work'], ['Pricing', '/pricing'], ['About', '/about'],
   ['Blog', '/blog'], ['Careers', '/careers'],
+] as const;
+const SERVICE_LINKS = [
+  ['AI Agents', '/services/ai-agents'], ['Automation', '/services/automation'],
+  ['Custom Software', '/services/custom-software'], ['Web & Mobile', '/services/web-mobile-apps'],
+  ['Cloud & DevOps', '/services/cloud-devops'], ['UI/UX & Data', '/services/ui-ux-data'],
+  ['All services', '/services'],
 ] as const;
 
 const Header: React.FC = () => {
@@ -33,10 +39,23 @@ const Header: React.FC = () => {
           <Logo size={30} animate="load" />
           <span className="hidden border-l border-ink/20 pl-3 font-kicker text-[10px] uppercase tracking-[0.18em] text-ink/60 xl:inline">Remote-first · Worldwide</span>
         </Link>
-        <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
+          <div className="group relative">
+            <NavLink to="/services" className={({ isActive }) => `flex items-center gap-1 font-kicker text-[12px] uppercase tracking-[0.14em] ${isActive || pathname.startsWith('/services/') ? 'text-signal' : 'text-ink'}`}>
+              <span className="mr-1 text-ink/40">01</span>Services
+              <ChevronDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-180" />
+            </NavLink>
+            <div className="invisible absolute left-0 top-full z-50 w-64 translate-y-2 border border-ink bg-paper opacity-0 shadow-[8px_8px_0_#ff6a13] transition-all duration-200 group-hover:visible group-hover:translate-y-3 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-3 group-focus-within:opacity-100">
+              {SERVICE_LINKS.map(([label, to]) => (
+                <Link key={to} to={to} className="flex items-center justify-between border-b border-ink/10 px-5 py-3 text-[15px] font-medium last:border-0 hover:bg-ink hover:text-paper">
+                  {label}<ArrowUpRight className="h-3.5 w-3.5 text-signal" />
+                </Link>
+              ))}
+            </div>
+          </div>
           {LINKS.map(([label, to], i) => (
             <NavLink key={to} to={to} className={({ isActive }) => `group relative font-kicker text-[12px] uppercase tracking-[0.14em] ${isActive ? 'text-signal' : 'text-ink'}`}>
-              <span className="mr-1 text-ink/40">0{i + 1}</span>{label}
+              <span className="mr-1 text-ink/40">0{i + 2}</span>{label}
               <span className="absolute -bottom-1.5 left-0 h-[2px] w-full origin-left scale-x-0 bg-signal transition-transform duration-300 group-hover:scale-x-100" />
             </NavLink>
           ))}
@@ -54,7 +73,7 @@ const Header: React.FC = () => {
         {open && (
           <motion.nav initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden border-t border-ink/10 lg:hidden" aria-label="Mobile">
             <div className="px-5 py-4">
-              {[...LINKS, ['Contact', '/contact'] as const].map(([label, to], i) => (
+              {[['Services', '/services'] as const, ...LINKS, ['Contact', '/contact'] as const].map(([label, to], i) => (
                 <Link key={to} to={to} className="flex items-baseline justify-between border-b border-ink/10 py-3.5 font-display text-3xl font-bold tracking-tight last:border-0">
                   {label}<span className="font-kicker text-xs text-signal">0{i + 1}</span>
                 </Link>

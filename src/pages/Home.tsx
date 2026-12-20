@@ -20,6 +20,10 @@ import ProjectWorkbench from '@/components/ui/project-workbench';
 import UseCaseTabs from '@/components/ui/use-case-tabs';
 import { SpotlightCard, Counter } from '@/components/ui/spotlight-card';
 import TracingBeam from '@/components/ui/tracing-beam';
+import ComparisonToggle from '@/components/ui/comparison-toggle';
+import IntegrationsWall from '@/components/ui/integrations-wall';
+import AgentBuilder from '@/components/ui/agent-builder';
+import RoiCalculator from '@/components/ui/roi-calculator';
 import Contact from '../components/Contact/Contact';
 
 const AgentSphere = lazy(() => import('@/components/ui/agent-sphere'));
@@ -168,12 +172,12 @@ function Hero() {
 
 /* ---------- Sticky services ---------- */
 const SERVICES = [
-  { n: '01', title: 'AI Agents', serif: 'that act', dark: true, body: 'Agents that qualify leads, answer support, chase invoices and update your CRM — with human approval where it matters, audit logs everywhere.', items: ['Lead follow-up agent', 'Support copilot', 'Internal ops agents'], price: 'AI/ML & automation from $20,000' },
-  { n: '02', title: 'Automation', serif: 'end to end', dark: false, body: 'WhatsApp, email, CRM, sheets, billing and internal tools wired into one workflow. We map the process first, then automate the parts that repeat.', items: ['WhatsApp + CRM workflows', 'Document processing', 'Reporting pipelines'], price: 'Pilot workflow scoped in week one' },
-  { n: '03', title: 'Custom Software', serif: 'built to last', dark: false, body: 'Platforms, portals and internal systems in React, Node and Python — microservices where they earn their keep, boring reliability everywhere else.', items: ['SaaS platforms', 'API integrations', 'Legacy modernisation'], price: 'From $15,000 · 8–16 weeks' },
-  { n: '04', title: 'Web & Mobile', serif: 'people keep', dark: true, body: 'Next.js web apps and React Native / Flutter mobile apps, designed and shipped by one team — including app-store publishing.', items: ['Web applications', 'Cross-platform apps', 'PWA development'], price: 'From $12,000 · 6–12 weeks' },
-  { n: '05', title: 'Cloud & DevOps', serif: 'without drama', dark: false, body: 'AWS, Azure and GCP with Kubernetes, CI/CD and infrastructure as code. Deploys you can repeat, bills you can read.', items: ['Cloud migration', 'CI/CD pipelines', 'Cost & reliability reviews'], price: 'From $10,000 · 4–8 weeks' },
-  { n: '06', title: 'UI/UX & Data', serif: 'that converts', dark: false, body: 'Product strategy, design systems and analytics dashboards that turn raw data into decisions your team actually makes.', items: ['UX research & design systems', 'BI dashboards', 'Real-time analytics'], price: 'UI/UX from $8,000 · 4–8 weeks' },
+  { slug: 'ai-agents', n: '01', title: 'AI Agents', serif: 'that act', dark: true, body: 'Agents that qualify leads, answer support, chase invoices and update your CRM — with human approval where it matters, audit logs everywhere.', items: ['Lead follow-up agent', 'Support copilot', 'Internal ops agents'], price: 'AI/ML & automation from $20,000' },
+  { slug: 'automation', n: '02', title: 'Automation', serif: 'end to end', dark: false, body: 'WhatsApp, email, CRM, sheets, billing and internal tools wired into one workflow. We map the process first, then automate the parts that repeat.', items: ['WhatsApp + CRM workflows', 'Document processing', 'Reporting pipelines'], price: 'Pilot workflow scoped in week one' },
+  { slug: 'custom-software', n: '03', title: 'Custom Software', serif: 'built to last', dark: false, body: 'Platforms, portals and internal systems in React, Node and Python — microservices where they earn their keep, boring reliability everywhere else.', items: ['SaaS platforms', 'API integrations', 'Legacy modernisation'], price: 'From $15,000 · 8–16 weeks' },
+  { slug: 'web-mobile-apps', n: '04', title: 'Web & Mobile', serif: 'people keep', dark: true, body: 'Next.js web apps and React Native / Flutter mobile apps, designed and shipped by one team — including app-store publishing.', items: ['Web applications', 'Cross-platform apps', 'PWA development'], price: 'From $12,000 · 6–12 weeks' },
+  { slug: 'cloud-devops', n: '05', title: 'Cloud & DevOps', serif: 'without drama', dark: false, body: 'AWS, Azure and GCP with Kubernetes, CI/CD and infrastructure as code. Deploys you can repeat, bills you can read.', items: ['Cloud migration', 'CI/CD pipelines', 'Cost & reliability reviews'], price: 'From $10,000 · 4–8 weeks' },
+  { slug: 'ui-ux-data', n: '06', title: 'UI/UX & Data', serif: 'that converts', dark: false, body: 'Product strategy, design systems and analytics dashboards that turn raw data into decisions your team actually makes.', items: ['UX research & design systems', 'BI dashboards', 'Real-time analytics'], price: 'UI/UX from $8,000 · 4–8 weeks' },
 ];
 
 function ServiceCard({ s, i, total, progress }: { s: typeof SERVICES[number]; i: number; total: number; progress: MotionValue<number> }) {
@@ -189,8 +193,8 @@ function ServiceCard({ s, i, total, progress }: { s: typeof SERVICES[number]; i:
               {s.title} <span className="font-serif font-normal normal-case italic tracking-normal text-signal">{s.serif}</span>
             </h3>
             <p className={`mt-5 max-w-xl text-base leading-relaxed md:text-lg ${s.dark ? 'text-paper/75' : 'text-ink/75'}`}>{s.body}</p>
-            <Link to="/contact" className="group mt-7 inline-flex items-center gap-2 font-kicker text-[12px] uppercase tracking-[0.14em] text-signal">
-              Start with this <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            <Link to={`/services/${s.slug}`} data-cursor="Open" className="group mt-7 inline-flex items-center gap-2 font-kicker text-[12px] uppercase tracking-[0.14em] text-signal">
+              Explore this service <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
           <div className="md:col-span-4">
@@ -423,7 +427,7 @@ function Work() {
         <TracingBeam>
         <div className="border-t border-ink">
           {WORK.map(([title, sector, body, stack], i) => (
-            <Link key={title} to="/contact" data-cursor="Discuss" className="group grid gap-2 border-b border-ink/20 py-6 transition-colors hover:bg-ink hover:text-paper md:grid-cols-12 md:items-baseline md:px-4">
+            <Link key={title} to="/work" data-cursor="Open" className="group grid gap-2 border-b border-ink/20 py-6 transition-colors hover:bg-ink hover:text-paper md:grid-cols-12 md:items-baseline md:px-4">
               <span className="font-kicker text-sm text-signal md:col-span-1">0{i + 1}</span>
               <span className="font-display text-3xl font-bold tracking-tight md:col-span-5 md:text-4xl">{title}</span>
               <span className="font-kicker text-[11px] uppercase tracking-[0.16em] opacity-60 md:col-span-2">{sector}</span>
@@ -466,6 +470,10 @@ function Pricing() {
             </SpotlightCard>
           ))}
         </div>
+        <p className="mt-8 font-kicker text-[12px] uppercase tracking-[0.14em] text-ink/60">
+          Full tiers, comparison and ROI calculator on the{' '}
+          <Link to="/pricing" className="text-signal underline underline-offset-4">pricing page</Link>
+        </p>
       </div>
     </section>
   );
@@ -529,6 +537,87 @@ function Faq() {
   );
 }
 
+
+/* ---------- Comparison + integrations + builder + ROI (iteration 5) ---------- */
+function CompareSection() {
+  return (
+    <section id="compare" className="scroll-mt-16 bg-paper px-5 py-20 md:px-10 md:py-28">
+      <div className="mx-auto max-w-[1440px]">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <Kicker n="●">The difference</Kicker>
+            <h2 className="mt-4 font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-7xl">
+              By hand, or<br /><span className="font-serif font-normal normal-case italic tracking-normal text-signal">by agent?</span>
+            </h2>
+          </div>
+          <p className="max-w-sm text-ink/70">Same workflow, two very different Tuesdays. Flip the toggle.</p>
+        </div>
+        <ComparisonToggle />
+      </div>
+    </section>
+  );
+}
+
+function IntegrationsSection() {
+  return (
+    <section id="integrations" className="scroll-mt-16 border-y border-ink/15 bg-paper px-5 py-20 md:px-10 md:py-28">
+      <div className="mx-auto max-w-[1440px]">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <Kicker n="●">Integrations</Kicker>
+            <h2 className="mt-4 font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-7xl">
+              Works with<br /><span className="font-serif font-normal normal-case italic tracking-normal text-signal">your stack.</span>
+            </h2>
+          </div>
+          <p className="max-w-sm text-ink/70">No rip-and-replace. The agent plugs into the tools your team already opens every morning.</p>
+        </div>
+        <IntegrationsWall />
+      </div>
+    </section>
+  );
+}
+
+function BuilderSection() {
+  return (
+    <section id="builder" className="scroll-mt-16 bg-paper px-5 py-20 md:px-10 md:py-28">
+      <div className="mx-auto max-w-[1440px]">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <Kicker n="●">Agent builder</Kicker>
+            <h2 className="mt-4 font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-7xl">
+              Build yours<br /><span className="font-serif font-normal normal-case italic tracking-normal text-signal">in 30 seconds.</span>
+            </h2>
+          </div>
+          <p className="max-w-sm text-ink/70">Pick a workflow, connect your tools, set autonomy. We scope the pilot from exactly this.</p>
+        </div>
+        <AgentBuilder />
+      </div>
+    </section>
+  );
+}
+
+function RoiSection() {
+  return (
+    <section id="roi" className="scroll-mt-16 border-y border-ink/15 bg-paper px-5 py-20 md:px-10 md:py-28">
+      <div className="mx-auto max-w-[1440px]">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <Kicker n="●">Run your numbers</Kicker>
+            <h2 className="mt-4 font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-7xl">
+              What does manual<br /><span className="font-serif font-normal normal-case italic tracking-normal text-signal">really cost?</span>
+            </h2>
+          </div>
+          <p className="max-w-sm text-ink/70">
+            Your inputs, honest maths. Full tiers on the{' '}
+            <Link to="/pricing" className="font-medium text-ink underline decoration-signal underline-offset-4 hover:text-signal">pricing page</Link>.
+          </p>
+        </div>
+        <RoiCalculator compact />
+      </div>
+    </section>
+  );
+}
+
 function BigCta() {
   return (
     <section className="grain grain-dark relative overflow-hidden bg-ink px-5 py-24 text-paper md:px-10 md:py-36">
@@ -560,11 +649,15 @@ const Home: React.FC = () => (
     <OrbitSection />
     <WorkbenchSection />
     <UseCases />
+    <CompareSection />
     <ScrollJourney />
     <NeonScriptPartners />
     <Work />
+    <IntegrationsSection />
     <StackSection />
     <ProcessSection />
+    <BuilderSection />
+    <RoiSection />
     <Pricing />
     <Faq />
     <BigCta />
