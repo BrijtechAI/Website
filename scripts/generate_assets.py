@@ -176,7 +176,18 @@ def og_image(path, kicker, title, serif=""):
     img.save(path, optimize=True)
 
 
+STALE_PATHS = [
+    # Removed in the revamp. Listed here because text only snapshot pushes
+    # cannot delete files, so CI cleans them before building.
+    "public/bg less img.png", "public/bridge img.png", "public/bridge.png",
+    "public/image (1).png", "public/image (2).png", "public/video.mp4",
+    "src/components/Logo/BTLogo.tsx", "src/pages/Portfolio.tsx",
+]
+
+
 def main():
+    for rel in STALE_PATHS:
+        (ROOT / rel).unlink(missing_ok=True)
     brand_assets()
     services = parse_services()
     posts = parse_posts()
