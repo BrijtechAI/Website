@@ -1,8 +1,7 @@
-// Form delivery via FormSubmit (free, no sending account needed).
-// Submissions are emailed to support@brijtech.in. The first submission
-// triggers a one time activation email to that inbox; after activation
-// every form on the site delivers normally.
-const FORM_ENDPOINT = 'https://formsubmit.co/ajax/support@brijtech.in';
+// Form delivery via a Cloudflare Worker that sends through Resend.
+// The worker holds the Resend API key as a secret; submissions land in
+// support@brijtech.in with reply-to set to the visitor.
+const FORM_ENDPOINT = 'https://brijtech-forms.crimson-silence-c874.workers.dev/';
 
 export interface ProjectFormData {
   name: string;
@@ -37,9 +36,12 @@ async function submitToInbox(fields: Record<string, string>): Promise<boolean> {
         Accept: 'application/json',
       },
       body: JSON.stringify({
-        _template: 'table',
-        _captcha: 'false',
-        ...fields,
+        subject: fields._subject,
+        replyTo: fields._replyto,
+        autoresponse: fields._autoresponse,
+        fields: Object.fromEntries(
+          Object.entries(fields).filter(([k]) => !k.startsWith('_'))
+        ),
       }),
     });
     if (!response.ok) return false;
