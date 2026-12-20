@@ -73,9 +73,9 @@ const Contact: React.FC = () => {
     },
     {
       icon: MapPin,
-      title: 'Visit Us',
-      value: 'Bangalore, India',
-      description: 'India-based, working with clients globally'
+      title: 'How We Work',
+      value: 'Remote-first',
+      description: 'Working with clients across time zones worldwide'
     }
   ];
 

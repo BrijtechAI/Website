@@ -1,13 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
-  MessageCircle, 
   X, 
   Send, 
   User, 
   Bot
 } from 'lucide-react';
 import { ChatbotService, ConversationContext, UserInfo } from '../../services/chatbotService';
+import { LogoMark } from '../Logo/Logo';
 
 interface Message {
   id: string;
@@ -241,7 +241,7 @@ const Chatbot: React.FC = () => {
               exit={{ rotate: -90, opacity: 0 }}
               transition={{ duration: 0.2 }}
             >
-              <MessageCircle className="w-6 h-6 text-white" />
+              <LogoMark variant="paper" size={30} />
             </motion.div>
           )}
         </AnimatePresence>
@@ -286,8 +286,8 @@ const Chatbot: React.FC = () => {
             <div className="bg-ink p-4 text-paper">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-3">
-                  <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
-                    <Bot className="w-5 h-5" />
+                  <div className="flex h-11 w-11 items-center justify-center border border-paper/25 p-1.5">
+                    <LogoMark variant="paper" size={30} />
                   </div>
                   <div>
                     <h3 className="font-semibold">BrijTech Assistant</h3>

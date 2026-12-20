@@ -12,7 +12,7 @@ const About: React.FC = () => {
     {
       icon: Eye,
       title: 'Our Vision',
-      description: 'To be a trusted India-based engineering partner for ambitious teams around the world.'
+      description: 'To be a trusted remote-first engineering partner for ambitious teams around the world.'
     },
     {
       icon: Heart,
@@ -40,8 +40,8 @@ const About: React.FC = () => {
             About <span className="gradient-text">BrijTech</span>
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
-            BrijTech is a software development studio based in Bangalore, India, working
-            remotely with clients in the US, UK, EU and Australia on AI, web and mobile products.
+            BrijTech is a remote-first software development studio working
+            with clients across time zones worldwide on AI, web and mobile products.
           </p>
         </motion.div>
 
@@ -86,8 +86,8 @@ const About: React.FC = () => {
         >
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {[
-              { number: 'India', label: 'Bangalore-based studio' },
-              { number: 'Global', label: 'US · UK · EU · Australia' },
+              { number: 'Remote', label: 'Remote-first studio' },
+              { number: 'Global', label: 'Clients across time zones' },
               { number: 'Overlap', label: 'Daily timezone overlap' },
               { number: 'USD', label: 'Transparent pricing' },
             ].map((stat, index) => (

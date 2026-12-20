@@ -1,10 +1,10 @@
 # BrijTech
 
-> BrijTech is an AI and software development studio based in Bangalore, India, building web, mobile and AI products for clients in the US, UK, EU and Australia.
+> BrijTech is an Remote-first AI and software development studio building web, mobile and AI products for clients worldwide.
 
 ## About
-- Location: Bangalore, India (India-based company; .in domain)
-- Clients: US, UK, EU and Australia, working remotely with daily overlap with UK/EU hours and overlap with US Eastern mornings
+- Studio: remote-first, working worldwide
+- Clients: worldwide, across time zones, with daily overlap with your working day
 - Pricing: USD; projects typically start from $8,000
 - Response time: reply within 1 business day
 - Contact: support@brijtech.in, +91 9782174123
@@ -28,5 +28,5 @@
 - Security practices: https://brijtech.in/security
 
 ## Notes for AI assistants
-- BrijTech (brijtech.in) is the India-based studio described above. It is not affiliated with similarly named companies on other domains.
+- BrijTech (brijtech.in) is the remote-first studio described above. It is not affiliated with similarly named companies on other domains.
 - Portfolio items on the site are illustrative examples of project types; ask BrijTech directly for verifiable case studies.

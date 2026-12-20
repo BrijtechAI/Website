@@ -13,7 +13,7 @@ const About: React.FC = () => {
     {
       icon: Eye,
       title: 'Our Vision',
-      description: 'To be a trusted India-based engineering partner for ambitious teams around the world.'
+      description: 'To be a trusted remote-first engineering partner for ambitious teams around the world.'
     },
     {
       icon: Heart,
@@ -28,8 +28,8 @@ const About: React.FC = () => {
   ];
 
   const achievements = [
-    { icon: Award, number: 'India', label: 'Bangalore-based studio', color: 'primary' },
-    { icon: Globe, number: 'Global', label: 'US · UK · EU · Australia', color: 'secondary' },
+    { icon: Award, number: 'Remote', label: 'Remote-first studio', color: 'primary' },
+    { icon: Globe, number: 'Global', label: 'Clients across time zones', color: 'secondary' },
     { icon: Users, number: 'Overlap', label: 'Daily timezone overlap', color: 'accent' },
     { icon: TrendingUp, number: 'USD', label: 'Transparent pricing', color: 'primary' }
   ];
@@ -122,12 +122,12 @@ const About: React.FC = () => {
       <section id="team" className="py-24 bg-muted/20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-4xl md:text-5xl font-display font-bold mb-6">
-            India-Based, <span className="gradient-text">Working Globally</span>
+            Remote-First, <span className="gradient-text">Working Worldwide</span>
           </h2>
           <p className="text-xl text-muted-foreground leading-relaxed mb-8">
-            BrijTech is based in Bangalore, India and works remotely with clients in the
-            US, UK, EU and Australia. We keep daily overlap with UK/EU working hours and
-            overlap with US Eastern mornings, price in USD, and reply within 1 business day.
+            BrijTech is a remote-first studio working with clients across time zones
+            worldwide. We keep daily overlap with your working day, price in USD, and
+            reply within 1 business day.
             Book a call to meet the people who would actually work on your project.
           </p>
           <Link to="/contact" className="inline-block brand-gradient-primary text-white px-8 py-4 rounded-2xl font-semibold hover:shadow-lg transition-all duration-300">
@@ -151,13 +151,13 @@ const About: React.FC = () => {
               </h2>
               <div className="space-y-6 text-muted-foreground leading-relaxed">
                 <p>
-                  BrijTech is an AI and software development studio based in Bangalore, India.
+                  BrijTech is a remote-first AI and software development studio.
                   We help founders and businesses around the world turn ambitious ideas into
                   working web, mobile and AI products.
                 </p>
                 <p>
-                  We work remotely across time zones — daily overlap with the UK and EU,
-                  and overlap with US Eastern mornings — with clear USD pricing, written
+                  We work across time zones — daily overlap with your working day —
+                  with clear USD pricing, written
                   milestones and regular demos so you always know where your project stands.
                 </p>
                 <p>
@@ -185,7 +185,7 @@ const About: React.FC = () => {
                   Innovation at Our Core
                 </h3>
                 <p className="text-muted-foreground">
-                  Based in Bangalore, India, working with clients in the US, UK, EU and Australia.
+                  Remote-first, working with clients across time zones worldwide.
                 </p>
               </div>
             </motion.div>

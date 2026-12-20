@@ -118,7 +118,7 @@ COMPANY INFORMATION:
 - Vision: "Bridging Technology Gaps with AI Solutions"
 - Services: Custom Software Development, Web & Mobile Apps, Cloud & DevOps, AI/ML Solutions, UI/UX Design
 - Contact: support@brijtech.in, +91 9782174123
-- Location: Bangalore, India; clients in the US, UK, EU and Australia
+- Studio: remote-first, working worldwide; clients across time zones with daily overlap with their working day
 - Pricing: USD, projects typically start from $8,000; reply within 1 business day
 - Do not invent client names, statistics, certifications or team size.
 

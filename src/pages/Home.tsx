@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTransform,
@@ -6,7 +6,14 @@ import {
 } from 'framer-motion';
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, Plus } from 'lucide-react';
 import NeonScriptPartners from '@/components/ui/neon-script-partners';
+import ScrollTextReveal from '@/components/ui/scroll-text-reveal';
+import VelocityMarquee from '@/components/ui/velocity-marquee';
+import MagneticButton from '@/components/ui/magnetic-button';
+import HorizontalWorkflow from '@/components/ui/horizontal-workflow';
+import BentoFeatures from '@/components/ui/bento-features';
 import Contact from '../components/Contact/Contact';
+
+const AgentSphere = lazy(() => import('@/components/ui/agent-sphere'));
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const ROTATE = ['AI agents', 'automations', 'products', 'systems'];
@@ -88,8 +95,8 @@ function Hero() {
     <section ref={ref} className="grain relative overflow-hidden bg-paper">
       <motion.div style={{ y, opacity }} className="relative z-10 mx-auto max-w-[1440px] px-5 pb-14 pt-10 md:px-10 md:pb-20 md:pt-16">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/15 pb-5">
-          <Kicker n="●">AI-first development studio — Bangalore, India</Kicker>
-          <p className="hidden font-kicker text-[11px] uppercase tracking-[0.18em] text-ink/55 md:block">US · UK · EU · Australia · USD</p>
+          <Kicker n="●">AI-first development studio — working worldwide</Kicker>
+          <p className="hidden font-kicker text-[11px] uppercase tracking-[0.18em] text-ink/55 md:block">Clients across time zones · USD</p>
         </div>
         <h1 className="mt-10 font-display text-[clamp(3rem,9.5vw,8.75rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.04em]">
           We build<br />
@@ -106,13 +113,13 @@ function Hero() {
         <div className="mt-10 grid items-start gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="max-w-md text-lg leading-relaxed text-ink/75">
-              BrijTech is an AI-first studio in India helping companies worldwide automate the busywork —
+              BrijTech is a remote-first, AI-first studio helping companies worldwide automate the busywork —
               lead follow-up, support, documents, operations — and ship the custom software around it.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/contact" className="group inline-flex items-center gap-2 bg-signal px-7 py-4 font-kicker text-[13px] font-medium uppercase tracking-[0.12em] text-ink transition-transform hover:-translate-y-0.5">
+              <MagneticButton to="/contact" className="group inline-flex items-center gap-2 bg-signal px-7 py-4 font-kicker text-[13px] font-medium uppercase tracking-[0.12em] text-ink">
                 Book a free call <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Link>
+              </MagneticButton>
               <Link to="/services" className="inline-flex items-center gap-2 border border-ink px-7 py-4 font-kicker text-[13px] uppercase tracking-[0.12em] transition-colors hover:bg-ink hover:text-paper">
                 See services <ArrowDown className="h-4 w-4" />
               </Link>
@@ -122,14 +129,8 @@ function Hero() {
           <div className="lg:col-span-7"><AgentConsole /></div>
         </div>
       </motion.div>
-      <div className="relative z-10 overflow-hidden border-y border-ink bg-ink py-3.5 text-paper" aria-hidden>
-        <div className="flex w-max animate-marquee gap-0 whitespace-nowrap font-display text-lg font-bold uppercase tracking-tight">
-          {[0, 1].map((copy) => (
-            <span key={copy} className="flex">
-              {MARQUEE.map((m) => <span key={`${copy}-${m}`} className="flex items-center">{m}<span className="mx-6 text-signal">✳</span></span>)}
-            </span>
-          ))}
-        </div>
+      <div className="relative z-10 border-y border-ink bg-ink py-3.5 text-paper" aria-hidden>
+        <VelocityMarquee items={MARQUEE} />
       </div>
     </section>
   );
@@ -199,6 +200,90 @@ function Services() {
   );
 }
 
+/* ---------- Manifesto ---------- */
+function Manifesto() {
+  return (
+    <section className="bg-paper px-5 py-24 md:px-10 md:py-36">
+      <div className="mx-auto max-w-[1440px]">
+        <Kicker n="●">The short version</Kicker>
+        <ScrollTextReveal
+          text="Your team should not spend its days *copy-pasting* between tools, chasing replies and re-typing invoices. That is *agent* work now — supervised by humans, logged to the last step."
+          className="mt-8 max-w-5xl font-display text-[clamp(2rem,5.2vw,4.4rem)] font-extrabold uppercase leading-[1.04] tracking-[-0.03em]"
+        />
+      </div>
+    </section>
+  );
+}
+
+/* ---------- The agent layer (Three.js) ---------- */
+function AgentLayer() {
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+  const copyY = useTransform(scrollYProgress, [0, 1], [50, -50]);
+  return (
+    <section ref={ref} className="grain grain-dark relative overflow-hidden bg-ink text-paper">
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-full opacity-45 md:w-[62%] md:opacity-100" aria-hidden>
+        <Suspense fallback={null}>
+          <AgentSphere progress={scrollYProgress} className="h-full w-full" />
+        </Suspense>
+      </div>
+      <div className="relative z-10 mx-auto flex min-h-[92vh] max-w-[1440px] flex-col justify-center px-5 py-24 md:px-10">
+        <motion.div style={{ y: copyY }} className="max-w-xl">
+          <Kicker n="02" dark>The agent layer</Kicker>
+          <h2 className="mt-5 font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-7xl">
+            One agent,<br />
+            <span className="font-serif font-normal normal-case italic tracking-normal text-signal">every tool</span><br />
+            you already use.
+          </h2>
+          <p className="mt-7 max-w-md text-lg leading-relaxed text-paper/75">
+            The sphere is the point: your CRM, inbox, calendar, billing and chat are already
+            connected by hand — by your team, all day. We put an agent on those wires, with a
+            human approving anything that leaves the building.
+          </p>
+          <ul className="mt-10 max-w-md divide-y divide-paper/15 border-y border-paper/15 font-kicker text-[12px] uppercase tracking-[0.14em]">
+            {[
+              ['Nodes', 'Your existing tools'],
+              ['Wires', 'APIs + automations we build'],
+              ['Orange node', 'The agent, on the bridge'],
+            ].map(([k, v]) => (
+              <li key={k} className="flex items-baseline justify-between gap-6 py-3.5">
+                <span className="text-signal">{k}</span><span className="text-right text-paper/70">{v}</span>
+              </li>
+            ))}
+          </ul>
+          <MagneticButton to="/contact" className="group mt-10 inline-flex items-center gap-2 bg-signal px-7 py-4 font-kicker text-[13px] font-medium uppercase tracking-[0.12em] text-ink">
+            Map my workflow <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </MagneticButton>
+        </motion.div>
+      </div>
+      <p className="relative z-10 border-t border-paper/15 px-5 py-4 font-kicker text-[11px] uppercase tracking-[0.16em] text-paper/50 md:px-10">
+        Scroll to rotate the network · Move your cursor — it leans in
+      </p>
+    </section>
+  );
+}
+
+/* ---------- Bento capabilities ---------- */
+function Capabilities() {
+  return (
+    <section className="bg-paper px-5 py-20 md:px-10 md:py-28">
+      <div className="mx-auto max-w-[1440px]">
+        <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <Kicker n="03">What agents handle</Kicker>
+            <h2 className="mt-4 font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-7xl">
+              The busywork,<br />
+              <span className="font-serif font-normal normal-case italic tracking-normal text-signal">itemised.</span>
+            </h2>
+          </div>
+          <p className="max-w-sm text-ink/70">Start with one cell. Most clients expand once the first workflow has quietly paid for itself.</p>
+        </div>
+        <BentoFeatures />
+      </div>
+    </section>
+  );
+}
+
 /* ---------- Container-scroll showcase ---------- */
 function Showcase() {
   const reduce = useReducedMotion();
@@ -215,7 +300,7 @@ function Showcase() {
   return (
     <section className="grain grain-dark overflow-hidden bg-ink px-5 py-20 text-paper md:px-10 md:py-28">
       <div className="relative z-10 mx-auto max-w-[1440px]">
-        <Kicker n="02" dark>One workflow, start to finish</Kicker>
+        <Kicker n="04" dark>One workflow, start to finish</Kicker>
         <h2 className="mt-4 max-w-4xl font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-7xl">
           A lead lands.<br /><span className="font-serif font-normal normal-case italic tracking-normal text-signal">Three minutes later,</span> it's booked.
         </h2>
@@ -228,7 +313,7 @@ function Showcase() {
               <motion.div key={title} initial={reduce ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.6 }}
                 transition={{ duration: 0.55, delay: i * 0.1, ease: EASE }}
                 className="grid gap-2 border-b border-paper/10 px-6 py-6 last:border-0 md:grid-cols-12 md:items-baseline">
-                <span className="font-kicker text-sm text-signal md:col-span-2">{time} IST</span>
+                <span className="font-kicker text-sm text-signal md:col-span-2">{time}</span>
                 <span className="font-display text-2xl font-bold tracking-tight md:col-span-4">{title}</span>
                 <span className="text-paper/65 md:col-span-6">{body}</span>
               </motion.div>
@@ -255,7 +340,7 @@ function Work() {
       <div className="mx-auto max-w-[1440px]">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <Kicker n="03">Selected work</Kicker>
+            <Kicker n="05">Selected work</Kicker>
             <h2 className="mt-4 font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-7xl">The kind of<br /><span className="font-serif font-normal normal-case italic tracking-normal text-signal">things we ship.</span></h2>
           </div>
           <p className="max-w-sm text-ink/70">Illustrative examples of our delivery range. Ask on a call and we'll walk you through verifiable work relevant to your industry.</p>
@@ -276,47 +361,29 @@ function Work() {
   );
 }
 
-/* ---------- Process + pricing + FAQ ---------- */
-function Process() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.8', 'end 0.4'] });
-  const line = useSpring(scrollYProgress, { stiffness: 80, damping: 20 });
-  const steps = [
-    ['Map', 'Week 1', 'We audit the workflow or product idea, find the highest-value automation, and scope a fixed pilot.'],
-    ['Build', 'Weeks 2–6', 'Weekly demos in your timezone. You see working software, not status decks.'],
-    ['Approve', 'Every step', 'Humans approve customer-facing actions. Logs, tests and docs ship with the code.'],
-    ['Scale', 'Ongoing', 'Expand to the next workflow or product surface, with support and maintenance priced upfront.'],
-  ];
+/* ---------- Pricing + FAQ ---------- */
+function Pricing() {
   return (
-    <section className="border-y border-ink/15 bg-paper px-5 py-20 md:px-10 md:py-28">
+    <section className="bg-paper px-5 py-20 md:px-10 md:py-28">
       <div className="mx-auto max-w-[1440px]">
-        <Kicker n="04">How working with us works</Kicker>
-        <h2 className="mt-4 font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-7xl">Pilot first.<br /><span className="font-serif font-normal normal-case italic tracking-normal text-signal">Proof before scale.</span></h2>
-        <div ref={ref} className="relative mt-14">
-          <div className="absolute left-0 top-0 hidden h-[2px] w-full bg-ink/10 md:block" />
-          <motion.div style={{ scaleX: line }} className="absolute left-0 top-0 hidden h-[2px] w-full origin-left bg-signal md:block" />
-          <div className="grid gap-10 md:grid-cols-4">
-            {steps.map(([title, when, body], i) => (
-              <motion.div key={title} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.5 }} transition={{ duration: 0.55, delay: i * 0.1, ease: EASE }} className="pt-8">
-                <p className="font-kicker text-sm text-signal">0{i + 1} · {when}</p>
-                <h3 className="mt-3 font-display text-3xl font-bold tracking-tight">{title}</h3>
-                <p className="mt-3 leading-relaxed text-ink/70">{body}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-        <div className="mt-16 grid border border-ink md:grid-cols-3">
+        <Kicker n="07">Pricing</Kicker>
+        <h2 className="mt-4 font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-7xl">
+          Fixed scope.<br /><span className="font-serif font-normal normal-case italic tracking-normal text-signal">Known price.</span>
+        </h2>
+        <div className="mt-14 grid border border-ink md:grid-cols-3">
           {[
             ['Automation pilot', 'From $8,000', 'One workflow, live in weeks. Fixed scope, fixed price, human approval built in.'],
             ['Product build', 'From $15,000', 'MVP to platform: design, engineering, cloud and launch by one senior team.'],
             ['Ongoing team', 'Monthly', 'Agents, features and support on a retainer — priced before we start, not after.'],
           ].map(([title, price, body], i) => (
-            <div key={title} className={`px-7 py-9 ${i === 1 ? 'bg-ink text-paper' : 'bg-paper'} ${i > 0 ? 'border-t border-ink md:border-l md:border-t-0' : ''}`}>
+            <motion.div key={title} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.55, delay: i * 0.1, ease: EASE }}
+              className={`px-7 py-9 ${i === 1 ? 'bg-ink text-paper' : 'bg-paper'} ${i > 0 ? 'border-t border-ink md:border-l md:border-t-0' : ''}`}>
               <p className="font-kicker text-[11px] uppercase tracking-[0.18em] text-signal">{title}</p>
               <p className="mt-4 font-display text-4xl font-extrabold tracking-tight">{price}</p>
               <p className={`mt-3 leading-relaxed ${i === 1 ? 'text-paper/70' : 'text-ink/70'}`}>{body}</p>
               <Link to="/contact" className="mt-6 inline-flex items-center gap-2 font-kicker text-[12px] uppercase tracking-[0.14em] text-signal">Discuss <ArrowRight className="h-4 w-4" /></Link>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
@@ -325,7 +392,7 @@ function Process() {
 }
 
 const FAQS = [
-  ['Where is BrijTech based, and who do you work with?', 'We are based in Bangalore, India, and work with clients in the US, UK, EU and Australia. We overlap UK/EU hours fully and US Eastern mornings, price in USD, and reply within 1 business day.'],
+  ['How do you work across time zones?', 'We are a remote-first studio working with clients across time zones worldwide. We keep daily overlap with your working day, price in USD, and reply within 1 business day.'],
   ['What does an AI agent project actually include?', 'Process mapping, agent and workflow build, integration with your CRM/tools, human-approval steps, testing, documentation and handover. You own the code and your data stays in your systems.'],
   ['How much does it cost to start?', 'Projects start from $8,000 depending on scope. Most clients begin with a fixed-scope pilot — one workflow or an MVP — so value is proven before a larger commitment.'],
   ['Can you build the product around the automation too?', 'Yes. Custom software, web and mobile apps, cloud/DevOps, UI/UX and data are in-house, so the agent and the product it lives in ship from one team.'],
@@ -335,7 +402,7 @@ function Faq() {
     <section className="bg-paper px-5 py-20 md:px-10">
       <div className="mx-auto grid max-w-[1440px] gap-10 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <Kicker n="05">Questions</Kicker>
+          <Kicker n="08">Questions</Kicker>
           <h2 className="mt-4 font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight">Before<br /><span className="font-serif font-normal normal-case italic tracking-normal text-signal">you ask.</span></h2>
         </div>
         <div className="lg:col-span-8">
@@ -357,17 +424,17 @@ function BigCta() {
   return (
     <section className="grain grain-dark relative overflow-hidden bg-ink px-5 py-24 text-paper md:px-10 md:py-36">
       <div className="relative z-10 mx-auto max-w-[1440px]">
-        <Kicker n="06" dark>Next step — 30 minutes, no pitch deck</Kicker>
+        <Kicker n="09" dark>Next step — 30 minutes, no pitch deck</Kicker>
         <h2 className="mt-6 font-display text-[clamp(3rem,9vw,8rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.04em]">
           Automate<br />the <span className="font-serif font-normal normal-case italic tracking-normal text-signal">busywork.</span>
         </h2>
         <div className="mt-10 flex flex-wrap items-center gap-4">
-          <Link to="/contact" className="group inline-flex items-center gap-2 bg-signal px-8 py-4 font-kicker text-[13px] font-medium uppercase tracking-[0.12em] text-ink transition-transform hover:-translate-y-0.5">
+          <MagneticButton to="/contact" className="group inline-flex items-center gap-2 bg-signal px-8 py-4 font-kicker text-[13px] font-medium uppercase tracking-[0.12em] text-ink">
             Book a free consultation <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Link>
+          </MagneticButton>
           <a href="mailto:support@brijtech.in" className="font-kicker text-[13px] uppercase tracking-[0.12em] text-paper/80 underline decoration-signal underline-offset-8 hover:text-signal">support@brijtech.in</a>
         </div>
-        <p className="mt-6 font-kicker text-[11px] uppercase tracking-[0.16em] text-paper/50">Bangalore, India · Clients worldwide · Reply within 1 business day</p>
+        <p className="mt-6 font-kicker text-[11px] uppercase tracking-[0.16em] text-paper/50">Working worldwide · Clients across time zones · Reply within 1 business day</p>
       </div>
     </section>
   );
@@ -376,11 +443,15 @@ function BigCta() {
 const Home: React.FC = () => (
   <>
     <Hero />
+    <Manifesto />
     <Services />
+    <AgentLayer />
+    <Capabilities />
     <Showcase />
     <NeonScriptPartners />
     <Work />
-    <Process />
+    <HorizontalWorkflow />
+    <Pricing />
     <Faq />
     <BigCta />
     <Contact />

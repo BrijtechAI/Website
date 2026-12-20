@@ -98,7 +98,7 @@ const Services: React.FC = () => {
           >
             <p className="font-kicker text-[11px] uppercase tracking-[0.22em] text-ink/55"><span className="text-signal">●</span>&nbsp;&nbsp;Services — AI-first, end to end</p>
             <h1 className="mt-5 font-display text-[clamp(2.8rem,8vw,6.5rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.04em]">Everything,<br /><span className="font-serif font-normal normal-case italic tracking-normal text-signal">AI-first.</span></h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/70">AI agents and automation first, with custom software, web, mobile, cloud and design in-house. Bangalore, India — clients in the US, UK, EU and Australia. USD pricing, reply within 1 business day.</p>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/70">AI agents and automation first, with custom software, web, mobile, cloud and design in-house. Remote-first — clients across time zones worldwide. USD pricing, reply within 1 business day.</p>
           </motion.div>
         </div>
       </section>

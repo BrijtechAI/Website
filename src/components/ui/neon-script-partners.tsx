@@ -51,12 +51,12 @@ export function NeonScriptPartners() {
         <div className="relative z-10 grid gap-10 md:grid-cols-12 md:gap-8">
           <motion.h2 initial={reduce ? false : { opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.5 }} transition={{ duration: 0.7, ease: EASE }}
             className="font-display text-[clamp(2.4rem,6.4vw,4.6rem)] font-extrabold uppercase leading-[0.95] tracking-[-0.03em] text-neutral-900 md:col-span-7">
-            <span className="block">Built in India.</span>
+            <span className="block">One team.</span>
             <span className="block">Working <span className="font-serif font-normal normal-case italic tracking-normal">worldwide.</span></span>
           </motion.h2>
           <motion.p initial={reduce ? false : { opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.5 }} transition={{ duration: 0.7, delay: 0.1, ease: EASE }}
             className="max-w-sm self-start font-body text-[15px] leading-relaxed text-neutral-700 md:col-span-4 md:col-start-9 md:text-[16px]">
-            One senior team in Bangalore, overlapping your working day in London, Berlin, New York or Sydney.
+            One senior remote-first team, overlapping your working day wherever you are.
             Agents and automation first — custom software when the workflow needs a product around it.
           </motion.p>
         </div>

@@ -139,8 +139,8 @@ const Portfolio: React.FC = () => {
           {/* Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16">
             {[
-              { number: 'India', label: 'Bangalore-based' },
-              { number: 'Global', label: 'US · UK · EU · Australia' },
+              { number: 'Remote', label: 'Remote-first studio' },
+              { number: 'Global', label: 'Clients across time zones' },
               { number: 'USD', label: 'Transparent pricing' },
               { number: '1 day', label: 'Response within 1 business day' },
             ].map((stat, index) => (

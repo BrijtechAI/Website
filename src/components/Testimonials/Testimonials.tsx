@@ -25,7 +25,7 @@ const steps = [
     icon: Code2,
     title: '3. Build with weekly demos',
     description:
-      'Agile delivery from Bangalore, India, with daily overlap with UK/EU hours and overlap with US Eastern mornings. You see working software every week.',
+      'Agile, remote-first delivery with daily overlap with your working day. You see working software every week.',
   },
   {
     icon: Rocket,
@@ -50,7 +50,7 @@ const Testimonials: React.FC = () => {
             How Working With <span className="gradient-text">BrijTech</span> Works
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
-            An India-based studio working with clients in the US, UK, EU and Australia —
+            A remote-first studio working with clients across time zones worldwide —
             clear scope, USD pricing and regular demos from first call to launch.
           </p>
         </motion.div>

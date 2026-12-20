@@ -81,23 +81,23 @@ const Contact: React.FC = () => {
     },
     {
       icon: MapPin,
-      title: 'Visit Us',
-      value: 'Bangalore, India',
-      description: 'India-based, working with clients globally',
+      title: 'How We Work',
+      value: 'Remote-first',
+      description: 'Working with clients across time zones worldwide',
       link: '#'
     },
     {
       icon: Globe,
       title: 'Global Reach',
-      value: 'US · UK · EU · Australia',
-      description: 'Working with clients globally from India',
+      value: 'Worldwide',
+      description: 'Clients across time zones, wherever you are',
       link: '#'
     }
   ];
 
   const officeHours = [
-    { day: 'Monday - Friday', hours: '9:00 AM - 6:00 PM IST (UTC+5:30)' },
-    { day: 'Timezone overlap', hours: 'UK/EU daytime · US Eastern mornings' },
+    { day: 'Monday - Friday', hours: 'Overlap with your working day' },
+    { day: 'Timezone overlap', hours: 'Daily overlap, wherever you are' },
     { day: 'Response time', hours: 'Reply within 1 business day' }
   ];
 
@@ -114,7 +114,7 @@ const Contact: React.FC = () => {
           >
             <p className="font-kicker text-[11px] uppercase tracking-[0.22em] text-ink/55"><span className="text-signal">●</span>&nbsp;&nbsp;Contact — reply within 1 business day</p>
             <h1 className="mt-5 font-display text-[clamp(2.8rem,8vw,6.5rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.04em]">Tell us what<br /><span className="font-serif font-normal normal-case italic tracking-normal text-signal">to automate.</span></h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/70">Tell us about your project. BrijTech is based in Bangalore, India and works with clients in the US, UK, EU and Australia — we reply within 1 business day.</p>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/70">Tell us about your project. BrijTech is a remote-first studio working with clients across time zones worldwide — we reply within 1 business day.</p>
           </motion.div>
         </div>
       </section>

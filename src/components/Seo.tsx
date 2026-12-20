@@ -5,41 +5,41 @@ const SITE = 'https://brijtech.in';
 
 const ROUTES: Record<string, { title: string; description: string }> = {
   '/': {
-    title: 'BrijTech (India) — AI, Web & Mobile Development for Global Clients',
+    title: 'BrijTech — AI Agents, Automation & Software Development, Working Worldwide',
     description:
-      'BrijTech is an AI and software development studio based in Bangalore, India, building web, mobile and AI products for clients in the US, UK, EU and Australia. USD pricing, reply within 1 business day.',
+      'BrijTech is an Remote-first AI and software development studio building web, mobile and AI products for clients worldwide. USD pricing, reply within 1 business day.',
   },
   '/about': {
-    title: 'About BrijTech — India-Based Software Studio Working Globally',
+    title: 'About BrijTech — Remote-First Software Studio Working Worldwide',
     description:
-      'BrijTech is based in Bangalore, India and works remotely with clients in the US, UK, EU and Australia on AI, web and mobile products, with daily timezone overlap.',
+      'BrijTech is a remote-first studio working with clients worldwide on AI, web and mobile products, with daily overlap across your working day.',
   },
   '/services': {
-    title: 'Services & USD Pricing — BrijTech India',
+    title: 'Services & USD Pricing — BrijTech',
     description:
-      'Custom software, web and mobile apps, cloud/DevOps, AI/ML automation and UI/UX from BrijTech, Bangalore, India. Projects typically start from $8,000.',
+      'Custom software, web and mobile apps, cloud/DevOps, AI/ML automation and UI/UX from BrijTech, working worldwide. Projects typically start from $8,000.',
   },
   '/portfolio': {
-    title: 'Example Projects — BrijTech India',
+    title: 'Example Projects — BrijTech',
     description:
       'Illustrative examples of the kinds of AI, web and mobile products BrijTech builds for global clients. Ask us on a call for relevant, verifiable work.',
   },
   '/blog': {
-    title: 'Blog — BrijTech India',
-    description: 'Notes on AI, cloud, frontend, backend and security from the BrijTech team in Bangalore, India.',
+    title: 'Blog — BrijTech',
+    description: 'Notes on AI, cloud, frontend, backend and security from the remote-first BrijTech team.',
   },
   '/careers': {
-    title: 'Careers — BrijTech India',
-    description: 'Open roles at BrijTech, an AI and software studio based in Bangalore, India, working with clients worldwide.',
+    title: 'Careers — BrijTech',
+    description: 'Open remote roles at BrijTech, an AI and software studio working with clients worldwide.',
   },
   '/contact': {
     title: 'Contact BrijTech — Book a Free Consultation',
     description:
-      'Contact BrijTech in Bangalore, India about your AI, web or mobile project. Clients in the US, UK, EU and Australia; we reply within 1 business day.',
+      'Contact BrijTech about your AI, web or mobile project. We work with clients across time zones and reply within 1 business day.',
   },
   '/privacy': {
     title: 'Privacy Policy — BrijTech',
-    description: 'How BrijTech (Bangalore, India) collects, uses and protects personal information.',
+    description: 'How BrijTech collects, uses and protects personal information.',
   },
   '/terms': {
     title: 'Terms of Service — BrijTech',

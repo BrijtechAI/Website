@@ -36,7 +36,7 @@ const Hero: React.FC = () => {
               transition={{ duration: 0.6, delay: 0.2 }}
             >
               <Brain className="w-4 h-4 animate-pulse-slow" />
-              <span>India-based studio · Clients worldwide</span>
+              <span>Remote-first studio · Clients worldwide</span>
             </motion.div>
 
             {/* Main Headline */}
@@ -57,8 +57,8 @@ const Hero: React.FC = () => {
               animate={heroVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
               transition={{ duration: 0.8, delay: 0.4 }}
             >
-              BrijTech is an AI and software development studio based in Bangalore, India,
-              building web, mobile and AI products for clients in the US, UK, EU and Australia —
+              BrijTech is a remote-first AI and software development studio
+              building web, mobile and AI products for clients worldwide —
               with daily timezone overlap and USD pricing.
             </motion.p>
 
@@ -70,8 +70,8 @@ const Hero: React.FC = () => {
               transition={{ duration: 0.8, delay: 0.6 }}
             >
               {[
-                'Daily overlap with UK/EU hours',
-                'Overlap with US Eastern mornings',
+                'Daily overlap with your working day',
+                'Clients across time zones',
                 'Agile, transparent delivery',
                 'Reply within 1 business day'
               ].map((benefit, index) => (
@@ -140,8 +140,8 @@ const Hero: React.FC = () => {
           transition={{ duration: 0.8, delay: 1 }}
         >
           {[
-            { icon: Users, number: 'India', label: 'Based in Bangalore' },
-            { icon: Award, number: 'Global', label: 'US · UK · EU · Australia' },
+            { icon: Users, number: 'Remote', label: 'Remote-first studio' },
+            { icon: Award, number: 'Global', label: 'Clients across time zones' },
             { icon: TrendingUp, number: 'USD', label: 'Clear, upfront pricing' },
             { icon: CheckCircle, number: '1 day', label: 'Response within 1 business day' },
           ].map((stat, index) => {

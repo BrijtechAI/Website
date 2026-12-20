@@ -76,8 +76,8 @@ const WhyChooseUs: React.FC = () => {
             Why Choose <span className="brand-text-gradient">BrijTech</span>
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
-            An India-based team with daily timezone overlap for UK/EU clients and
-            overlap with US Eastern mornings — without US-agency overhead.
+            A remote-first team with daily overlap with your working day,
+            wherever you are — without big-agency overhead.
           </p>
         </motion.div>
 

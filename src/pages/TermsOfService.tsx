@@ -202,7 +202,7 @@ const TermsOfService: React.FC = () => {
                 <div className="space-y-2">
                   <p><strong>Email:</strong> support@brijtech.in</p>
                   <p><strong>Phone:</strong> +91 9782174123</p>
-                  <p><strong>Address:</strong> Bangalore, India</p>
+                  <p><strong>Studio:</strong> Remote-first, working worldwide</p>
                 </div>
               </div>
             </motion.div>
