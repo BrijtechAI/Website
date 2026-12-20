@@ -1,0 +1,5 @@
+Contact: mailto:support@brijtech.in
+Expires: 2027-12-21T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://brijtech.in/.well-known/security.txt
+Policy: https://brijtech.in/security

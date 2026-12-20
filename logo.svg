@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 64" role="img" aria-label="brijtech.">
+  <title>brijtech. — aperture B with lowercase wordmark</title>
+  <rect x="11" y="7" width="8.5" height="50" fill="#111111"/>
+  <circle cx="34" cy="19" r="11" fill="none" stroke="#111111" stroke-width="7.5" stroke-dasharray="9.8 4" transform="rotate(-18 34 19)"/>
+  <path d="M41.8 11.2 A11 11 0 0 1 44.8 21.3" fill="none" stroke="#ff6a13" stroke-width="7.5"/>
+  <circle cx="36" cy="43.5" r="12.5" fill="none" stroke="#111111" stroke-width="7.5" stroke-dasharray="11.2 4.5" transform="rotate(14 36 43.5)"/>
+  <text x="76" y="46" font-family="'Albert Sans', Manrope, system-ui, sans-serif" font-size="40" font-weight="800" letter-spacing="-1.8" fill="#111111">br<tspan fill="#ff6a13">i</tspan>jtech<tspan fill="#ff6a13">.</tspan></text>
+</svg>
