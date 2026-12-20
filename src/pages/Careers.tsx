@@ -126,7 +126,7 @@ const Careers: React.FC = () => {
             transition={{ duration: 0.8 }}
             className="text-center mb-16"
           >
-            <h1 className="text-4xl md:text-6xl font-orbitron font-bold mb-6">
+            <h1 className="text-4xl md:text-6xl font-display font-bold mb-6">
               Join Our <span className="gradient-text">Team</span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
@@ -150,7 +150,7 @@ const Careers: React.FC = () => {
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 className="text-center"
               >
-                <div className="text-3xl md:text-4xl font-orbitron font-bold gradient-text mb-2">
+                <div className="text-3xl md:text-4xl font-display font-bold gradient-text mb-2">
                   {stat.number}
                 </div>
                 <div className="text-muted-foreground">{stat.label}</div>
@@ -170,7 +170,7 @@ const Careers: React.FC = () => {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-4xl md:text-5xl font-orbitron font-bold mb-6">
+            <h2 className="text-4xl md:text-5xl font-display font-bold mb-6">
               Why Work <span className="gradient-text">With Us</span>
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
@@ -198,7 +198,7 @@ const Careers: React.FC = () => {
                     <div className="w-16 h-16 brand-gradient-primary rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
                       <Icon className="w-8 h-8 text-white" />
                     </div>
-                    <h3 className="text-xl font-orbitron font-semibold mb-3">
+                    <h3 className="text-xl font-display font-semibold mb-3">
                       {benefit.title}
                     </h3>
                     <p className="text-muted-foreground leading-relaxed">
@@ -221,7 +221,7 @@ const Careers: React.FC = () => {
                 viewport={{ once: true }}
                 className="text-center"
               >
-                <h4 className="text-lg font-orbitron font-semibold mb-3 text-primary">
+                <h4 className="text-lg font-display font-semibold mb-3 text-primary">
                   {value.title}
                 </h4>
                 <p className="text-muted-foreground leading-relaxed">
@@ -243,7 +243,7 @@ const Careers: React.FC = () => {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-4xl md:text-5xl font-orbitron font-bold mb-6">
+            <h2 className="text-4xl md:text-5xl font-display font-bold mb-6">
               Open <span className="gradient-text">Positions</span>
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
@@ -267,7 +267,7 @@ const Careers: React.FC = () => {
                 >
                   <div className="flex items-start justify-between mb-4">
                     <div>
-                      <h3 className="text-xl font-orbitron font-semibold mb-2">
+                      <h3 className="text-xl font-display font-semibold mb-2">
                         {job.title}
                       </h3>
                       <span className="text-sm bg-primary/10 text-primary px-3 py-1 rounded-full">
@@ -346,7 +346,7 @@ const Careers: React.FC = () => {
             viewport={{ once: true }}
             className="glass p-12 rounded-3xl"
           >
-            <h2 className="text-3xl md:text-4xl font-orbitron font-bold mb-6">
+            <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">
               Don't See Your <span className="gradient-text">Perfect Role</span>?
             </h2>
             <p className="text-xl text-muted-foreground mb-8 leading-relaxed">

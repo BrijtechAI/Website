@@ -128,7 +128,7 @@ const Portfolio: React.FC = () => {
             transition={{ duration: 0.8 }}
             className="text-center mb-16"
           >
-            <h1 className="text-4xl md:text-6xl font-orbitron font-bold mb-6">
+            <h1 className="text-4xl md:text-6xl font-display font-bold mb-6">
               Our <span className="gradient-text">Portfolio</span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
@@ -151,7 +151,7 @@ const Portfolio: React.FC = () => {
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 className="text-center"
               >
-                <div className="text-3xl md:text-4xl font-orbitron font-bold gradient-text mb-2">
+                <div className="text-3xl md:text-4xl font-display font-bold gradient-text mb-2">
                   {stat.number}
                 </div>
                 <div className="text-muted-foreground">{stat.label}</div>
@@ -219,7 +219,7 @@ const Portfolio: React.FC = () => {
                   
                   <div className="p-8">
                     <div className="flex items-center justify-between mb-4">
-                      <h3 className="text-2xl font-orbitron font-semibold">
+                      <h3 className="text-2xl font-display font-semibold">
                         {project.title}
                       </h3>
                       <span className="text-sm text-muted-foreground bg-muted px-3 py-1 rounded-full">
@@ -300,7 +300,7 @@ const Portfolio: React.FC = () => {
             viewport={{ once: true }}
             className="glass p-12 rounded-3xl"
           >
-            <h2 className="text-3xl md:text-4xl font-orbitron font-bold mb-6">
+            <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">
               Ready to Create Your <span className="gradient-text">Success Story</span>?
             </h2>
             <p className="text-xl text-muted-foreground mb-8 leading-relaxed">

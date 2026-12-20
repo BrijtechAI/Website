@@ -104,7 +104,7 @@ const Security: React.FC = () => {
             transition={{ duration: 0.8 }}
             className="text-center mb-16"
           >
-            <h1 className="text-4xl md:text-6xl font-orbitron font-bold mb-6">
+            <h1 className="text-4xl md:text-6xl font-display font-bold mb-6">
               Security & <span className="gradient-text">Compliance</span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
@@ -127,7 +127,7 @@ const Security: React.FC = () => {
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 className="text-center"
               >
-                <div className="text-3xl md:text-4xl font-orbitron font-bold gradient-text mb-2">
+                <div className="text-3xl md:text-4xl font-display font-bold gradient-text mb-2">
                   {stat.number}
                 </div>
                 <div className="text-muted-foreground">{stat.label}</div>
@@ -147,7 +147,7 @@ const Security: React.FC = () => {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-4xl md:text-5xl font-orbitron font-bold mb-6">
+            <h2 className="text-4xl md:text-5xl font-display font-bold mb-6">
               Security <span className="gradient-text">Measures</span>
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
@@ -175,7 +175,7 @@ const Security: React.FC = () => {
                       <Icon className="w-8 h-8 text-white" />
                     </div>
                     
-                    <h3 className="text-2xl font-orbitron font-semibold mb-4">
+                    <h3 className="text-2xl font-display font-semibold mb-4">
                       {measure.title}
                     </h3>
                     
@@ -209,7 +209,7 @@ const Security: React.FC = () => {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-4xl md:text-5xl font-orbitron font-bold mb-6">
+            <h2 className="text-4xl md:text-5xl font-display font-bold mb-6">
               Security <span className="gradient-text">Practices</span>
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
@@ -230,7 +230,7 @@ const Security: React.FC = () => {
                 <div className="w-16 h-16 brand-gradient-primary rounded-2xl flex items-center justify-center mx-auto mb-4">
                   <Shield className="w-8 h-8 text-white" />
                 </div>
-                <h3 className="text-lg font-orbitron font-semibold mb-2">
+                <h3 className="text-lg font-display font-semibold mb-2">
                   {cert.name}
                 </h3>
                 <p className="text-muted-foreground text-sm">
@@ -252,7 +252,7 @@ const Security: React.FC = () => {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-4xl md:text-5xl font-orbitron font-bold mb-6">
+            <h2 className="text-4xl md:text-5xl font-display font-bold mb-6">
               Security <span className="gradient-text">Practices</span>
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
@@ -270,7 +270,7 @@ const Security: React.FC = () => {
                 viewport={{ once: true }}
                 className="glass p-8 rounded-3xl"
               >
-                <h3 className="text-xl font-orbitron font-semibold mb-6 text-primary">
+                <h3 className="text-xl font-display font-semibold mb-6 text-primary">
                   {practice.title}
                 </h3>
                 <ul className="space-y-3">
@@ -298,7 +298,7 @@ const Security: React.FC = () => {
             className="glass p-12 rounded-3xl text-center"
           >
             <AlertTriangle className="w-16 h-16 text-primary mx-auto mb-6" />
-            <h2 className="text-3xl md:text-4xl font-orbitron font-bold mb-6">
+            <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">
               Security <span className="gradient-text">Concerns</span>?
             </h2>
             <p className="text-xl text-muted-foreground mb-8 leading-relaxed">

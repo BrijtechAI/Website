@@ -23,10 +23,10 @@ function App() {
   return (
     <ThemeProvider>
       <Router basename={getRouterBasename()}>
-        <div className="min-h-screen bg-background text-foreground transition-colors duration-300">
+        <div className="min-h-screen bg-paper text-ink font-body transition-colors duration-300">
           <Seo />
           <Header />
-          <main className="pt-20">
+          <main className="pt-16">
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />

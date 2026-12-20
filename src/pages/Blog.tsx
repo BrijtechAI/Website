@@ -133,7 +133,7 @@ const Blog: React.FC = () => {
             transition={{ duration: 0.8 }}
             className="text-center mb-16"
           >
-            <h1 className="text-4xl md:text-6xl font-orbitron font-bold mb-6">
+            <h1 className="text-4xl md:text-6xl font-display font-bold mb-6">
               Tech <span className="gradient-text">Insights</span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
@@ -209,7 +209,7 @@ const Blog: React.FC = () => {
                       </div>
                     </div>
 
-                    <h2 className="text-xl font-orbitron font-semibold mb-3 group-hover:text-primary transition-colors duration-300">
+                    <h2 className="text-xl font-display font-semibold mb-3 group-hover:text-primary transition-colors duration-300">
                       {post.title}
                     </h2>
 
@@ -266,7 +266,7 @@ const Blog: React.FC = () => {
             viewport={{ once: true }}
             className="glass p-12 rounded-3xl"
           >
-            <h2 className="text-3xl md:text-4xl font-orbitron font-bold mb-6">
+            <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">
               Stay Updated with <span className="gradient-text">Tech Insights</span>
             </h2>
             <p className="text-xl text-muted-foreground mb-8 leading-relaxed">

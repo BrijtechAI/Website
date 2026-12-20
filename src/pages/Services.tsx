@@ -9,7 +9,7 @@ const Services: React.FC = () => {
       id: 'custom-development',
       icon: Code2,
       title: 'Custom Software Development',
-      description: 'Scalable enterprise solutions built with cutting-edge technologies and best practices for maximum performance and reliability.',
+      description: 'Scalable enterprise solutions built with React, Node and Python, built for performance and reliability.',
       features: ['Full-stack Development', 'Microservices Architecture', 'API Integration', 'Performance Optimization'],
       technologies: ['React', 'Node.js', 'Python', 'PostgreSQL'],
       gradient: 'brand-gradient-primary',
@@ -53,7 +53,7 @@ const Services: React.FC = () => {
       id: 'ui-ux',
       icon: Palette,
       title: 'UI/UX Design & Strategy',
-      description: 'Futuristic design thinking and product strategy focused on user-centric experiences that drive engagement and conversion.',
+      description: 'Design thinking and product strategy focused on user-centric experiences that drive engagement and conversion.',
       features: ['User Research', 'Design Systems', 'Prototyping', 'Usability Testing'],
       technologies: ['Figma', 'Adobe XD', 'Framer', 'Principle'],
       gradient: 'brand-gradient-primary',
@@ -88,21 +88,17 @@ const Services: React.FC = () => {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="py-24 bg-gradient-to-br from-background via-muted/20 to-background">
+      <section className="grain relative overflow-hidden border-b border-ink/15 bg-paper py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-center mb-16"
+            className="relative z-10"
           >
-            <h1 className="text-4xl md:text-6xl font-orbitron font-bold mb-6">
-              Our <span className="gradient-text">Services</span>
-            </h1>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              Comprehensive software solutions designed to accelerate your digital transformation 
-              and drive sustainable business growth
-            </p>
+            <p className="font-kicker text-[11px] uppercase tracking-[0.22em] text-ink/55"><span className="text-signal">●</span>&nbsp;&nbsp;Services — AI-first, end to end</p>
+            <h1 className="mt-5 font-display text-[clamp(2.8rem,8vw,6.5rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.04em]">Everything,<br /><span className="font-serif font-normal normal-case italic tracking-normal text-signal">AI-first.</span></h1>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/70">AI agents and automation first, with custom software, web, mobile, cloud and design in-house. Bangalore, India — clients in the US, UK, EU and Australia. USD pricing, reply within 1 business day.</p>
           </motion.div>
         </div>
       </section>
@@ -131,7 +127,7 @@ const Services: React.FC = () => {
                       <Icon className="w-8 h-8 text-white" />
                     </div>
                     
-                    <h3 className="text-2xl font-orbitron font-semibold mb-4">
+                    <h3 className="text-2xl font-display font-semibold mb-4">
                       {service.title}
                     </h3>
                     
@@ -201,9 +197,9 @@ const Services: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="relative z-10"
           >
-            <h2 className="text-4xl md:text-5xl font-orbitron font-bold mb-6">
+            <h2 className="text-4xl md:text-5xl font-display font-bold mb-6">
               Our <span className="gradient-text">Process</span>
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
@@ -223,7 +219,7 @@ const Services: React.FC = () => {
               >
                 <div className="relative mb-6">
                   <div className="w-20 h-20 brand-gradient-primary rounded-full flex items-center justify-center mx-auto mb-4">
-                    <span className="text-2xl font-orbitron font-bold text-white">
+                    <span className="text-2xl font-display font-bold text-white">
                       {step.step}
                     </span>
                   </div>
@@ -231,7 +227,7 @@ const Services: React.FC = () => {
                     <div className="hidden lg:block absolute top-10 left-full w-full h-0.5 brand-gradient-primary transform -translate-y-1/2" />
                   )}
                 </div>
-                <h3 className="text-xl font-orbitron font-semibold mb-4">
+                <h3 className="text-xl font-display font-semibold mb-4">
                   {step.title}
                 </h3>
                 <p className="text-muted-foreground leading-relaxed">
@@ -253,7 +249,7 @@ const Services: React.FC = () => {
             viewport={{ once: true }}
             className="glass p-12 rounded-3xl"
           >
-            <h2 className="text-3xl md:text-4xl font-orbitron font-bold mb-6">
+            <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">
               Ready to Start Your <span className="gradient-text">Project</span>?
             </h2>
             <p className="text-xl text-muted-foreground mb-8 leading-relaxed">

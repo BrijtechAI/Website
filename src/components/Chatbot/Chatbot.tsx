@@ -215,7 +215,7 @@ const Chatbot: React.FC = () => {
       <motion.button
         onClick={() => { setIsOpen(!isOpen); setShowTeaser(false); }}
         aria-label="Open BrijTech chat assistant"
-        className={`fixed bottom-6 right-6 z-50 w-16 h-16 bg-gradient-to-r from-primary to-accent rounded-full shadow-2xl hover:shadow-3xl transition-all duration-300 flex items-center justify-center group ${nudge ? 'animate-chatbot-nudge' : ''}`}
+        className={`fixed bottom-5 right-5 z-50 h-14 w-14 bg-ink md:bottom-6 md:right-6 md:h-16 md:w-16 rounded-full shadow-2xl hover:shadow-3xl transition-all duration-300 flex items-center justify-center group ${nudge ? 'animate-chatbot-nudge' : ''}`}
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
         initial={{ scale: 0 }}
@@ -248,14 +248,14 @@ const Chatbot: React.FC = () => {
         
         {/* Pulse animation */}
         <motion.div
-          className="absolute inset-0 rounded-full bg-gradient-to-r from-primary to-accent opacity-20"
+          className="absolute inset-0 rounded-full bg-signal opacity-20"
           animate={{ scale: [1, 1.2, 1] }}
           transition={{ duration: 2, repeat: Infinity }}
         />
 
         {/* Attention badge */}
         {!isOpen && (
-          <span className="absolute -top-1 -right-1 px-2 py-0.5 text-[10px] rounded-full bg-red-500 text-white shadow-md">New</span>
+          <span className="absolute -top-1 -right-1 px-2 py-0.5 text-[10px] rounded-full bg-signal text-ink text-white shadow-md">New</span>
         )}
       </motion.button>
 
@@ -266,7 +266,7 @@ const Chatbot: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 10 }}
           transition={{ duration: 0.25 }}
-          className="fixed bottom-24 right-6 z-40 max-w-xs bg-white dark:bg-card border border-border/30 shadow-xl rounded-xl p-3"
+          className="fixed bottom-24 right-6 z-40 hidden max-w-xs md:block bg-white dark:bg-card border border-border/30 shadow-xl rounded-xl p-3"
         >
           <p className="text-sm text-foreground">Need help scoping your project? Chat with our assistant to get started.</p>
         </motion.div>
@@ -280,10 +280,10 @@ const Chatbot: React.FC = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.9 }}
             transition={{ duration: 0.3, type: "spring", stiffness: 300 }}
-            className="fixed bottom-24 right-6 z-40 w-96 h-[600px] bg-white dark:bg-card rounded-2xl shadow-2xl border border-border/20 flex flex-col overflow-hidden"
+            className="fixed bottom-24 right-4 z-40 h-[70dvh] w-[calc(100vw-2rem)] max-w-96 md:right-6 md:h-[600px] bg-white dark:bg-card rounded-2xl shadow-2xl border border-border/20 flex flex-col overflow-hidden"
           >
             {/* Header */}
-            <div className="bg-gradient-to-r from-primary to-accent p-4 text-white">
+            <div className="bg-ink p-4 text-paper">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-3">
                   <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">

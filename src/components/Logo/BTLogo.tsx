@@ -158,7 +158,7 @@ const BTLogo: React.FC<BTLogoProps> = ({
 
       {/* Company Name */}
       <motion.span
-        className={`font-orbitron font-bold brand-text-gradient ${textSizes[size]}`}
+        className={`font-display font-bold brand-text-gradient ${textSizes[size]}`}
         whileHover={animated ? { scale: 1.05 } : {}}
         transition={{ duration: 0.2 }}
       >

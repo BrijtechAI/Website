@@ -66,7 +66,7 @@ const PrivacyPolicy: React.FC = () => {
             transition={{ duration: 0.8 }}
             className="text-center"
           >
-            <h1 className="text-4xl md:text-6xl font-orbitron font-bold mb-6">
+            <h1 className="text-4xl md:text-6xl font-display font-bold mb-6">
               Privacy <span className="gradient-text">Policy</span>
             </h1>
             <p className="text-xl text-muted-foreground leading-relaxed mb-8">
@@ -101,7 +101,7 @@ const PrivacyPolicy: React.FC = () => {
                     <div className="w-12 h-12 brand-gradient-primary rounded-2xl flex items-center justify-center mr-4">
                       <Icon className="w-6 h-6 text-white" />
                     </div>
-                    <h2 className="text-2xl font-orbitron font-semibold">
+                    <h2 className="text-2xl font-display font-semibold">
                       {section.title}
                     </h2>
                   </div>
@@ -122,7 +122,7 @@ const PrivacyPolicy: React.FC = () => {
               viewport={{ once: true }}
               className="glass p-8 rounded-3xl"
             >
-              <h2 className="text-2xl font-orbitron font-semibold mb-6">
+              <h2 className="text-2xl font-display font-semibold mb-6">
                 Your Rights and Choices
               </h2>
               <div className="text-muted-foreground leading-relaxed space-y-4">
@@ -146,7 +146,7 @@ const PrivacyPolicy: React.FC = () => {
               viewport={{ once: true }}
               className="glass p-8 rounded-3xl"
             >
-              <h2 className="text-2xl font-orbitron font-semibold mb-6">
+              <h2 className="text-2xl font-display font-semibold mb-6">
                 Cookies and Tracking
               </h2>
               <div className="text-muted-foreground leading-relaxed space-y-4">
@@ -168,7 +168,7 @@ const PrivacyPolicy: React.FC = () => {
               viewport={{ once: true }}
               className="glass p-8 rounded-3xl"
             >
-              <h2 className="text-2xl font-orbitron font-semibold mb-6">
+              <h2 className="text-2xl font-display font-semibold mb-6">
                 Contact Information
               </h2>
               <div className="text-muted-foreground leading-relaxed">

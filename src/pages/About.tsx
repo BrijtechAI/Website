@@ -46,7 +46,7 @@ const About: React.FC = () => {
             transition={{ duration: 0.8 }}
             className="text-center mb-16"
           >
-            <h1 className="text-4xl md:text-6xl font-orbitron font-bold mb-6">
+            <h1 className="text-4xl md:text-6xl font-display font-bold mb-6">
               About <span className="gradient-text">BrijTech</span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
@@ -74,7 +74,7 @@ const About: React.FC = () => {
                     <div className="w-16 h-16 brand-gradient-primary rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
                       <Icon className="w-8 h-8 text-white" />
                     </div>
-                    <h3 className="text-xl font-orbitron font-semibold mb-4">
+                    <h3 className="text-xl font-display font-semibold mb-4">
                       {value.title}
                     </h3>
                     <p className="text-muted-foreground leading-relaxed">
@@ -106,7 +106,7 @@ const About: React.FC = () => {
                     <div className="w-16 h-16 brand-gradient-primary rounded-2xl flex items-center justify-center mx-auto">
                       <Icon className="w-8 h-8 text-white" />
                     </div>
-                    <div className="text-3xl md:text-4xl font-orbitron font-bold gradient-text">
+                    <div className="text-3xl md:text-4xl font-display font-bold gradient-text">
                       {achievement.number}
                     </div>
                     <div className="text-muted-foreground">{achievement.label}</div>
@@ -121,7 +121,7 @@ const About: React.FC = () => {
       {/* How we work */}
       <section id="team" className="py-24 bg-muted/20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-4xl md:text-5xl font-orbitron font-bold mb-6">
+          <h2 className="text-4xl md:text-5xl font-display font-bold mb-6">
             India-Based, <span className="gradient-text">Working Globally</span>
           </h2>
           <p className="text-xl text-muted-foreground leading-relaxed mb-8">
@@ -146,7 +146,7 @@ const About: React.FC = () => {
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-4xl font-orbitron font-bold mb-6">
+              <h2 className="text-4xl font-display font-bold mb-6">
                 Our <span className="gradient-text">Story</span>
               </h2>
               <div className="space-y-6 text-muted-foreground leading-relaxed">
@@ -181,7 +181,7 @@ const About: React.FC = () => {
                   alt="Our Journey"
                   className="w-full h-64 object-cover rounded-2xl mb-6"
                 />
-                <h3 className="text-2xl font-orbitron font-semibold mb-4">
+                <h3 className="text-2xl font-display font-semibold mb-4">
                   Innovation at Our Core
                 </h3>
                 <p className="text-muted-foreground">

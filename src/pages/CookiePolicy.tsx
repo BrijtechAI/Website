@@ -45,7 +45,7 @@ const CookiePolicy: React.FC = () => {
             transition={{ duration: 0.8 }}
             className="text-center"
           >
-            <h1 className="text-4xl md:text-6xl font-orbitron font-bold mb-6">
+            <h1 className="text-4xl md:text-6xl font-display font-bold mb-6">
               Cookie <span className="gradient-text">Policy</span>
             </h1>
             <p className="text-xl text-muted-foreground leading-relaxed mb-8">
@@ -71,7 +71,7 @@ const CookiePolicy: React.FC = () => {
             viewport={{ once: true }}
             className="glass p-8 rounded-3xl mb-12"
           >
-            <h2 className="text-3xl font-orbitron font-semibold mb-6">
+            <h2 className="text-3xl font-display font-semibold mb-6">
               What Are Cookies?
             </h2>
             <div className="text-muted-foreground leading-relaxed space-y-4">
@@ -97,7 +97,7 @@ const CookiePolicy: React.FC = () => {
               viewport={{ once: true }}
               className="text-center mb-12"
             >
-              <h2 className="text-3xl font-orbitron font-semibold mb-4">
+              <h2 className="text-3xl font-display font-semibold mb-4">
                 Types of Cookies We Use
               </h2>
               <p className="text-muted-foreground">
@@ -122,7 +122,7 @@ const CookiePolicy: React.FC = () => {
                         <Icon className="w-6 h-6 text-white" />
                       </div>
                       <div>
-                        <h3 className="text-xl font-orbitron font-semibold">
+                        <h3 className="text-xl font-display font-semibold">
                           {type.title}
                         </h3>
                         <p className="text-sm text-muted-foreground">
@@ -167,7 +167,7 @@ const CookiePolicy: React.FC = () => {
             viewport={{ once: true }}
             className="glass p-8 rounded-3xl mt-12"
           >
-            <h2 className="text-2xl font-orbitron font-semibold mb-6">
+            <h2 className="text-2xl font-display font-semibold mb-6">
               Managing Your Cookie Preferences
             </h2>
             <div className="text-muted-foreground leading-relaxed space-y-4">
@@ -213,7 +213,7 @@ const CookiePolicy: React.FC = () => {
             viewport={{ once: true }}
             className="glass p-8 rounded-3xl mt-8"
           >
-            <h2 className="text-2xl font-orbitron font-semibold mb-6">
+            <h2 className="text-2xl font-display font-semibold mb-6">
               Third-Party Services
             </h2>
             <div className="text-muted-foreground leading-relaxed space-y-4">
@@ -252,7 +252,7 @@ const CookiePolicy: React.FC = () => {
             viewport={{ once: true }}
             className="glass p-8 rounded-3xl mt-8"
           >
-            <h2 className="text-2xl font-orbitron font-semibold mb-6">
+            <h2 className="text-2xl font-display font-semibold mb-6">
               Questions About Cookies?
             </h2>
             <div className="text-muted-foreground leading-relaxed">
