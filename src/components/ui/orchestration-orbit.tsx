@@ -65,7 +65,7 @@ export default function OrchestrationOrbit() {
         <button type="button" onClick={() => setPaused((p) => !p)} aria-pressed={paused}
           aria-label={paused ? 'Resume orbit rotation' : 'Pause orbit rotation'}
           className="absolute left-1/2 top-1/2 z-10 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center gap-1 rounded-full border-2 border-ink bg-ink text-paper shadow-[6px_6px_0_#ff6a13] transition-transform hover:scale-105 md:h-28 md:w-28">
-          <LogoMark className="h-7 w-7" variant="paper" />
+          <LogoMark className="h-7 w-7" variant="paper" animate="idle" />
           <span className="font-kicker text-[9px] uppercase tracking-[0.18em] text-paper/70">{paused ? 'paused' : 'agent core'}</span>
           {paused ? <Play className="h-3.5 w-3.5 text-signal" /> : <Pause className="h-3.5 w-3.5 text-signal" />}
         </button>

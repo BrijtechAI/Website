@@ -241,7 +241,7 @@ const Chatbot: React.FC = () => {
               exit={{ rotate: -90, opacity: 0 }}
               transition={{ duration: 0.2 }}
             >
-              <LogoMark variant="paper" size={30} />
+              <LogoMark variant="paper" size={30} animate="idle" />
             </motion.div>
           )}
         </AnimatePresence>

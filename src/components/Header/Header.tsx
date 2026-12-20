@@ -30,7 +30,7 @@ const Header: React.FC = () => {
       )}
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 md:px-10">
         <Link to="/" className="flex items-center gap-3" aria-label="BrijTech home">
-          <Logo size={30} />
+          <Logo size={30} animate="load" />
           <span className="hidden border-l border-ink/20 pl-3 font-kicker text-[10px] uppercase tracking-[0.18em] text-ink/60 xl:inline">Remote-first · Worldwide</span>
         </Link>
         <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">

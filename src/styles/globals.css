@@ -68,3 +68,31 @@
   .btn-shine:hover::after { transform: translateX(130%) skewX(-12deg); }
   @media (prefers-reduced-motion: reduce) { .btn-shine::after { display: none; } }
 }
+
+/* Aperture B logo animation (transform/opacity only) */
+@layer utilities {
+  .bt-aperture .bt-bowl { transform-box: fill-box; transform-origin: center; will-change: transform; }
+  /* load: blades rotate/open into place */
+  .bt-aperture-load .bt-bowl-top { animation: bt-iris-in 0.9s cubic-bezier(.22,1,.36,1) both; }
+  .bt-aperture-load .bt-bowl-bottom { animation: bt-iris-in-rev 0.9s cubic-bezier(.22,1,.36,1) both; }
+  /* splash: bigger iris sweep */
+  .bt-aperture-splash .bt-bowl-top { animation: bt-iris-splash 1.15s cubic-bezier(.22,1,.36,1) both; }
+  .bt-aperture-splash .bt-bowl-bottom { animation: bt-iris-splash-rev 1.15s cubic-bezier(.22,1,.36,1) both; }
+  /* idle: gentle breathing rotation */
+  .bt-aperture-idle .bt-bowl-top { animation: bt-iris-idle 9s ease-in-out infinite; }
+  .bt-aperture-idle .bt-bowl-bottom { animation: bt-iris-idle-rev 11s ease-in-out infinite; }
+  /* hover: spin/open briefly (parent .bt-logo-hover or mark itself) */
+  .bt-logo-hover:hover .bt-bowl-top, .bt-aperture-hover:hover .bt-bowl-top { animation: bt-iris-spin 0.7s cubic-bezier(.22,1,.36,1); }
+  .bt-logo-hover:hover .bt-bowl-bottom, .bt-aperture-hover:hover .bt-bowl-bottom { animation: bt-iris-spin-rev 0.7s cubic-bezier(.22,1,.36,1); }
+  @keyframes bt-iris-in { from { transform: rotate(-150deg) scale(.55); opacity: 0; } to { transform: rotate(0) scale(1); opacity: 1; } }
+  @keyframes bt-iris-in-rev { from { transform: rotate(150deg) scale(.55); opacity: 0; } to { transform: rotate(0) scale(1); opacity: 1; } }
+  @keyframes bt-iris-splash { 0% { transform: rotate(-260deg) scale(.3); opacity: 0; } 55% { opacity: 1; } 100% { transform: rotate(0) scale(1); opacity: 1; } }
+  @keyframes bt-iris-splash-rev { 0% { transform: rotate(260deg) scale(.3); opacity: 0; } 55% { opacity: 1; } 100% { transform: rotate(0) scale(1); opacity: 1; } }
+  @keyframes bt-iris-idle { 0%,100% { transform: rotate(0) scale(1); } 50% { transform: rotate(38deg) scale(1.05); } }
+  @keyframes bt-iris-idle-rev { 0%,100% { transform: rotate(0) scale(1); } 50% { transform: rotate(-32deg) scale(1.04); } }
+  @keyframes bt-iris-spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+  @keyframes bt-iris-spin-rev { from { transform: rotate(0); } to { transform: rotate(-360deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    .bt-aperture .bt-bowl { animation: none !important; }
+  }
+}

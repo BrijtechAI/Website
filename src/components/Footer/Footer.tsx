@@ -34,7 +34,7 @@ const Footer: React.FC = () => {
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 pt-16 md:px-10 md:pt-24">
         <div className="grid gap-12 border-b border-paper/15 pb-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <Logo variant="paper" size={38} />
+            <Logo variant="paper" size={38} animate="hover" />
             <p className="mt-6 font-kicker text-[11px] uppercase tracking-[0.2em] text-signal">AI-first development studio</p>
             <p className="mt-5 max-w-md font-display text-3xl font-bold leading-[1.05] tracking-tight">
               One team.<br /><span className="font-serif font-normal italic text-signal">Working worldwide.</span>
@@ -78,11 +78,11 @@ const Footer: React.FC = () => {
             viewport={{ once: true, amount: 0.15 }}
             transition={{ type: 'spring', stiffness: 160, damping: 16 }}
             className="shrink-0">
-            <LogoMark variant="paper" size="clamp(2.6rem,10vw,10rem)" />
+            <LogoMark variant="paper" size="clamp(2.6rem,10vw,10rem)" animate="idle" />
           </motion.span>
           <span className="flex overflow-hidden">
-            {'BRIJTECH'.split('').map((ch, i) => (
-              <motion.span key={i} className="inline-block"
+            {'brijtech'.split('').map((ch, i) => (
+              <motion.span key={i} className={`inline-block ${ch === 'i' ? 'text-signal' : ''}`}
                 initial={reduce ? false : { y: '70%', opacity: 0 }}
                 whileInView={{ y: 0, opacity: 1 }}
                 viewport={{ once: true, amount: 0.15 }}
