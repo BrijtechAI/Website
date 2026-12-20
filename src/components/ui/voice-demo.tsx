@@ -3,10 +3,10 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Mic, RotateCcw, Sparkles } from 'lucide-react';
 
 /* "Talk to the agent" demo: dictation grains mound up as words stream in.
-   Uses Web Speech API when available, else a simulated phrase. Demo only —
+   Uses Web Speech API when available, else a simulated phrase. Demo only, 
    no audio is stored or sent anywhere. Original adaptation. */
 const SAMPLE = 'Follow up with yesterday’s leads and book calls for the hot ones';
-const REPLY = 'On it — 14 leads checked, 3 hot. Drafts ready for your approval, calls proposed in their timezone.';
+const REPLY = 'On it, 14 leads checked, 3 hot. Drafts ready for your approval, calls proposed in their timezone.';
 
 type SR = { start: () => void; stop: () => void; onresult: ((e: any) => void) | null; onend: (() => void) | null; onerror: (() => void) | null; interimResults: boolean; lang: string };
 
@@ -93,7 +93,7 @@ export default function VoiceDemo() {
   return (
     <div className="border border-ink bg-ink text-paper shadow-[12px_12px_0_#ff6a13]">
       <div className="flex items-center justify-between border-b border-paper/15 px-6 py-3.5 font-kicker text-[11px] uppercase tracking-[0.16em] text-paper/60">
-        <span>Talk to the agent — demo</span>
+        <span>Talk to the agent, demo</span>
         <span className="text-signal">{phase === 'listening' ? (live ? '● listening' : '● dictating') : phase === 'done' ? '✓ understood' : 'ready'}</span>
       </div>
       <canvas ref={canvasRef} className="h-40 w-full md:h-48" aria-hidden />
@@ -117,7 +117,7 @@ export default function VoiceDemo() {
           {hasSR && phase === 'idle' && (
             <button type="button" onClick={simulate} className="border border-paper/40 px-5 py-3.5 font-kicker text-[12px] uppercase tracking-[0.12em] text-paper/80 hover:border-signal hover:text-signal">Use sample phrase</button>
           )}
-          <span className="font-kicker text-[10px] uppercase tracking-[0.14em] text-paper/45">Demo — no audio stored or sent</span>
+          <span className="font-kicker text-[10px] uppercase tracking-[0.14em] text-paper/45">Demo, no audio stored or sent</span>
         </div>
       </div>
     </div>

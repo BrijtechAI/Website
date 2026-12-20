@@ -18,7 +18,7 @@ function PostRow({ post, i }: { post: BlogPost; i: number }) {
       animate={{ opacity: 1, y: 0 }}
       exit={reduce ? undefined : { opacity: 0, y: -12 }}
       transition={{ duration: 0.4, delay: reduce ? 0 : i * 0.05, ease: EASE }}>
-      <Link to={`/blog/${post.slug}`} data-cursor="Read"
+      <Link to={`/blog/${post.slug}`}
         className="group grid gap-3 border-b border-ink/20 py-7 transition-colors hover:bg-ink hover:text-paper md:grid-cols-12 md:items-baseline md:px-4">
         <span className="font-kicker text-sm text-signal md:col-span-1">0{i + 1}</span>
         <span className="md:col-span-6">
@@ -63,16 +63,16 @@ const Blog: React.FC = () => {
   return (
     <>
       <PageHero
-        kicker="Blog — notes from the studio"
+        kicker="Blog, notes from the studio"
         title="Tech"
         serif="insights."
-        body="Practical notes on AI agents, automation, cloud, frontend, backend and security — written for people who ship, not for search engines. No invented statistics, no recycled listicles."
+        body="Practical notes on AI agents, automation, cloud, frontend, backend and security, written for people who ship, not for search engines. No invented statistics, no recycled listicles."
       />
 
       <section className="bg-paper px-5 py-14 md:px-10 md:py-20">
         <div className="mx-auto max-w-[1440px]">
           <Kicker n="01">Featured</Kicker>
-          <Link to={`/blog/${featured.slug}`} data-cursor="Read"
+          <Link to={`/blog/${featured.slug}`}
             className="grain grain-dark group relative mt-6 block overflow-hidden border border-ink bg-ink px-6 py-10 text-paper md:px-12 md:py-16">
             <div className="relative z-10 grid gap-8 lg:grid-cols-12">
               <div className="lg:col-span-8">
@@ -103,7 +103,7 @@ const Blog: React.FC = () => {
             </AnimatePresence>
             {shown.length === 0 && (
               <p className="border-b border-ink/20 py-10 text-ink/65">
-                Nothing in this category yet — the featured article above is the place to start.
+                Nothing in this category yet, the featured article above is the place to start.
               </p>
             )}
           </motion.div>

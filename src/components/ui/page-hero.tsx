@@ -55,12 +55,12 @@ export function CtaBand({ title = 'Automate', serif = 'the busywork.' }: { title
   return (
     <section className="grain grain-dark relative overflow-hidden bg-ink px-5 py-20 text-paper md:px-10 md:py-28">
       <div className="relative z-10 mx-auto max-w-[1440px]">
-        <Kicker n="●" dark>Next step — 30 minutes, no pitch deck</Kicker>
+        <Kicker n="●" dark>Next step, 30 minutes, no pitch deck</Kicker>
         <h2 className="mt-5 font-display text-[clamp(2.6rem,7.5vw,6rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.04em]">
           {title} <span className="font-serif font-normal normal-case italic tracking-normal text-signal">{serif}</span>
         </h2>
         <div className="mt-9 flex flex-wrap items-center gap-4">
-          <Link to="/contact" data-cursor="Start" className="btn-shine group inline-flex items-center gap-2 bg-signal px-8 py-4 font-kicker text-[13px] font-medium uppercase tracking-[0.12em] text-ink">
+          <Link to="/contact" className="btn-shine group inline-flex items-center gap-2 bg-signal px-8 py-4 font-kicker text-[13px] font-medium uppercase tracking-[0.12em] text-ink">
             Book a free consultation <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
           <a href="mailto:support@brijtech.in" className="font-kicker text-[13px] uppercase tracking-[0.12em] text-paper/80 underline decoration-signal underline-offset-8 hover:text-signal">support@brijtech.in</a>

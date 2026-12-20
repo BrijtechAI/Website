@@ -8,27 +8,27 @@ import { Link } from 'react-router-dom';
  *  full keyboard support (arrows/Home/End, roving tabindex). */
 const CASES = [
   {
-    id: 'leads', label: 'Lead follow-up', headline: 'Every lead answered in minutes.',
-    body: 'The agent qualifies, enriches and replies while the lead is still warm — then books the meeting and writes it all back to your CRM.',
-    lines: [['task', 'New lead — pricing page, 40-person company'], ['tool', 'crm.lookup → enriched, owner assigned'], ['agent', 'Reply drafted with 2 slots — awaiting approval'], ['done', 'Sent · meeting booked · follow-up armed']],
+    id: 'leads', label: 'Lead follow up', headline: 'Every lead answered in minutes.',
+    body: 'The agent qualifies, enriches and replies while the lead is still warm, then books the meeting and writes it all back to your CRM.',
+    lines: [['task', 'New lead, pricing page, 40-person company'], ['tool', 'crm.lookup → enriched, owner assigned'], ['agent', 'Reply drafted with 2 slots, awaiting approval'], ['done', 'Sent, meeting booked, follow up armed']],
     meta: 'Trigger: form / chat / WhatsApp · Approval: human, one tap',
   },
   {
     id: 'support', label: 'Support copilot', headline: 'Answers from your own docs.',
     body: 'Grounded in your help centre and past tickets. Drafts the reply, cites the source, and escalates anything it is unsure about.',
-    lines: [['task', 'Ticket #4821 — “export is empty”'], ['tool', 'kb.search → 3 matching articles'], ['agent', 'Draft with citations — confidence high'], ['done', 'Approved · sent · ticket tagged']],
+    lines: [['task', 'Ticket #4821, “export is empty”'], ['tool', 'kb.search → 3 matching articles'], ['agent', 'Draft with citations, confidence high'], ['done', 'Approved, sent, ticket tagged']],
     meta: 'Trigger: helpdesk · Approval: human until trust is earned',
   },
   {
     id: 'docs', label: 'Documents', headline: 'Invoices in, data out.',
-    body: 'PDFs, scans and email attachments read, validated against your rules, and posted to accounting — exceptions routed to a human.',
-    lines: [['task', 'Invoice PDF received by email'], ['tool', 'extract → vendor, total, due date'], ['tool', 'validate → PO match, tax checks pass'], ['done', 'Posted to accounting · audit log saved']],
+    body: 'PDFs, scans and email attachments read, validated against your rules, and posted to accounting, exceptions routed to a human.',
+    lines: [['task', 'Invoice PDF received by email'], ['tool', 'extract → vendor, total, due date'], ['tool', 'validate → PO match, tax checks pass'], ['done', 'Posted to accounting, audit log saved']],
     meta: 'Trigger: inbox / upload · Approval: exceptions only',
   },
   {
     id: 'ops', label: 'Operations', headline: 'The daily chasing, handled.',
-    body: 'Stock checks, status updates, report assembly, reminder loops — the recurring glue work between your tools, run on schedule.',
-    lines: [['task', '07:00 — daily ops run'], ['tool', 'inventory.check → 2 SKUs below threshold'], ['agent', 'PO drafted · supplier emailed for quote'], ['done', 'Report posted to team channel']],
+    body: 'Stock checks, status updates, report assembly, reminder loops, the recurring glue work between your tools, run on schedule.',
+    lines: [['task', '07:00, daily ops run'], ['tool', 'inventory.check → 2 SKUs below threshold'], ['agent', 'PO drafted, supplier emailed for quote'], ['done', 'Report posted to team channel']],
     meta: 'Trigger: schedule / webhook · Approval: configurable',
   },
 ] as const;
@@ -85,7 +85,7 @@ export default function UseCaseTabs() {
               </h3>
               <p className="mt-5 max-w-md leading-relaxed text-ink/72">{c.body}</p>
               <p className="mt-6 font-kicker text-[11px] uppercase tracking-[0.14em] text-ink/55">{c.meta}</p>
-              <Link to="/contact" data-cursor="Start"
+              <Link to="/contact"
                 className="group mt-8 inline-flex items-center gap-2 bg-signal px-6 py-3.5 font-kicker text-[12px] font-medium uppercase tracking-[0.12em] text-ink transition-transform hover:-translate-y-0.5">
                 Build this one <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>

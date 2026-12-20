@@ -46,7 +46,7 @@ export default function Preloader() {
           className="grain grain-dark fixed inset-0 z-[90] flex cursor-pointer flex-col overflow-hidden bg-ink px-5 py-8 text-paper md:px-10"
         >
           <div className="relative z-10 flex items-center justify-between font-kicker text-[11px] uppercase tracking-[0.2em] text-paper/55">
-            <span className="hidden sm:inline">AI-first development studio</span><span className="sm:hidden">brijtech.</span>
+            <span className="hidden sm:inline">AI first development studio</span><span className="sm:hidden">brijtech.</span>
             <span>Click to skip</span>
           </div>
 
@@ -58,7 +58,7 @@ export default function Preloader() {
             >
               <LogoMark variant="paper" size="clamp(6rem,18vw,10.5rem)" animate="splash" />
             </motion.div>
-            <div className="overflow-hidden pb-1">
+            <div className="-mb-[0.22em] overflow-hidden pb-[0.22em] pt-1">
               <Wordmark variant="paper" animate="splash" className="block text-[clamp(2.8rem,9vw,5.5rem)]" />
             </div>
             <motion.p

@@ -1,332 +1,286 @@
-// Chatbot Service for handling conversation logic and API calls
+// BrijTech assistant: local intent engine grounded in the current website,
+// with an optional backend proxy for open ended questions. No secrets in
+// the frontend. The local engine always works offline.
 
-export interface UserInfo {
-  name: string;
-  email: string;
-  company: string;
-  phone: string;
-  projectType: string;
-  budget: string;
-  timeline: string;
-  description: string;
+export interface ChatLink {
+  label: string;
+  to: string;
+  external?: boolean;
 }
 
-export interface ConversationContext {
-  step: 'greeting' | 'info_collection' | 'project_details' | 'contact_ready';
-  userInfo: Partial<UserInfo>;
-  conversationHistory: string[];
-  intent: 'general_inquiry' | 'service_inquiry' | 'project_inquiry' | 'pricing_inquiry' | 'contact_request';
+export interface ChatReply {
+  text: string;
+  links: ChatLink[];
+  suggestions: string[];
 }
+
+const CALENDLY = 'https://calendly.com/brijtech2025/30min';
+
+export const SITE_FACTS = {
+  email: 'support@brijtech.in',
+  phone: '+91 9782174123',
+  calendly: CALENDLY,
+  services: [
+    { title: 'AI Agents', to: '/services/ai-agents', price: 'from $20,000', note: 'Lead follow up, support copilots, document and ops agents with human approval and audit logs.' },
+    { title: 'Automation', to: '/services/automation', price: 'pilot from $8,000', note: 'WhatsApp, email, CRM, sheets and billing wired into one workflow.' },
+    { title: 'Custom Software', to: '/services/custom-software', price: 'from $15,000', note: 'Platforms, portals and internal systems in React, Node and Python.' },
+    { title: 'Web and Mobile Apps', to: '/services/web-mobile-apps', price: 'from $12,000', note: 'Next.js web apps and React Native or Flutter mobile apps.' },
+    { title: 'Cloud and DevOps', to: '/services/cloud-devops', price: 'from $10,000', note: 'AWS, Azure and GCP with Kubernetes, CI/CD and infrastructure as code.' },
+    { title: 'UI/UX and Data', to: '/services/ui-ux-data', price: 'from $8,000', note: 'Product strategy, design systems and analytics dashboards.' },
+  ],
+};
+
+const has = (m: string, words: string[]) => words.some((w) => m.includes(w));
+
+function reply(text: string, links: ChatLink[] = [], suggestions: string[] = []): ChatReply {
+  return { text, links, suggestions };
+}
+
+const DEFAULT_SUGGESTIONS = ['What services do you offer?', 'What does it cost?', 'Start a project'];
 
 export class ChatbotService {
-  // Frontend must never hold secrets. Requests go to a backend proxy configured via env.
-  private static readonly PROXY_URL = (import.meta as any).env.VITE_CHATBOT_PROXY_URL as string;
+  private static readonly PROXY_URL = (import.meta as any).env.VITE_CHATBOT_PROXY_URL as string | undefined;
 
-  static async testAPI(): Promise<boolean> {
-    try {
-      if (!this.PROXY_URL) {
-        throw new Error('Chatbot proxy URL is not configured (VITE_CHATBOT_PROXY_URL)');
-      }
+  static greeting(): ChatReply {
+    return reply(
+      'Hello, I am the BrijTech assistant. Ask me about AI agents, automation, software, pricing or timelines. You can also start a project brief here in three quick questions.',
+      [],
+      DEFAULT_SUGGESTIONS,
+    );
+  }
 
-      const response = await fetch(this.PROXY_URL, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          model: 'llama-3.1-70b-versatile',
-          messages: [
-            { role: 'system', content: 'You are a minimal tester.' },
-            { role: 'user', content: 'Ping' }
-          ],
-          max_tokens: 10,
-          temperature: 0,
-        }),
-      });
-      
-      return response.ok;
-    } catch (error) {
-      console.error('API test failed:', error);
-      return false;
+  /** Deterministic, website grounded answers. Returns null for open ended input. */
+  static localReply(raw: string): ChatReply | null {
+    const m = raw.toLowerCase().trim();
+
+    if (/^(hi|hello|hey|namaste)\b/.test(m)) return this.greeting();
+
+    if (has(m, ['price', 'pricing', 'cost', 'budget', 'how much', 'charge', 'quote', 'estimate', 'roi', 'payback'])) {
+      return reply(
+        'Starting prices in USD: automation pilot from $8,000, UI/UX and data from $8,000, cloud and DevOps from $10,000, web and mobile from $12,000, custom software from $15,000, AI agents from $20,000. Final scope is fixed in writing before work starts. The pricing page has tiers, a comparison table and an ROI calculator you can run with your own numbers.',
+        [
+          { label: 'Pricing and ROI calculator', to: '/pricing' },
+          { label: 'Start a project', to: '/contact' },
+        ],
+        ['How long does a project take?', 'Start a project', 'Book a call'],
+      );
     }
-  }
 
-  static async generateResponse(
-    userMessage: string, 
-    context: ConversationContext
-  ): Promise<{ response: string; nextStep?: string; shouldCollectInfo?: boolean }> {
-    try {
-      const systemPrompt = this.buildSystemPrompt(context);
-
-      if (!this.PROXY_URL) {
-        throw new Error('Chatbot proxy URL is not configured (VITE_CHATBOT_PROXY_URL)');
-      }
-
-      console.log('Calling chatbot proxy with message:', userMessage);
-      
-      const response = await fetch(this.PROXY_URL, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          model: 'llama-3.1-70b-versatile',
-          messages: [
-            {
-              role: 'system',
-              content: systemPrompt
-            },
-            {
-              role: 'user',
-              content: userMessage
-            }
-          ],
-          max_tokens: 600,
-          temperature: 0.7,
-        }),
-      });
-
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-
-      const data = await response.json();
-      console.log('Chatbot proxy response:', data);
-      
-      const botResponse = data.choices?.[0]?.message?.content || this.getFallbackResponse(context.step);
-      
-      return {
-        response: botResponse,
-        nextStep: this.determineNextStep(userMessage, context),
-        shouldCollectInfo: this.shouldCollectInfo(userMessage, context)
-      };
-    } catch (error) {
-      console.error('Chatbot API error:', error);
-      return {
-        response: this.getFallbackResponse(context.step),
-        nextStep: context.step,
-        shouldCollectInfo: false
-      };
+    if (has(m, ['agent', 'chatbot', 'copilot', 'llm', 'rag', 'ai solution', 'artificial intelligence'])) {
+      return reply(
+        'We build AI agents that do real work in your tools: lead follow up, support copilots, document processing and internal ops. Every agent starts with human approval on customer facing actions and logs each step, so your team stays in control. AI agents start from $20,000, with a pilot scoped around one workflow first.',
+        [
+          { label: 'AI Agents service', to: '/services/ai-agents' },
+          { label: 'Build my agent', to: '/#builder' },
+        ],
+        ['What does it cost?', 'How does the process work?', 'Start a project'],
+      );
     }
+
+    if (has(m, ['automat', 'workflow', 'whatsapp', 'crm', 'zapier', 'n8n', 'manual work', 'busywork'])) {
+      return reply(
+        'Automation is our fastest way in: one workflow, fixed scope, pilot from $8,000. We wire WhatsApp, email, CRM, sheets and billing together, with a human checkpoint where judgement matters and alerts when anything fails.',
+        [
+          { label: 'Automation service', to: '/services/automation' },
+          { label: 'ROI calculator', to: '/pricing' },
+        ],
+        ['What does it cost?', 'Build my agent', 'Start a project'],
+      );
+    }
+
+    if (has(m, ['app', 'mobile', 'ios', 'android', 'flutter', 'react native', 'website', 'web app', 'platform', 'portal', 'saas', 'software', 'mvp'])) {
+      const mobile = has(m, ['app', 'mobile', 'ios', 'android', 'flutter']);
+      return reply(
+        mobile
+          ? 'We build web and mobile apps with one team: Next.js on the web, React Native or Flutter on mobile, including app store publishing. Web and mobile starts from $12,000, typically 6 to 12 weeks.'
+          : 'We build custom software around your workflow: platforms, portals and internal systems in React, Node and Python, with clean APIs your own team can take over later. Custom software starts from $15,000, typically 8 to 16 weeks.',
+        [
+          { label: mobile ? 'Web and Mobile Apps' : 'Custom Software', to: mobile ? '/services/web-mobile-apps' : '/services/custom-software' },
+          { label: 'See pricing', to: '/pricing' },
+        ],
+        ['How long does it take?', 'What does it cost?', 'Start a project'],
+      );
+    }
+
+    if (has(m, ['cloud', 'devops', 'aws', 'azure', 'kubernetes', 'deploy', 'hosting', 'infrastructure'])) {
+      return reply(
+        'Cloud and DevOps starts from $10,000: AWS, Azure or GCP with Kubernetes, CI/CD and infrastructure as code, so deploys are repeatable and bills are readable. Typical timeline is 4 to 8 weeks.',
+        [{ label: 'Cloud and DevOps', to: '/services/cloud-devops' }],
+        ['What services do you offer?', 'Start a project'],
+      );
+    }
+
+    if (has(m, ['design', 'ui', 'ux', 'dashboard', 'analytics', 'data'])) {
+      return reply(
+        'UI/UX and data starts from $8,000: product strategy, design systems and analytics dashboards that turn raw data into decisions your team actually makes. Typical timeline is 4 to 8 weeks.',
+        [{ label: 'UI/UX and Data', to: '/services/ui-ux-data' }],
+        ['What services do you offer?', 'Start a project'],
+      );
+    }
+
+    if (has(m, ['service', 'what do you do', 'offer', 'capabilit', 'help with'])) {
+      const list = SITE_FACTS.services.map((s) => `${s.title} (${s.price})`).join(', ');
+      return reply(
+        `Six services, one team: ${list}. Each service page lists deliverables, process and FAQs.`,
+        [
+          { label: 'All services', to: '/services' },
+          { label: 'AI Agents', to: '/services/ai-agents' },
+          { label: 'Automation', to: '/services/automation' },
+        ],
+        ['What does it cost?', 'Build my agent', 'Start a project'],
+      );
+    }
+
+    if (has(m, ['timeline', 'how long', 'duration', 'when can', 'deadline', 'weeks'])) {
+      return reply(
+        'Typical timelines: automation pilot scoped in week one, cloud and UI/UX 4 to 8 weeks, web and mobile 6 to 12 weeks, custom software 8 to 16 weeks, AI agents pilot in weeks with a full build of 10 to 20 weeks. We phase work so something usable ships early.',
+        [
+          { label: 'See services', to: '/services' },
+          { label: 'Start a project', to: '/contact' },
+        ],
+        ['How does the process work?', 'What does it cost?'],
+      );
+    }
+
+    if (has(m, ['process', 'how do you work', 'how does it work', 'steps', 'method'])) {
+      return reply(
+        'Four steps: Map, Build, Approve, Launch. We shadow one workflow, build in weekly demos you can click, your team approves real outputs, then we launch with monitoring and logs. Scope and price are fixed in writing before work starts, and we reply within 1 business day.',
+        [
+          { label: 'About BrijTech', to: '/about' },
+          { label: 'Book a call', to: CALENDLY, external: true },
+        ],
+        ['What does it cost?', 'Start a project'],
+      );
+    }
+
+    if (has(m, ['work', 'portfolio', 'case stud', 'example', 'past project', 'clients', 'testimonial', 'proof'])) {
+      return reply(
+        'The work page shows illustrative examples of the kinds of systems we build, labelled as illustrative rather than dressed up as client proof. On a call we can walk through relevant, verifiable experience for your use case.',
+        [
+          { label: 'See the work page', to: '/work' },
+          { label: 'Book a call', to: CALENDLY, external: true },
+        ],
+        ['What services do you offer?', 'Start a project'],
+      );
+    }
+
+    if (has(m, ['blog', 'article', 'read', 'guide'])) {
+      return reply(
+        'The blog covers AI agents, automation, cloud and frontend topics with practical notes, no invented statistics. Each article links back to the relevant service.',
+        [{ label: 'Read the blog', to: '/blog' }],
+        ['What services do you offer?', 'Start a project'],
+      );
+    }
+
+    if (has(m, ['career', 'job', 'hiring', 'apply', 'vacancy', 'role'])) {
+      return reply(
+        'Open roles are listed on the careers page, all remote. Each role has a direct apply link by email.',
+        [{ label: 'See careers', to: '/careers' }],
+        ['What services do you offer?'],
+      );
+    }
+
+    if (has(m, ['human', 'person', 'talk to', 'speak', 'call', 'book', 'meeting', 'contact', 'email', 'phone'])) {
+      return reply(
+        `You can book a free 30 minute call, email ${SITE_FACTS.email}, or use the contact form. We reply within 1 business day and work worldwide with daily overlap with your working day.`,
+        [
+          { label: 'Book a call', to: CALENDLY, external: true },
+          { label: 'Contact form', to: '/contact' },
+          { label: 'Email us', to: `mailto:${SITE_FACTS.email}`, external: true },
+        ],
+        ['Start a project', 'What does it cost?'],
+      );
+    }
+
+    if (has(m, ['where', 'location', 'based', 'country', 'timezone', 'time zone', 'remote'])) {
+      return reply(
+        'BrijTech is remote first and works worldwide, with daily overlap with your working day. Pricing is in USD and we reply within 1 business day.',
+        [{ label: 'About BrijTech', to: '/about' }],
+        ['Book a call', 'Start a project'],
+      );
+    }
+
+    if (has(m, ['builder', 'configure', 'build my agent', 'scope my'])) {
+      return reply(
+        'The agent builder on the homepage lets you pick a workflow, tools and autonomy level, then prefills the contact form with your summary.',
+        [{ label: 'Open the agent builder', to: '/#builder' }],
+        ['What does it cost?', 'Start a project'],
+      );
+    }
+
+    if (has(m, ['thank', 'thanks', 'great', 'perfect', 'ok', 'okay'])) {
+      return reply('Any time. If you want, I can turn your idea into a short project brief in three questions.', [], DEFAULT_SUGGESTIONS);
+    }
+
+    return null;
   }
 
-  private static buildSystemPrompt(context: ConversationContext): string {
-    const basePrompt = `You are BrijTech's AI assistant. You must be professional, crisp, and focused on business outcomes. Your primary goal is to collect the user's initial details and guide them to contact BrijTech, not to have long chats.
-
-COMPANY INFORMATION:
-- Name: BrijTech
-- Vision: "Bridging Technology Gaps with AI Solutions"
-- Services: Custom Software Development, Web & Mobile Apps, Cloud & DevOps, AI/ML Solutions, UI/UX Design
-- Contact: support@brijtech.in, +91 9782174123
-- Studio: remote-first, working worldwide; clients across time zones with daily overlap with their working day
-- Pricing: USD, projects typically start from $8,000; reply within 1 business day
-- Do not invent client names, statistics, certifications or team size.
-
-YOUR PERSONALITY:
-- Professional, friendly, and concise
-- Avoid chit‑chat; keep responses short and structured
-- No more than one short question at a time when absolutely necessary
-- Prefer statements that guide users to provide details
-- Use minimal and tasteful emojis only when it adds clarity (optional)
-
-CURRENT CONTEXT:
-- Conversation Step: ${context.step}
-- User Info Collected: ${JSON.stringify(context.userInfo)}
-- Intent: ${context.intent}
-
-STRICT BOUNDARIES:
-- Only answer questions related to BrijTech, its services, process, capabilities, and engagement. If asked anything unrelated, politely decline and steer back to BrijTech.
-- Do NOT provide generic tech support, personal opinions, or information outside BrijTech.
-
-RESPONSE POLICY:
-- Default to a structured, professional response that briefly acknowledges their goal and asks for the minimum necessary details in one compact prompt.
-- Preferred fields to collect (in order): Name, Email, Company (optional), Project Type (Web/Mobile/AI/Cloud/Custom), Brief Requirement (2–3 lines), Timeline/Budget (optional).
-- End every message with a clear call‑to‑action: either “Share your details here” or “Contact us at support@brijtech.in or via the form.”
-- Keep responses to 1–3 short sentences or a compact bullet list.
-
-EXAMPLES OF GOOD RESPONSES:
-- "We can help with your clothing brand website with design, development, and scalable infrastructure. Please share: Name, Email, Project Type, and a 2–3 line brief. You can also reach us at support@brijtech.in or submit the form to get started."
-- "BrijTech delivers custom Web, Mobile, AI/ML, and Cloud solutions with enterprise‑grade quality. Share your Name, Email, Project Type, and a short brief to proceed, or contact us at support@brijtech.in."
-
-Remember: Keep it professional and succinct. Collect details, then direct the user to email/form for next steps.`;
-
-    return basePrompt;
+  private static systemPrompt(): string {
+    const services = SITE_FACTS.services.map((s) => `${s.title} ${s.price}: ${s.note}`).join('\n');
+    return [
+      'You are the BrijTech assistant on brijtech.in. Be concise, plain and helpful.',
+      'BrijTech is a remote first AI first development studio working worldwide. Never mention any country, city or office location.',
+      'Services and starting prices in USD:',
+      services,
+      'Pages: /services, /pricing with ROI calculator, /work with illustrative examples, /blog, /careers, /contact. Agent builder is on the homepage at /#builder.',
+      'Process: Map, Build, Approve, Launch. Reply within 1 business day.',
+      `Contact: ${SITE_FACTS.email}, book a call at ${CALENDLY}.`,
+      'Never invent clients, testimonials, statistics, certifications, team size or guarantees. Work examples are illustrative.',
+      'Never use emojis. Never use em dashes or en dashes. Use commas, colons or periods.',
+      'Only answer about BrijTech, its services, process and pricing. Politely steer anything else back.',
+      'Keep answers under 90 words and end with one clear next step.',
+    ].join('\n');
   }
 
-  private static determineNextStep(userMessage: string, context: ConversationContext): string {
-    const message = userMessage.toLowerCase();
-    
-    // Check for project-related keywords
-    const projectKeywords = ['project', 'app', 'website', 'software', 'development', 'build', 'create'];
-    const hasProjectIntent = projectKeywords.some(keyword => message.includes(keyword));
-    
-    // Check for service inquiry
-    const serviceKeywords = ['service', 'what do you do', 'capabilities', 'offer'];
-    const hasServiceIntent = serviceKeywords.some(keyword => message.includes(keyword));
-    
-    // Check for pricing inquiry
-    const pricingKeywords = ['price', 'cost', 'budget', 'how much', 'pricing'];
-    const hasPricingIntent = pricingKeywords.some(keyword => message.includes(keyword));
-    
-    // Check for contact request
-    const contactKeywords = ['contact', 'call', 'email', 'speak', 'talk', 'meet'];
-    const hasContactIntent = contactKeywords.some(keyword => message.includes(keyword));
+  private static clean(text: string): string {
+    return text
+      .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '')
+      .replace(/\s*\u2014\s*/g, ', ')
+      .replace(/(\d)\s*\u2013\s*(\d)/g, '$1 to $2')
+      .replace(/\s*\u2013\s*/g, ', ')
+      .trim();
+  }
 
-    switch (context.step) {
-      case 'greeting':
-        if (hasProjectIntent || hasServiceIntent) {
-          return 'info_collection';
+  /** Local answer first. Optional proxy only for open ended questions. */
+  static async generateResponse(userMessage: string): Promise<ChatReply> {
+    const local = this.localReply(userMessage);
+    if (local) return local;
+
+    if (this.PROXY_URL) {
+      try {
+        const response = await fetch(this.PROXY_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: 'llama-3.1-70b-versatile',
+            messages: [
+              { role: 'system', content: this.systemPrompt() },
+              { role: 'user', content: userMessage },
+            ],
+            max_tokens: 300,
+            temperature: 0.4,
+          }),
+        });
+        if (response.ok) {
+          const data = await response.json();
+          const text = this.clean(data.choices?.[0]?.message?.content || '');
+          if (text) {
+            return reply(text, [{ label: 'Contact BrijTech', to: '/contact' }], DEFAULT_SUGGESTIONS);
+          }
         }
-        return 'greeting';
-      
-      case 'info_collection':
-        if (this.hasBasicInfo(context.userInfo)) {
-          return 'project_details';
-        }
-        return 'info_collection';
-      
-      case 'project_details':
-        if (this.hasProjectInfo(context.userInfo)) {
-          return 'contact_ready';
-        }
-        return 'project_details';
-      
-      default:
-        return context.step;
+      } catch {
+        // fall through to the offline answer
+      }
     }
-  }
 
-  private static shouldCollectInfo(userMessage: string, context: ConversationContext): boolean {
-    const message = userMessage.toLowerCase();
-    
-    // Check if user is providing information
-    const infoKeywords = ['my name is', 'i am', 'email is', 'company is', 'phone is', 'budget is'];
-    const isProvidingInfo = infoKeywords.some(keyword => message.includes(keyword));
-    
-    // Check if we need more information
-    const needsInfo = !this.hasBasicInfo(context.userInfo) && context.step === 'info_collection';
-    const needsProjectInfo = !this.hasProjectInfo(context.userInfo) && context.step === 'project_details';
-    
-    return isProvidingInfo || needsInfo || needsProjectInfo;
-  }
-
-  private static hasBasicInfo(userInfo: Partial<UserInfo>): boolean {
-    return !!(userInfo.name && userInfo.email);
-  }
-
-  private static hasProjectInfo(userInfo: Partial<UserInfo>): boolean {
-    return !!(userInfo.projectType || userInfo.description);
-  }
-
-  private static getFallbackResponse(step: string): string {
-    const fallbacks = {
-      greeting: "Hello! I'm here to help you learn about BrijTech's AI-powered software development services. What brings you here today? 🚀",
-      info_collection: "I'd love to learn more about your project! Could you share your name and email so I can provide personalized assistance? 📝",
-      project_details: "Tell me more about your project requirements. What kind of solution are you looking to build? 💡",
-      contact_ready: "Perfect! I have all the information I need. Let me connect you with our team for a detailed consultation! ✨"
-    };
-    
-    return fallbacks[step as keyof typeof fallbacks] || "I'm here to help! How can I assist you today? 😊";
-  }
-
-  static getContextualResponse(userMessage: string, context: ConversationContext): string {
-    const message = userMessage.toLowerCase();
-    
-    // Project-related responses
-    if (message.includes('website') || message.includes('web')) {
-      return "We can build your website end‑to‑end (design, development, scalable hosting). Please share: Name, Email, Project Type, and a 2–3 line brief. You can also contact us at support@brijtech.in to proceed.";
-    }
-    
-    if (message.includes('app') || message.includes('mobile')) {
-      return "We deliver iOS/Android apps with secure, scalable backends. Share your Name, Email, Project Type, and a short brief, or email support@brijtech.in to start.";
-    }
-    
-    if (message.includes('software') || message.includes('development')) {
-      return "We build custom software aligned to your goals (web, mobile, AI/ML, cloud). Provide: Name, Email, Project Type, brief requirement (2–3 lines). Or contact support@brijtech.in.";
-    }
-    
-    // Service inquiries
-    if (message.includes('service') || message.includes('what do you do') || message.includes('company')) {
-      return "BrijTech delivers Web, Mobile, AI/ML, Cloud/DevOps, and UI/UX solutions. Share your Name, Email, Project Type, and a short brief, or contact us at support@brijtech.in to proceed.";
-    }
-    
-    // Pricing inquiries
-    if (message.includes('price') || message.includes('cost') || message.includes('budget')) {
-      return "Pricing depends on scope and complexity. Share your Name, Email, Project Type, and a brief requirement for a tailored estimate, or email support@brijtech.in to schedule a consultation.";
-    }
-    
-    // Contact requests
-    if (message.includes('contact') || message.includes('call') || message.includes('email')) {
-      return "You can reach us at support@brijtech.in or submit the form. If you'd like, share your Name, Email, Project Type, and a short brief here and we’ll follow up.";
-    }
-    
-    // Default responses
-    if (message.includes('hi') || message.includes('hello') || message.includes('hey')) {
-      return "Welcome to BrijTech. To assist you, please share: Name, Email, Project Type (Web/Mobile/AI/Cloud/Custom), and a 2–3 line brief. You can also contact us at support@brijtech.in.";
-    }
-    
-    return "Happy to assist. Please share: Name, Email, Project Type, and a short brief. Or contact support@brijtech.in to proceed.";
-  }
-
-  static extractUserInfo(message: string, currentInfo: Partial<UserInfo>): Partial<UserInfo> {
-    const extracted: Partial<UserInfo> = {};
-    const lowerMessage = message.toLowerCase();
-    
-    // Extract name
-    const nameMatch = lowerMessage.match(/(?:my name is|i am|i'm)\s+([a-zA-Z\s]+)/i);
-    if (nameMatch && !currentInfo.name) {
-      extracted.name = nameMatch[1].trim();
-    }
-    
-    // Extract email
-    const emailMatch = message.match(/([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/);
-    if (emailMatch && !currentInfo.email) {
-      extracted.email = emailMatch[1];
-    }
-    
-    // Extract company
-    const companyMatch = lowerMessage.match(/(?:company is|i work at|we are)\s+([a-zA-Z\s&.,]+)/i);
-    if (companyMatch && !currentInfo.company) {
-      extracted.company = companyMatch[1].trim();
-    }
-    
-    // Extract phone
-    const phoneMatch = message.match(/(\+?1?[-.\s]?)?\(?([0-9]{3})\)?[-.\s]?([0-9]{3})[-.\s]?([0-9]{4})/);
-    if (phoneMatch && !currentInfo.phone) {
-      extracted.phone = phoneMatch[0];
-    }
-    
-    return extracted;
-  }
-
-  static getQuickActions(step: string): Array<{ text: string; icon: string; action: string }> {
-    const actions = {
-      greeting: [
-        { text: "Tell me about your services", icon: "🔧", action: "services" },
-        { text: "I need a custom app", icon: "📱", action: "project" },
-        { text: "What's your pricing?", icon: "💰", action: "pricing" },
-        { text: "Contact your team", icon: "📞", action: "contact" }
+    return reply(
+      'I can help with services, pricing, timelines, process, careers and booking a call. For anything specific, send the team a short brief and we reply within 1 business day.',
+      [
+        { label: 'All services', to: '/services' },
+        { label: 'Pricing and ROI', to: '/pricing' },
+        { label: 'Contact form', to: '/contact' },
       ],
-      info_collection: [
-        { text: "My name is John", icon: "👤", action: "name" },
-        { text: "support@brijtech.in", icon: "📧", action: "email" },
-        { text: "I work at TechCorp", icon: "🏢", action: "company" },
-        { text: "Skip to project details", icon: "⏭️", action: "skip" }
-      ],
-      project_details: [
-        { text: "Web Application", icon: "🌐", action: "web-app" },
-        { text: "Mobile App", icon: "📱", action: "mobile-app" },
-        { text: "AI/ML Solution", icon: "🤖", action: "ai-ml" },
-        { text: "Custom Development", icon: "⚙️", action: "custom" }
-      ],
-      contact_ready: [
-        { text: "Submit my information", icon: "📝", action: "submit" },
-        { text: "Schedule a call", icon: "📅", action: "schedule" },
-        { text: "Send email", icon: "✉️", action: "email" },
-        { text: "Start over", icon: "🔄", action: "restart" }
-      ]
-    };
-    
-    return actions[step as keyof typeof actions] || actions.greeting;
+      DEFAULT_SUGGESTIONS,
+    );
   }
 }

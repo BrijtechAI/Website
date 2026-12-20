@@ -19,10 +19,10 @@ const TOOLS = [
   { id: 'api', label: 'Your API', icon: Plug },
 ];
 const PROJECTS = [
-  { id: 'leads', label: 'Lead engine', kit: ['crm', 'inbox', 'calendar', 'chat'], note: 'Qualify, reply and book in minutes — approval before anything sends.', price: 'Pilot from $8,000' },
+  { id: 'leads', label: 'Lead engine', kit: ['crm', 'inbox', 'calendar', 'chat'], note: 'Qualify, reply and book in minutes, approval before anything sends.', price: 'Pilot from $8,000' },
   { id: 'support', label: 'Support copilot', kit: ['inbox', 'chat', 'docs', 'crm'], note: 'Grounded drafts from your help centre; your team approves and sends.', price: 'Pilot from $8,000' },
-  { id: 'docops', label: 'Document ops', kit: ['docs', 'sheets', 'billing', 'api'], note: 'Extract, validate and file — invoices to IDs, straight into your systems.', price: 'Pilot from $8,000' },
-  { id: 'product', label: 'Full product', kit: ['crm', 'inbox', 'calendar', 'docs', 'billing', 'chat', 'sheets', 'api'], note: 'Agent plus the software around it — design, build, cloud, launch.', price: 'Builds from $15,000' },
+  { id: 'docops', label: 'Document ops', kit: ['docs', 'sheets', 'billing', 'api'], note: 'Extract, validate and file, invoices to IDs, straight into your systems.', price: 'Pilot from $8,000' },
+  { id: 'product', label: 'Full product', kit: ['crm', 'inbox', 'calendar', 'docs', 'billing', 'chat', 'sheets', 'api'], note: 'Agent plus the software around it, design, build, cloud, launch.', price: 'Builds from $15,000' },
 ];
 
 export default function ProjectWorkbench() {
@@ -68,7 +68,7 @@ export default function ProjectWorkbench() {
             </p>
           </motion.div>
         </AnimatePresence>
-        <Link to="/contact" data-cursor="Start" className="group inline-flex items-center gap-2 bg-signal px-7 py-4 font-kicker text-[13px] font-medium uppercase tracking-[0.12em] text-ink">
+        <Link to="/contact" className="group inline-flex items-center gap-2 bg-signal px-7 py-4 font-kicker text-[13px] font-medium uppercase tracking-[0.12em] text-ink">
           Build this kit <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </Link>
       </div>

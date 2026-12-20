@@ -45,7 +45,7 @@ const BlogArticle: React.FC = () => {
         <div className="relative z-10 mx-auto max-w-[1440px] px-5 py-14 md:px-10 md:py-20">
           <Breadcrumb trail={[['Home', '/'], ['Blog', '/blog'], [post.category, '/blog']]} />
           <motion.div initial={reduce ? false : { opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65, ease: EASE }}>
-            <Kicker n="●">{post.category} — {fmtDate(post.date)}</Kicker>
+            <Kicker n="●">{post.category}, {fmtDate(post.date)}</Kicker>
             <h1 className="mt-5 max-w-5xl font-display text-[clamp(2.4rem,6.5vw,5.25rem)] font-extrabold leading-[0.98] tracking-[-0.03em]">{post.title}</h1>
             <p className="mt-6 max-w-3xl text-xl leading-relaxed text-ink/70">{post.excerpt}</p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-ink/15 pt-6 font-kicker text-[11px] uppercase tracking-[0.16em] text-ink/55">
@@ -106,7 +106,7 @@ const BlogArticle: React.FC = () => {
                 <p className="mt-3 font-display text-3xl font-extrabold tracking-tight">
                   Want this working in <span className="font-serif font-normal italic text-signal">your</span> stack?
                 </p>
-                <Link to="/contact" data-cursor="Start"
+                <Link to="/contact"
                   className="group mt-6 inline-flex items-center gap-2 bg-signal px-6 py-3.5 font-kicker text-[12px] font-medium uppercase tracking-[0.12em] text-ink">
                   Book a free call <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
@@ -121,7 +121,7 @@ const BlogArticle: React.FC = () => {
           <Kicker n="●">Keep reading</Kicker>
           <div className="mt-8 border-t border-ink">
             {related.map((p, i) => (
-              <Link key={p.slug} to={`/blog/${p.slug}`} data-cursor="Read"
+              <Link key={p.slug} to={`/blog/${p.slug}`}
                 className="group grid items-baseline gap-2 border-b border-ink/20 py-6 transition-colors hover:bg-ink hover:text-paper md:grid-cols-12 md:px-4">
                 <span className="font-kicker text-sm text-signal md:col-span-1">0{i + 1}</span>
                 <span className="font-display text-2xl font-bold tracking-tight md:col-span-7 md:text-3xl">{p.title}</span>

@@ -26,20 +26,20 @@ interface Role {
 const ROLES: Role[] = [
   {
     id: 1,
-    title: 'Senior Full-Stack Developer',
+    title: 'Senior Full stack Developer',
     department: 'Engineering',
     location: 'Remote',
-    type: 'Full-time',
-    description: 'Join our engineering team to build cutting-edge web applications using React, Node.js, and cloud technologies.',
-    requirements: ['5+ years of full-stack development experience', 'Proficiency in React, Node.js, and TypeScript', 'Experience with cloud platforms (AWS/Azure)', 'Strong problem-solving skills'],
+    type: 'Full time',
+    description: 'Join our engineering team to build cutting edge web applications using React, Node.js, and cloud technologies.',
+    requirements: ['5+ years of full stack development experience', 'Proficiency in React, Node.js, and TypeScript', 'Experience with cloud platforms (AWS/Azure)', 'Strong problem-solving skills'],
   },
   {
     id: 2,
     title: 'AI/ML Engineer',
     department: 'AI Research',
     location: 'Remote',
-    type: 'Full-time',
-    description: 'Lead the development of AI-powered solutions and machine learning models that drive innovation across our client projects.',
+    type: 'Full time',
+    description: 'Lead the development of AI powered solutions and machine learning models that drive innovation across our client projects.',
     requirements: ['PhD or Masters in Computer Science/AI', 'Experience with TensorFlow, PyTorch', 'Strong background in machine learning', 'Published research papers preferred'],
   },
   {
@@ -47,7 +47,7 @@ const ROLES: Role[] = [
     title: 'UI/UX Designer',
     department: 'Design',
     location: 'Remote',
-    type: 'Full-time',
+    type: 'Full time',
     description: 'Create beautiful, intuitive user experiences for web and mobile applications that delight users and drive business results.',
     requirements: ['3+ years of UI/UX design experience', 'Proficiency in Figma, Adobe Creative Suite', 'Strong portfolio of web/mobile designs', 'Understanding of design systems'],
   },
@@ -56,7 +56,7 @@ const ROLES: Role[] = [
     title: 'DevOps Engineer',
     department: 'Infrastructure',
     location: 'Remote',
-    type: 'Full-time',
+    type: 'Full time',
     description: 'Build and maintain scalable infrastructure, CI/CD pipelines, and deployment systems that power our applications.',
     requirements: ['4+ years of DevOps experience', 'Expertise in Docker, Kubernetes', 'Experience with AWS/Azure/GCP', 'Infrastructure as Code (Terraform)'],
   },
@@ -65,7 +65,7 @@ const ROLES: Role[] = [
     title: 'Product Manager',
     department: 'Product',
     location: 'Remote',
-    type: 'Full-time',
+    type: 'Full time',
     description: 'Drive product strategy and roadmap for our client solutions, working closely with engineering and design teams.',
     requirements: ['5+ years of product management experience', 'Technical background preferred', 'Experience with agile methodologies', 'Strong analytical skills'],
   },
@@ -74,18 +74,18 @@ const ROLES: Role[] = [
     title: 'Business Development Manager',
     department: 'Sales',
     location: 'Remote',
-    type: 'Full-time',
+    type: 'Full time',
     description: 'Identify and develop new business opportunities, build relationships with potential clients, and drive revenue growth.',
     requirements: ['3+ years of B2B sales experience', 'Technology industry background', 'Strong communication skills', 'Track record of meeting sales targets'],
   },
 ];
 
-/* How we work — process, not promises. */
+/* How we work, process, not promises. */
 const PERKS = [
   {
     n: '01',
-    title: 'Remote-first',
-    body: 'Every role here is remote. We hire for the work, keep daily overlap across time zones, and judge output — not online status.',
+    title: 'Remote first',
+    body: 'Every role here is remote. We hire for the work, keep daily overlap across time zones, and judge output, not online status.',
     span: 'md:col-span-3',
     dark: true,
   },
@@ -99,7 +99,7 @@ const PERKS = [
   {
     n: '03',
     title: 'Modern stack',
-    body: 'React, TypeScript, Node.js, cloud-native infrastructure and applied AI — tools chosen because they ship, not because they trend.',
+    body: 'React, TypeScript, Node.js, cloud native infrastructure and applied AI, tools chosen because they ship, not because they trend.',
     span: 'md:col-span-2',
     dark: false,
   },
@@ -136,9 +136,9 @@ const Careers: React.FC = () => {
       <section className="grain relative overflow-hidden border-b border-ink/15">
         <div className="relative mx-auto w-full max-w-[1440px] px-5 pb-16 pt-16 md:px-10 md:pb-24 md:pt-24">
           <div className="flex flex-wrap items-baseline justify-between gap-4">
-            <Kicker n="/ Careers">Open roles — {ROLES.length}</Kicker>
+            <Kicker n="/ Careers">Open roles, {ROLES.length}</Kicker>
             <p className="hidden font-kicker text-[11px] uppercase tracking-[0.18em] text-ink/55 md:block">
-              Remote-first · Working worldwide
+              Remote first · Working worldwide
             </p>
           </div>
           <motion.h1
@@ -158,7 +158,7 @@ const Careers: React.FC = () => {
             className="mt-12 grid gap-8 border-t border-ink/15 pt-8 md:grid-cols-2"
           >
             <p className="max-w-xl text-lg leading-relaxed text-ink/70 md:text-xl">
-              We are a remote-first AI and software studio working with clients across time
+              We are a remote first AI and software studio working with clients across time
               zones worldwide. These are the roles we are hiring for now.
             </p>
             <p className="max-w-xl text-base leading-relaxed text-ink/60 md:justify-self-end">
@@ -181,7 +181,7 @@ const Careers: React.FC = () => {
             </h2>
           </div>
           <p className="max-w-sm text-[15px] leading-relaxed text-ink/60">
-            Innovation first, collaborative by default, always learning — and serious about
+            Innovation first, collaborative by default, always learning, and serious about
             work-life balance. Here is what that looks like in practice.
           </p>
         </div>
@@ -333,7 +333,7 @@ const Careers: React.FC = () => {
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <a
-              href={`mailto:support@brijtech.in?subject=${encodeURIComponent('Resume — BrijTech')}`}
+              href={`mailto:support@brijtech.in?subject=${encodeURIComponent('Resume, BrijTech')}`}
               className="group inline-flex items-center gap-2 bg-signal px-7 py-4 font-kicker text-[13px] font-medium uppercase tracking-[0.12em] text-ink transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
             >
               Send your resume
@@ -348,7 +348,7 @@ const Careers: React.FC = () => {
             </Link>
           </div>
           <p className="mt-10 font-kicker text-[11px] uppercase tracking-[0.16em] text-paper/50">
-            Remote-first · Async-friendly · Working worldwide
+            Remote first · Async-friendly · Working worldwide
           </p>
         </div>
       </section>

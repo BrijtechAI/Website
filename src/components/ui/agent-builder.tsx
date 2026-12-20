@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Check } from 'lucide-react';
 
 const WORKFLOWS = [
-  { id: 'lead', label: 'Lead follow-up', line: 'Qualify, reply and book meetings from new enquiries' },
+  { id: 'lead', label: 'Lead follow up', line: 'Qualify, reply and book meetings from new enquiries' },
   { id: 'support', label: 'Support copilot', line: 'Draft grounded answers for your support team' },
   { id: 'docs', label: 'Document ops', line: 'Read invoices, forms and PDFs into your systems' },
   { id: 'ops', label: 'Internal ops', line: 'Reports, reminders and data entry between tools' },
@@ -32,7 +32,7 @@ export default function AgentBuilder() {
     setTools((prev) => (prev.includes(t) ? prev.filter((x) => x !== t) : [...prev, t]));
 
   const summary = useMemo(
-    () => `Agent builder: ${workflow.label} (${workflow.line.toLowerCase()}). Tools: ${tools.join(', ') || 'to be decided'}. Autonomy: ${autonomy.label} — ${autonomy.line.toLowerCase()}. Please scope a pilot.`,
+    () => `Agent builder: ${workflow.label} (${workflow.line.toLowerCase()}). Tools: ${tools.join(', ') || 'to be decided'}. Autonomy: ${autonomy.label}, ${autonomy.line.toLowerCase()}. Please scope a pilot.`,
     [workflow, tools, autonomy],
   );
 
@@ -96,17 +96,17 @@ export default function AgentBuilder() {
               <ul className="mt-7 space-y-3 font-kicker text-[13px] leading-relaxed text-paper/80">
                 <li><span className="text-signal">TASK&nbsp;&nbsp;</span>{workflow.line}</li>
                 <li><span className="text-signal">TOOLS&nbsp;&nbsp;</span>{tools.join(' · ') || 'To be decided together'}</li>
-                <li><span className="text-signal">MODE&nbsp;&nbsp;</span>{autonomy.label} — {autonomy.line}</li>
-                <li><span className="text-signal">START&nbsp;&nbsp;</span>Fixed-scope pilot from $8,000</li>
+                <li><span className="text-signal">MODE&nbsp;&nbsp;</span>{autonomy.label}, {autonomy.line}</li>
+                <li><span className="text-signal">START&nbsp;&nbsp;</span>Fixed scope pilot from $8,000</li>
               </ul>
             </motion.div>
           </AnimatePresence>
           <div className="mt-auto pt-10">
-            <Link to={`/contact?message=${encodeURIComponent(summary)}`} data-cursor="Build it"
+            <Link to={`/contact?message=${encodeURIComponent(summary)}`}
               className="group inline-flex items-center gap-2 bg-signal px-7 py-4 font-kicker text-[13px] font-medium uppercase tracking-[0.12em] text-ink">
               Build this agent <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
-            <p className="mt-4 font-kicker text-[11px] uppercase tracking-[0.14em] text-paper/45">Prefills the contact form — edit before sending</p>
+            <p className="mt-4 font-kicker text-[11px] uppercase tracking-[0.14em] text-paper/45">Prefills the contact form, edit before sending</p>
           </div>
         </div>
       </div>

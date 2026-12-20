@@ -153,7 +153,7 @@ const sections: LegalSection[] = [
           <strong>Email:</strong>{' '}
           <a href="mailto:support@brijtech.in">support@brijtech.in</a>
           <br />
-          <strong>Studio:</strong> Remote-first, working worldwide
+          <strong>Studio:</strong> Remote first, working worldwide
         </p>
       </>
     ),

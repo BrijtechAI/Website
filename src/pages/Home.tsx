@@ -31,7 +31,7 @@ const HeroCanvas = lazy(() => import('@/components/ui/hero-canvas'));
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const ROTATE = ['AI agents', 'automations', 'products', 'systems'];
-const MARQUEE = ['AI Agents', 'Lead Follow-up', 'Support Copilots', 'Document Processing', 'WhatsApp + CRM', 'Custom Software', 'Web & Mobile', 'Cloud & DevOps'];
+const MARQUEE = ['AI Agents', 'Lead Follow up', 'Support Copilots', 'Document Processing', 'WhatsApp + CRM', 'Custom Software', 'Web & Mobile', 'Cloud & DevOps'];
 
 function Kicker({ n, children, dark = false }: { n: string; children: React.ReactNode; dark?: boolean }) {
   return (
@@ -43,11 +43,11 @@ function Kicker({ n, children, dark = false }: { n: string; children: React.Reac
 
 /* ---------- Agent console ---------- */
 const CONSOLE_STEPS = [
-  ['task', 'New lead from website — qualify and follow up'],
+  ['task', 'New lead from website, qualify and follow up'],
   ['tool', 'crm.lookup(contact) → no match, create record'],
   ['tool', 'calendar.check(2 slots, client timezone)'],
-  ['agent', 'Drafted reply in your tone — awaiting approval'],
-  ['done', 'Follow-up sent · meeting booked · CRM updated'],
+  ['agent', 'Drafted reply in your tone, awaiting approval'],
+  ['done', 'Follow up sent, meeting booked · CRM updated'],
 ] as const;
 
 function AgentConsole() {
@@ -72,7 +72,7 @@ function AgentConsole() {
       <motion.div ref={ref} style={{ rotateX: rx, rotateY: ry, transformStyle: 'preserve-3d' }}
         className="border border-ink bg-ink text-paper shadow-[12px_12px_0_#ff6a13]">
         <div className="flex items-center justify-between border-b border-paper/15 px-5 py-3 font-kicker text-[11px] uppercase tracking-[0.16em] text-paper/60">
-          <span>brijtech — agent console</span>
+          <span>brijtech · agent console</span>
           <span className="flex items-center gap-2"><span className="h-2 w-2 animate-pulse rounded-full bg-signal" />live demo</span>
         </div>
         <div className="min-h-[248px] px-5 py-5 font-kicker text-[13px] leading-relaxed md:text-sm">
@@ -114,7 +114,7 @@ function Hero() {
       </Suspense>
       <motion.div style={{ y, opacity }} className="relative z-10 mx-auto max-w-[1440px] px-5 pb-14 pt-10 md:px-10 md:pb-20 md:pt-16">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/15 pb-5">
-          <Kicker n="●">AI-first development studio — working worldwide</Kicker>
+          <Kicker n="●">AI first development studio, working worldwide</Kicker>
           <p className="hidden font-kicker text-[11px] uppercase tracking-[0.18em] text-ink/55 md:block">Clients across time zones · USD</p>
         </div>
         <motion.h1 style={{ scale: headScale, letterSpacing: headSpacing, transformOrigin: 'left top' }}
@@ -147,8 +147,8 @@ function Hero() {
         <div className="mt-10 grid items-start gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="max-w-md text-lg leading-relaxed text-ink/75">
-              BrijTech is a remote-first, AI-first studio helping companies worldwide automate the busywork —
-              lead follow-up, support, documents, operations — and ship the custom software around it.
+              BrijTech is a remote first, AI first studio helping companies worldwide automate the busywork, 
+              lead follow up, support, documents, operations, and ship the custom software around it.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <MagneticButton to="/contact" className="btn-shine group inline-flex items-center gap-2 bg-signal px-7 py-4 font-kicker text-[13px] font-medium uppercase tracking-[0.12em] text-ink">
@@ -172,12 +172,12 @@ function Hero() {
 
 /* ---------- Sticky services ---------- */
 const SERVICES = [
-  { slug: 'ai-agents', n: '01', title: 'AI Agents', serif: 'that act', dark: true, body: 'Agents that qualify leads, answer support, chase invoices and update your CRM — with human approval where it matters, audit logs everywhere.', items: ['Lead follow-up agent', 'Support copilot', 'Internal ops agents'], price: 'AI/ML & automation from $20,000' },
+  { slug: 'ai-agents', n: '01', title: 'AI Agents', serif: 'that act', dark: true, body: 'Agents that qualify leads, answer support, chase invoices and update your CRM, with human approval where it matters, audit logs everywhere.', items: ['Lead follow up agent', 'Support copilot', 'Internal ops agents'], price: 'AI/ML & automation from $20,000' },
   { slug: 'automation', n: '02', title: 'Automation', serif: 'end to end', dark: false, body: 'WhatsApp, email, CRM, sheets, billing and internal tools wired into one workflow. We map the process first, then automate the parts that repeat.', items: ['WhatsApp + CRM workflows', 'Document processing', 'Reporting pipelines'], price: 'Pilot workflow scoped in week one' },
-  { slug: 'custom-software', n: '03', title: 'Custom Software', serif: 'built to last', dark: false, body: 'Platforms, portals and internal systems in React, Node and Python — microservices where they earn their keep, boring reliability everywhere else.', items: ['SaaS platforms', 'API integrations', 'Legacy modernisation'], price: 'From $15,000 · 8–16 weeks' },
-  { slug: 'web-mobile-apps', n: '04', title: 'Web & Mobile', serif: 'people keep', dark: true, body: 'Next.js web apps and React Native / Flutter mobile apps, designed and shipped by one team — including app-store publishing.', items: ['Web applications', 'Cross-platform apps', 'PWA development'], price: 'From $12,000 · 6–12 weeks' },
-  { slug: 'cloud-devops', n: '05', title: 'Cloud & DevOps', serif: 'without drama', dark: false, body: 'AWS, Azure and GCP with Kubernetes, CI/CD and infrastructure as code. Deploys you can repeat, bills you can read.', items: ['Cloud migration', 'CI/CD pipelines', 'Cost & reliability reviews'], price: 'From $10,000 · 4–8 weeks' },
-  { slug: 'ui-ux-data', n: '06', title: 'UI/UX & Data', serif: 'that converts', dark: false, body: 'Product strategy, design systems and analytics dashboards that turn raw data into decisions your team actually makes.', items: ['UX research & design systems', 'BI dashboards', 'Real-time analytics'], price: 'UI/UX from $8,000 · 4–8 weeks' },
+  { slug: 'custom-software', n: '03', title: 'Custom Software', serif: 'built to last', dark: false, body: 'Platforms, portals and internal systems in React, Node and Python, microservices where they earn their keep, boring reliability everywhere else.', items: ['SaaS platforms', 'API integrations', 'Legacy modernisation'], price: 'From $15,000 · 8 to 16 weeks' },
+  { slug: 'web-mobile-apps', n: '04', title: 'Web & Mobile', serif: 'people keep', dark: true, body: 'Next.js web apps and React Native / Flutter mobile apps, designed and shipped by one team, including app store publishing.', items: ['Web applications', 'Cross platform apps', 'PWA development'], price: 'From $12,000 · 6 to 12 weeks' },
+  { slug: 'cloud-devops', n: '05', title: 'Cloud & DevOps', serif: 'without drama', dark: false, body: 'AWS, Azure and GCP with Kubernetes, CI/CD and infrastructure as code. Deploys you can repeat, bills you can read.', items: ['Cloud migration', 'CI/CD pipelines', 'Cost & reliability reviews'], price: 'From $10,000 · 4 to 8 weeks' },
+  { slug: 'ui-ux-data', n: '06', title: 'UI/UX & Data', serif: 'that converts', dark: false, body: 'Product strategy, design systems and analytics dashboards that turn raw data into decisions your team actually makes.', items: ['UX research & design systems', 'BI dashboards', 'Real time analytics'], price: 'UI/UX from $8,000 · 4 to 8 weeks' },
 ];
 
 function ServiceCard({ s, i, total, progress }: { s: typeof SERVICES[number]; i: number; total: number; progress: MotionValue<number> }) {
@@ -193,7 +193,7 @@ function ServiceCard({ s, i, total, progress }: { s: typeof SERVICES[number]; i:
               {s.title} <span className="font-serif font-normal normal-case italic tracking-normal text-signal">{s.serif}</span>
             </h3>
             <p className={`mt-5 max-w-xl text-base leading-relaxed md:text-lg ${s.dark ? 'text-paper/75' : 'text-ink/75'}`}>{s.body}</p>
-            <Link to={`/services/${s.slug}`} data-cursor="Open" className="group mt-7 inline-flex items-center gap-2 font-kicker text-[12px] uppercase tracking-[0.14em] text-signal">
+            <Link to={`/services/${s.slug}`} className="group mt-7 inline-flex items-center gap-2 font-kicker text-[12px] uppercase tracking-[0.14em] text-signal">
               Explore this service <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
@@ -221,10 +221,10 @@ function Services() {
           <div>
             <Kicker n="01">What we build</Kicker>
             <h2 className="mt-4 font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-7xl">
-              Everything,<br /><span className="font-serif font-normal normal-case italic tracking-normal text-signal">AI-first.</span>
+              Everything,<br /><span className="font-serif font-normal normal-case italic tracking-normal text-signal">AI first.</span>
             </h2>
           </div>
-          <p className="max-w-sm text-ink/70">Six practices, one team. Scroll — each card stacks. Start with one workflow or one product; expand when it pays for itself.</p>
+          <p className="max-w-sm text-ink/70">Six practices, one team. Scroll, each card stacks. Start with one workflow or one product; expand when it pays for itself.</p>
         </div>
         <div ref={ref} className="space-y-6">
           {SERVICES.map((s, i) => <ServiceCard key={s.n} s={s} i={i} total={SERVICES.length} progress={scrollYProgress} />)}
@@ -241,7 +241,7 @@ function Manifesto() {
       <div className="mx-auto max-w-[1440px]">
         <Kicker n="●">The short version</Kicker>
         <ScrollTextReveal
-          text="Your team should not spend its days *copy-pasting* between tools, chasing replies and re-typing invoices. That is *agent* work now — supervised by humans, logged to the last step."
+          text="Your team should not spend its days *copy pasting* between tools, chasing replies and re-typing invoices. That is *agent* work now, supervised by humans, logged to the last step."
           className="mt-8 max-w-5xl font-display text-[clamp(2rem,5.2vw,4.4rem)] font-extrabold uppercase leading-[1.04] tracking-[-0.03em]"
         />
       </div>
@@ -271,7 +271,7 @@ function AgentLayer() {
           </h2>
           <p className="mt-7 max-w-md text-lg leading-relaxed text-paper/75">
             The sphere is the point: your CRM, inbox, calendar, billing and chat are already
-            connected by hand — by your team, all day. We put an agent on those wires, with a
+            connected by hand, by your team, all day. We put an agent on those wires, with a
             human approving anything that leaves the building.
           </p>
           <ul className="mt-10 max-w-md divide-y divide-paper/15 border-y border-paper/15 font-kicker text-[12px] uppercase tracking-[0.14em]">
@@ -291,7 +291,7 @@ function AgentLayer() {
         </motion.div>
       </div>
       <p className="relative z-10 border-t border-paper/15 px-5 py-4 font-kicker text-[11px] uppercase tracking-[0.16em] text-paper/50 md:px-10">
-        Scroll to rotate the network · Move your cursor — it leans in
+        Scroll to rotate the network · Move your cursor, it leans in
       </p>
     </section>
   );
@@ -310,7 +310,7 @@ function OrbitSection() {
               <span className="font-serif font-normal normal-case italic tracking-normal text-signal">in orbit.</span>
             </h2>
           </div>
-          <p className="max-w-sm text-ink/70">Models think, tools act, workflows ship — one agent core coordinating all three rings. Click around.</p>
+          <p className="max-w-sm text-ink/70">Models think, tools act, workflows ship, one agent core coordinating all three rings. Click around.</p>
         </div>
         <OrchestrationOrbit />
       </div>
@@ -330,7 +330,7 @@ function WorkbenchSection() {
               <span className="font-serif font-normal normal-case italic tracking-normal text-signal">We pack the kit.</span>
             </h2>
           </div>
-          <p className="max-w-sm text-ink/70">Your existing tools, lifted off the bench and wired together. Nothing rip-and-replace.</p>
+          <p className="max-w-sm text-ink/70">Your existing tools, lifted off the bench and wired together. Nothing rip and replace.</p>
         </div>
         <ProjectWorkbench />
       </div>
@@ -355,7 +355,7 @@ function UseCases() {
               See it <span className="font-serif font-normal normal-case italic tracking-normal text-signal">run.</span>
             </h2>
           </div>
-          <p className="max-w-sm text-ink/70">Four starting points, one pattern: trigger, tools, human approval, audit log. Switch tabs — the transcript is the product.</p>
+          <p className="max-w-sm text-ink/70">Four starting points, one pattern: trigger, tools, human approval, audit log. Switch tabs, the transcript is the product.</p>
         </div>
         <UseCaseTabs />
         <div className="mx-auto mt-14 max-w-3xl"><VoiceDemo /></div>
@@ -397,7 +397,7 @@ function ProcessSection() {
               <span className="font-serif font-normal normal-case italic tracking-normal text-signal">Launch.</span>
             </h2>
           </div>
-          <p className="max-w-sm text-ink/70">Follow the orange node — that is your agent, taxiing from first workshop to go-live.</p>
+          <p className="max-w-sm text-ink/70">Follow the orange node, that is your agent, taxiing from first workshop to go live.</p>
         </div>
         <PathSteps />
       </div>
@@ -407,10 +407,10 @@ function ProcessSection() {
 
 /* ---------- Portfolio rows ---------- */
 const WORK = [
-  ['FinTech AI Dashboard', 'Financial technology', 'Real-time market data, ML pipelines and dashboards a trading team can read at a glance.', 'React · Python · TensorFlow · AWS'],
+  ['FinTech AI Dashboard', 'Financial technology', 'Real time market data, ML pipelines and dashboards a trading team can read at a glance.', 'React · Python · TensorFlow · AWS'],
   ['Healthcare IoT Platform', 'Healthcare', 'Medical devices streaming into cloud analytics for patient monitoring and faster response.', 'Node.js · MongoDB · AWS IoT · React'],
-  ['E-Commerce Mobile App', 'Retail', 'Cross-platform shopping with AR product preview and secure payments.', 'React Native · ARKit/ARCore · Stripe'],
-  ['AI Content Generator', 'Marketing', 'On-brand content generation with custom-tuned models and approval workflows.', 'Python · OpenAI · React · PostgreSQL'],
+  ['Ecommerce Mobile App', 'Retail', 'Cross platform shopping with AR product preview and secure payments.', 'React Native · ARKit/ARCore · Stripe'],
+  ['AI Content Generator', 'Marketing', 'On brand content generation with custom tuned models and approval workflows.', 'Python · OpenAI · React · PostgreSQL'],
   ['Logistics Management', 'Logistics', 'Route optimisation, live tracking and automated scheduling for delivery fleets.', 'Angular · Spring Boot · Maps API'],
 ];
 function Work() {
@@ -427,7 +427,7 @@ function Work() {
         <TracingBeam>
         <div className="border-t border-ink">
           {WORK.map(([title, sector, body, stack], i) => (
-            <Link key={title} to="/work" data-cursor="Open" className="group grid gap-2 border-b border-ink/20 py-6 transition-colors hover:bg-ink hover:text-paper md:grid-cols-12 md:items-baseline md:px-4">
+            <Link key={title} to="/work" className="group grid gap-2 border-b border-ink/20 py-6 transition-colors hover:bg-ink hover:text-paper md:grid-cols-12 md:items-baseline md:px-4">
               <span className="font-kicker text-sm text-signal md:col-span-1">0{i + 1}</span>
               <span className="font-display text-3xl font-bold tracking-tight md:col-span-5 md:text-4xl">{title}</span>
               <span className="font-kicker text-[11px] uppercase tracking-[0.16em] opacity-60 md:col-span-2">{sector}</span>
@@ -455,7 +455,7 @@ function Pricing() {
           {[
             ['Automation pilot', 8000, 'One workflow, live in weeks. Fixed scope, fixed price, human approval built in.'],
             ['Product build', 15000, 'MVP to platform: design, engineering, cloud and launch by one senior team.'],
-            ['Ongoing team', 0, 'Agents, features and support on a retainer — priced before we start, not after.'],
+            ['Ongoing team', 0, 'Agents, features and support on a retainer, priced before we start, not after.'],
           ].map(([title, price, body], i) => (
             <SpotlightCard key={title as string} dark={i === 1} delay={i * 0.1}
               className={`px-7 py-9 ${i === 1 ? 'bg-ink text-paper' : 'bg-paper'} ${i > 0 ? 'border-t border-ink md:border-l md:border-t-0' : ''}`}>
@@ -466,7 +466,7 @@ function Pricing() {
                   : 'Monthly'}
               </p>
               <p className={`mt-3 leading-relaxed ${i === 1 ? 'text-paper/70' : 'text-ink/70'}`}>{body}</p>
-              <Link to="/contact" data-cursor="Discuss" className="mt-6 inline-flex items-center gap-2 font-kicker text-[12px] uppercase tracking-[0.14em] text-signal">Discuss <ArrowRight className="h-4 w-4" /></Link>
+              <Link to="/contact" className="mt-6 inline-flex items-center gap-2 font-kicker text-[12px] uppercase tracking-[0.14em] text-signal">Discuss <ArrowRight className="h-4 w-4" /></Link>
             </SpotlightCard>
           ))}
         </div>
@@ -480,10 +480,10 @@ function Pricing() {
 }
 
 const FAQS = [
-  ['How do you work across time zones?', 'We are a remote-first studio working with clients across time zones worldwide. We keep daily overlap with your working day, price in USD, and reply within 1 business day.'],
-  ['What does an AI agent project actually include?', 'Process mapping, agent and workflow build, integration with your CRM/tools, human-approval steps, testing, documentation and handover. You own the code and your data stays in your systems.'],
-  ['How much does it cost to start?', 'Projects start from $8,000 depending on scope. Most clients begin with a fixed-scope pilot — one workflow or an MVP — so value is proven before a larger commitment.'],
-  ['Can you build the product around the automation too?', 'Yes. Custom software, web and mobile apps, cloud/DevOps, UI/UX and data are in-house, so the agent and the product it lives in ship from one team.'],
+  ['How do you work across time zones?', 'We are a remote first studio working with clients across time zones worldwide. We keep daily overlap with your working day, price in USD, and reply within 1 business day.'],
+  ['What does an AI agent project actually include?', 'Process mapping, agent and workflow build, integration with your CRM/tools, human approval steps, testing, documentation and handover. You own the code and your data stays in your systems.'],
+  ['How much does it cost to start?', 'Projects start from $8,000 depending on scope. Most clients begin with a fixed scope pilot, one workflow or an MVP, so value is proven before a larger commitment.'],
+  ['Can you build the product around the automation too?', 'Yes. Custom software, web and mobile apps, cloud/DevOps, UI/UX and data are in house, so the agent and the product it lives in ship from one team.'],
 ];
 function Faq() {
   const reduce = useReducedMotion();
@@ -495,7 +495,7 @@ function Faq() {
           <Kicker n="08">Questions</Kicker>
           <h2 className="mt-4 font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight">Before<br /><span className="font-serif font-normal normal-case italic tracking-normal text-signal">you ask.</span></h2>
           <p className="mt-6 max-w-xs text-ink/70">
-            Reply within <Counter value={1} className="font-bold text-ink" /> business day — usually faster.
+            Reply within <Counter value={1} className="font-bold text-ink" /> business day, usually faster.
           </p>
         </div>
         <div className="lg:col-span-8">
@@ -569,7 +569,7 @@ function IntegrationsSection() {
               Works with<br /><span className="font-serif font-normal normal-case italic tracking-normal text-signal">your stack.</span>
             </h2>
           </div>
-          <p className="max-w-sm text-ink/70">No rip-and-replace. The agent plugs into the tools your team already opens every morning.</p>
+          <p className="max-w-sm text-ink/70">No rip and replace. The agent plugs into the tools your team already opens every morning.</p>
         </div>
         <IntegrationsWall />
       </div>
@@ -622,7 +622,7 @@ function BigCta() {
   return (
     <section className="grain grain-dark relative overflow-hidden bg-ink px-5 py-24 text-paper md:px-10 md:py-36">
       <div className="relative z-10 mx-auto max-w-[1440px]">
-        <Kicker n="09" dark>Next step — 30 minutes, no pitch deck</Kicker>
+        <Kicker n="09" dark>Next step, 30 minutes, no pitch deck</Kicker>
         <h2 className="mt-6 font-display text-[clamp(3rem,9vw,8rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.04em]">
           Automate<br />the <span className="font-serif font-normal normal-case italic tracking-normal text-signal">busywork.</span>
         </h2>

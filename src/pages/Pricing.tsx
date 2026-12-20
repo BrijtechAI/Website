@@ -11,7 +11,7 @@ const TIERS = [
   {
     name: 'Automation pilot', price: 8000, dark: false,
     body: 'One workflow, live in weeks. Fixed scope, fixed price, human approval built in.',
-    items: ['One workflow mapped and built', 'Integrations with your stack', 'Human-approval checkpoints', 'Run logs and alerting', 'Team handover'],
+    items: ['One workflow mapped and built', 'Integrations with your stack', 'Human approval checkpoints', 'Run logs and alerting', 'Team handover'],
   },
   {
     name: 'Product build', price: 15000, dark: true,
@@ -20,7 +20,7 @@ const TIERS = [
   },
   {
     name: 'Ongoing team', price: 0, dark: false,
-    body: 'Agents, features and support on a retainer — priced before we start, not after.',
+    body: 'Agents, features and support on a retainer, priced before we start, not after.',
     items: ['Dedicated senior capacity', 'New agents and features monthly', 'Monitoring and improvements', 'Priority response', 'Monthly planning, written'],
   },
 ];
@@ -38,17 +38,17 @@ const COMPARE: [string, boolean, boolean, boolean][] = [
 const FAQS = [
   { q: 'Why fixed scope instead of hourly?', a: 'Because you should know the price before we start, not after. We scope tightly, price in USD, and absorb the estimation risk on agreed work.' },
   { q: 'What if the pilot proves the idea but needs more?', a: 'That is the intended path. The pilot is priced to prove value; expansion is scoped from evidence, not from a sales deck.' },
-  { q: 'Are there costs beyond your price?', a: 'Third-party costs (model usage, hosting, tool subscriptions) are billed in your accounts at cost, so you see exactly what the system costs to run.' },
+  { q: 'Are there costs beyond your price?', a: 'Third party costs (model usage, hosting, tool subscriptions) are billed in your accounts at cost, so you see exactly what the system costs to run.' },
   { q: 'How do payments work?', a: 'Milestone-based, agreed in writing before work starts. Reply within 1 business day if you want the exact structure for your project.' },
 ];
 
 const Pricing: React.FC = () => (
   <>
     <PageHero
-      kicker="Pricing — USD, fixed scope"
+      kicker="Pricing, USD, fixed scope"
       title="Fixed scope."
       serif="Known price."
-      body="Projects start from $8,000. Most clients begin with a fixed-scope pilot — one workflow or an MVP — so value is proven before a larger commitment. No hourly meters, no surprise invoices."
+      body="Projects start from $8,000. Most clients begin with a fixed scope pilot, one workflow or an MVP, so value is proven before a larger commitment. No hourly meters, no surprise invoices."
     />
 
     <section className="bg-paper px-5 py-16 md:px-10 md:py-24">
@@ -69,7 +69,7 @@ const Pricing: React.FC = () => (
                   </li>
                 ))}
               </ul>
-              <Link to={`/contact?message=${encodeURIComponent(`I am interested in the ${t.name} tier. `)}`} data-cursor="Discuss"
+              <Link to={`/contact?message=${encodeURIComponent(`I am interested in the ${t.name} tier. `)}`}
                 className="mt-8 inline-flex items-center gap-2 font-kicker text-[12px] uppercase tracking-[0.14em] text-signal">
                 Discuss <ArrowRight className="h-4 w-4" />
               </Link>
@@ -114,7 +114,7 @@ const Pricing: React.FC = () => (
               What does manual<br /><span className="font-serif font-normal normal-case italic tracking-normal text-signal">really cost?</span>
             </h2>
           </div>
-          <p className="max-w-sm text-ink/70">An honest estimate with your inputs — the same maths we would do together on a scoping call.</p>
+          <p className="max-w-sm text-ink/70">An honest estimate with your inputs, the same maths we would do together on a scoping call.</p>
         </div>
         <RoiCalculator />
       </div>
@@ -125,7 +125,7 @@ const Pricing: React.FC = () => (
         <Kicker n="03">Starting prices by service</Kicker>
         <div className="mt-8 border-t border-ink">
           {SERVICES.map((s) => (
-            <Link key={s.slug} to={`/services/${s.slug}`} data-cursor="Open"
+            <Link key={s.slug} to={`/services/${s.slug}`}
               className="group grid items-baseline gap-2 border-b border-ink/20 py-5 transition-colors hover:bg-ink hover:text-paper md:grid-cols-12 md:px-4">
               <span className="font-kicker text-sm text-signal md:col-span-1">/{s.n}</span>
               <span className="font-display text-2xl font-bold tracking-tight md:col-span-5 md:text-3xl">{s.title}</span>

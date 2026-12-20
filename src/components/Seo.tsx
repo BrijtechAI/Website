@@ -7,53 +7,53 @@ const SITE = 'https://brijtech.in';
 
 const ROUTES: Record<string, { title: string; description: string }> = {
   '/': {
-    title: 'BrijTech — AI Agents, Automation & Software Development, Working Worldwide',
+    title: 'BrijTech · AI Agents, Automation & Software Development, Working Worldwide',
     description:
-      'BrijTech is a remote-first AI and software development studio building web, mobile and AI products for clients worldwide. USD pricing, reply within 1 business day.',
+      'BrijTech is a remote first AI and software development studio building web, mobile and AI products for clients worldwide. USD pricing, reply within 1 business day.',
   },
   '/about': {
-    title: 'About BrijTech — Remote-First Software Studio Working Worldwide',
+    title: 'About BrijTech · Remote first Software Studio Working Worldwide',
     description:
-      'BrijTech is a remote-first studio working with clients worldwide on AI, web and mobile products, with daily overlap across your working day.',
+      'BrijTech is a remote first studio working with clients worldwide on AI, web and mobile products, with daily overlap across your working day.',
   },
   '/services': {
-    title: 'Services & USD Pricing — BrijTech',
+    title: 'Services & USD Pricing · BrijTech',
     description:
       'AI agents, automation, custom software, web and mobile apps, cloud/DevOps, UI/UX and data from BrijTech, working worldwide. Projects start from $8,000.',
   },
   '/work': {
-    title: 'Work — Illustrative Projects | BrijTech',
+    title: 'Work · Illustrative Projects | BrijTech',
     description:
       'Illustrative examples of the AI, web and mobile products BrijTech builds. Ask on a call for verifiable, relevant work.',
   },
   '/portfolio': {
-    title: 'Work — Illustrative Projects | BrijTech',
+    title: 'Work · Illustrative Projects | BrijTech',
     description:
       'Illustrative examples of the AI, web and mobile products BrijTech builds. Ask on a call for verifiable, relevant work.',
   },
   '/pricing': {
-    title: 'Pricing — Fixed Scope from $8,000 | BrijTech',
+    title: 'Pricing · Fixed Scope from $8,000 | BrijTech',
     description:
       'Automation pilots from $8,000, product builds from $15,000, ongoing teams monthly. Fixed scope, USD pricing, ROI calculator included.',
   },
   '/blog': {
-    title: 'Blog — AI Agents, Automation & Software Notes | BrijTech',
-    description: 'Practical notes on AI agents, automation, cloud, frontend, backend and security from the remote-first BrijTech team.',
+    title: 'Blog · AI Agents, Automation & Software Notes | BrijTech',
+    description: 'Practical notes on AI agents, automation, cloud, frontend, backend and security from the remote first BrijTech team.',
   },
   '/careers': {
-    title: 'Careers — BrijTech',
+    title: 'Careers · BrijTech',
     description: 'Open remote roles at BrijTech, an AI and software studio working with clients worldwide.',
   },
   '/contact': {
-    title: 'Contact BrijTech — Book a Free Consultation',
+    title: 'Contact BrijTech · Book a Free Consultation',
     description:
       'Contact BrijTech about your AI, web or mobile project. We work with clients across time zones and reply within 1 business day.',
   },
-  '/privacy': { title: 'Privacy Policy — BrijTech', description: 'How BrijTech collects, uses and protects personal information.' },
-  '/terms': { title: 'Terms of Service — BrijTech', description: 'Terms governing use of the BrijTech website and services.' },
-  '/cookies': { title: 'Cookie Policy — BrijTech', description: 'How BrijTech uses cookies on brijtech.in.' },
+  '/privacy': { title: 'Privacy Policy · BrijTech', description: 'How BrijTech collects, uses and protects personal information.' },
+  '/terms': { title: 'Terms of Service · BrijTech', description: 'Terms governing use of the BrijTech website and services.' },
+  '/cookies': { title: 'Cookie Policy · BrijTech', description: 'How BrijTech uses cookies on brijtech.in.' },
   '/security': {
-    title: 'Security Practices — BrijTech',
+    title: 'Security Practices · BrijTech',
     description: 'Practical security practices BrijTech applies to client projects, and how to report a security issue.',
   },
 };
@@ -106,9 +106,9 @@ export default function Seo() {
     const route = service
       ? { title: service.seoTitle, description: service.seoDescription }
       : post
-        ? { title: `${post.title} — BrijTech Blog`, description: post.excerpt }
+        ? { title: `${post.title} · BrijTech Blog`, description: post.excerpt }
         : ROUTES[pathname] ?? {
-            title: 'Page Not Found — BrijTech',
+            title: 'Page Not Found · BrijTech',
             description: 'This page does not exist. Explore BrijTech services, pricing, work and blog.',
           };
     const url = SITE + (pathname === '/' ? '/' : pathname);

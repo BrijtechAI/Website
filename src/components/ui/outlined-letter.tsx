@@ -3,7 +3,7 @@ import { motion, useInView, useReducedMotion } from 'framer-motion';
 
 /* Giant outlined wordmark + self-writing note + ink-spotlight hover.
    Original adaptation of an author-hero mechanic. */
-const NOTE = 'Dear busy team — your agents are already on it. Replies drafted, records updated, meetings booked. You just approve.';
+const NOTE = 'Dear busy team, your agents are already on it. Replies drafted, records updated, meetings booked. You just approve.';
 
 export default function OutlinedLetter() {
   const reduce = useReducedMotion();
@@ -38,17 +38,17 @@ export default function OutlinedLetter() {
       </motion.p>
       <div className="relative z-10 mx-auto max-w-[1440px] pt-[13vw] md:pt-[10vw]">
         <div className="mx-auto max-w-2xl rotate-[-1.2deg] border border-ink bg-[#fffdf8] p-8 shadow-[14px_14px_0_#111] md:p-12">
-          <p className="font-kicker text-[11px] uppercase tracking-[0.22em] text-ink/50">A note, <span className="text-signal">self-written</span></p>
+          <p className="font-kicker text-[11px] uppercase tracking-[0.22em] text-ink/50">A note, <span className="text-signal">self written</span></p>
           <p className="mt-6 min-h-[9rem] font-serif text-3xl italic leading-snug text-ink md:text-4xl">
             {NOTE.slice(0, chars)}
             {chars < NOTE.length && <span className="ml-1 inline-block h-7 w-[3px] animate-blink bg-signal align-middle" />}
           </p>
           <p className="mt-8 flex items-baseline justify-between">
-            <span className="font-serif text-2xl italic text-signal">— the BrijTech agents</span>
-            <span className="font-kicker text-[11px] uppercase tracking-[0.16em] text-ink/45">human-approved, always</span>
+            <span className="font-serif text-2xl italic text-signal">,  the BrijTech agents</span>
+            <span className="font-kicker text-[11px] uppercase tracking-[0.16em] text-ink/45">human approved, always</span>
           </p>
         </div>
-        <p className="mt-10 text-center font-kicker text-[11px] uppercase tracking-[0.18em] text-ink/45">Move your cursor — the ink follows</p>
+        <p className="mt-10 text-center font-kicker text-[11px] uppercase tracking-[0.18em] text-ink/45">Move your cursor, the ink follows</p>
       </div>
     </section>
   );

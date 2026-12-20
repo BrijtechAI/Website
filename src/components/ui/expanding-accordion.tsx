@@ -4,14 +4,14 @@ import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 /** Expanding panels (21st.dev interactive image accordion, typographic
- *  edition — no stock imagery): vertical console-style strips that expand
+ *  edition, no stock imagery): vertical console-style strips that expand
  *  on hover/click/tap. Mobile: tap to expand, one open at a time. */
 const PANELS = [
-  { n: '01', title: 'AI Agents', serif: 'that act', dark: true, body: 'Lead follow-up, support copilots and ops agents with human approval and full audit logs.', log: '$ agent deploy --approval human', price: 'From $20,000' },
-  { n: '02', title: 'Automation', serif: 'end to end', dark: false, body: 'WhatsApp, CRM, billing and internal tools wired into workflows that run themselves.', log: '$ workflow map --pilot fixed-scope', price: 'Pilot from $8,000' },
-  { n: '03', title: 'Custom Software', serif: 'built to last', dark: false, body: 'Platforms and portals in React, Node and Python — boring reliability, sharp UX.', log: '$ platform ship --ci green', price: 'From $15,000' },
+  { n: '01', title: 'AI Agents', serif: 'that act', dark: true, body: 'Lead follow up, support copilots and ops agents with human approval and full audit logs.', log: '$ agent deploy --approval human', price: 'From $20,000' },
+  { n: '02', title: 'Automation', serif: 'end to end', dark: false, body: 'WhatsApp, CRM, billing and internal tools wired into workflows that run themselves.', log: '$ workflow map --pilot fixed scope', price: 'Pilot from $8,000' },
+  { n: '03', title: 'Custom Software', serif: 'built to last', dark: false, body: 'Platforms and portals in React, Node and Python, boring reliability, sharp UX.', log: '$ platform ship --ci green', price: 'From $15,000' },
   { n: '04', title: 'Web & Mobile', serif: 'people keep', dark: true, body: 'Next.js web apps and React Native / Flutter apps, designed and shipped by one team.', log: '$ app publish --stores both', price: 'From $12,000' },
-  { n: '05', title: 'Cloud & Data', serif: 'without drama', dark: false, body: 'AWS/Azure/GCP, Kubernetes, CI/CD — plus dashboards that turn data into decisions.', log: '$ infra apply --cost readable', price: 'From $10,000' },
+  { n: '05', title: 'Cloud & Data', serif: 'without drama', dark: false, body: 'AWS/Azure/GCP, Kubernetes, CI/CD, plus dashboards that turn data into decisions.', log: '$ infra apply --cost readable', price: 'From $10,000' },
 ] as const;
 
 export default function ExpandingAccordion() {
@@ -29,7 +29,7 @@ export default function ExpandingAccordion() {
             onMouseEnter={() => setOpen(i)}
             className={`grain ${p.dark ? 'grain-dark bg-ink text-paper' : 'bg-paper text-ink'} relative min-w-0 flex-1 overflow-hidden border border-ink`}>
             <button type="button" onClick={() => setOpen(i)} aria-expanded={isOpen}
-              aria-label={`${p.title} — ${isOpen ? 'expanded' : 'expand'}`}
+              aria-label={`${p.title}, ${isOpen ? 'expanded' : 'expand'}`}
               className="absolute inset-0 z-20 h-full w-full cursor-pointer text-left">
               <span className="sr-only">{p.title}</span>
             </button>
@@ -51,7 +51,7 @@ export default function ExpandingAccordion() {
                   <p className={`mt-5 border-t pt-4 font-kicker text-[12px] ${p.dark ? 'border-paper/15 text-paper/55' : 'border-ink/15 text-ink/55'}`}>
                     {p.log}<span className="ml-2 text-signal">▸ ok</span>
                   </p>
-                  <Link to="/contact" data-cursor="Start"
+                  <Link to="/contact"
                     className="group relative z-30 mt-6 inline-flex items-center gap-2 font-kicker text-[12px] uppercase tracking-[0.14em] text-signal">
                     Start here <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </Link>

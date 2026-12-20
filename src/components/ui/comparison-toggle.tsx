@@ -6,11 +6,11 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 const ROWS: [string, string, string][] = [
   ['New lead arrives', 'Sits in the inbox until someone notices', 'Qualified, enriched and drafted in minutes'],
-  ['Follow-up', 'Depends on memory and sticky notes', 'Sent on schedule, every time, logged'],
+  ['Follow up', 'Depends on memory and sticky notes', 'Sent on schedule, every time, logged'],
   ['CRM updates', 'Re-typed at the end of a long day', 'Written by the agent as work happens'],
   ['Status reports', 'Assembled by hand every Monday', 'Delivered automatically, same format'],
   ['After hours', 'Waits until morning', 'Agent works; human approves in the morning'],
-  ['Audit trail', '“Who sent that?” — nobody knows', 'Every action logged with its reasoning'],
+  ['Audit trail', '“Who sent that?”, nobody knows', 'Every action logged with its reasoning'],
 ];
 
 /** Manual vs Agent before/after toggle (21st.dev comparison pattern). */

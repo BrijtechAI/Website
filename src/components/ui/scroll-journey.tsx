@@ -5,10 +5,10 @@ import { Inbox, Database, CalendarCheck, PartyPopper } from 'lucide-react';
 /* Scroll-scrubbed pinned journey: inbox -> CRM -> calendar -> booked.
    Original adaptation of a scroll-film hero mechanic, typographic panels only. */
 const STAGES = [
-  { icon: Inbox, time: '09:02', title: 'The inbox', serif: 'a lead lands', body: 'Website form, WhatsApp or email — the agent reads it the second it arrives, qualifies budget and timeline, and starts the run.', lines: ['New enquiry — “Need an agent for lead follow-up”', 'Budget signal: stated · Timeline: this quarter', 'Intent: high — route to sales workflow'] },
+  { icon: Inbox, time: '09:02', title: 'The inbox', serif: 'a lead lands', body: 'Website form, WhatsApp or email, the agent reads it the second it arrives, qualifies budget and timeline, and starts the run.', lines: ['New enquiry · “Need an agent for lead follow up”', 'Budget signal: stated · Timeline: this quarter', 'Intent: high, route to sales workflow'] },
   { icon: Database, time: '09:03', title: 'The CRM', serif: 'record created', body: 'No copy-paste. The contact, company and conversation land in your CRM with owner assigned and notes attached.', lines: ['crm.lookup(contact) → no match', 'crm.create(record, owner: sales)', 'Notes + source attached automatically'] },
-  { icon: CalendarCheck, time: '09:04', title: 'The calendar', serif: 'slots proposed', body: 'The agent checks real availability, drafts a reply in your tone, and proposes two slots in the client’s timezone.', lines: ['calendar.check(2 slots, client timezone)', 'Reply drafted — your tone, their context', 'Awaiting your one-tap approval'] },
-  { icon: PartyPopper, time: '09:05', title: 'Booked', serif: 'three minutes later', body: 'You approve once. The agent sends, books, updates the CRM, and follows up politely if they go quiet.', lines: ['✓ Reply sent · meeting booked', '✓ CRM updated · reminder scheduled', '✓ Every step in the audit log'] },
+  { icon: CalendarCheck, time: '09:04', title: 'The calendar', serif: 'slots proposed', body: 'The agent checks real availability, drafts a reply in your tone, and proposes two slots in the client’s timezone.', lines: ['calendar.check(2 slots, client timezone)', 'Reply drafted, your tone, their context', 'Awaiting your one tap approval'] },
+  { icon: PartyPopper, time: '09:05', title: 'Booked', serif: 'three minutes later', body: 'You approve once. The agent sends, books, updates the CRM, and follows up politely if they go quiet.', lines: ['✓ Reply sent, meeting booked', '✓ CRM updated, reminder scheduled', '✓ Every step in the audit log'] },
 ];
 
 function StagePanel({ s, i, total, progress }: { s: typeof STAGES[number]; i: number; total: number; progress: MotionValue<number> }) {
@@ -73,7 +73,7 @@ export default function ScrollJourney() {
             Inbox CRM Calendar Booked
           </motion.p>
           <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col">
-            <p className="font-kicker text-[11px] uppercase tracking-[0.22em] text-paper/60"><span className="text-signal">04</span>&nbsp;&nbsp;One workflow, scrubbed — keep scrolling</p>
+            <p className="font-kicker text-[11px] uppercase tracking-[0.22em] text-paper/60"><span className="text-signal">04</span>&nbsp;&nbsp;One workflow, scrubbed, keep scrolling</p>
             <h2 className="mt-4 max-w-4xl font-display text-4xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-6xl">
               A lead lands. <span className="font-serif font-normal normal-case italic tracking-normal text-signal">Scroll it</span> to booked.
             </h2>

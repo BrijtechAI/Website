@@ -36,7 +36,7 @@ const Hero: React.FC = () => {
               transition={{ duration: 0.6, delay: 0.2 }}
             >
               <Brain className="w-4 h-4 animate-pulse-slow" />
-              <span>Remote-first studio · Clients worldwide</span>
+              <span>Remote first studio · Clients worldwide</span>
             </motion.div>
 
             {/* Main Headline */}
@@ -57,8 +57,8 @@ const Hero: React.FC = () => {
               animate={heroVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
               transition={{ duration: 0.8, delay: 0.4 }}
             >
-              BrijTech is a remote-first AI and software development studio
-              building web, mobile and AI products for clients worldwide —
+              BrijTech is a remote first AI and software development studio
+              building web, mobile and AI products for clients worldwide, 
               with daily timezone overlap and USD pricing.
             </motion.p>
 
@@ -122,7 +122,7 @@ const Hero: React.FC = () => {
             <div className="w-full max-w-[1000px] h-full flex items-center justify-center">
               <motion.img
                 src={publicUrl('bridge img.png')}
-                alt="Futuristic AI Bridge - Bridging Technology Gaps with AI"
+                alt="Futuristic AI Bridge, bridging Technology Gaps with AI"
                 className="w-full h-full max-w-4xl object-contain"
                 whileHover={{ scale: 1.05 }}
                 transition={{ duration: 0.3 }}
@@ -140,7 +140,7 @@ const Hero: React.FC = () => {
           transition={{ duration: 0.8, delay: 1 }}
         >
           {[
-            { icon: Users, number: 'Remote', label: 'Remote-first studio' },
+            { icon: Users, number: 'Remote', label: 'Remote first studio' },
             { icon: Award, number: 'Global', label: 'Clients across time zones' },
             { icon: TrendingUp, number: 'USD', label: 'Clear, upfront pricing' },
             { icon: CheckCircle, number: '1 day', label: 'Response within 1 business day' },

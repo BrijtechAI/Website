@@ -68,7 +68,7 @@ const CalendlyBooking: React.FC<CalendlyBookingProps> = ({
                     Schedule Consultation
                   </h3>
                   <p className="text-sm text-gray-600 dark:text-gray-400">
-                    Book a free 30-minute consultation
+                    Book a free 30 minute consultation
                   </p>
                 </div>
               </div>
@@ -87,7 +87,7 @@ const CalendlyBooking: React.FC<CalendlyBookingProps> = ({
               <div className="flex items-center space-x-3">
                 <Clock className="w-5 h-5 text-primary" />
                 <span className="text-sm text-gray-700 dark:text-gray-300">
-                  30-minute free consultation
+                  30 minute free consultation
                 </span>
               </div>
               <div className="flex items-center space-x-3">
@@ -99,7 +99,7 @@ const CalendlyBooking: React.FC<CalendlyBookingProps> = ({
               <div className="flex items-center space-x-3">
                 <Mail className="w-5 h-5 text-accent" />
                 <span className="text-sm text-gray-700 dark:text-gray-300">
-                  Follow-up resources provided
+                  Follow up resources provided
                 </span>
               </div>
             </div>

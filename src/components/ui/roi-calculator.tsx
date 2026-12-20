@@ -5,7 +5,7 @@ import { ArrowUpRight } from 'lucide-react';
 /**
  * ROI calculator: hours/week × people × hourly cost → estimated annual
  * cost of the manual workflow and the share an agent could take on.
- * Clearly labelled an estimate — no promised savings.
+ * Clearly labelled an estimate, no promised savings.
  */
 export default function RoiCalculator({ compact = false }: { compact?: boolean }) {
   const [hours, setHours] = useState(10);
@@ -53,7 +53,7 @@ export default function RoiCalculator({ compact = false }: { compact?: boolean }
         {!compact && (
           <p className="text-sm leading-relaxed text-ink/60">
             Drag the sliders to your real numbers. The estimate assumes 52 working weeks and
-            that the automatable share is genuinely repetitive — we validate both on a call
+            that the automatable share is genuinely repetitive, we validate both on a call
             before quoting anything.
           </p>
         )}
@@ -72,13 +72,12 @@ export default function RoiCalculator({ compact = false }: { compact?: boolean }
               <p className="mt-1.5 font-display text-3xl font-extrabold tracking-tight">~{pilotMonths} mo</p>
             </div>
           </div>
-          <Link to={`/contact?message=${encodeURIComponent(`ROI estimate: ${hours}h/week × ${people} people at $${rate}/h — about ${money(automatable)}/yr automatable. We would like to scope a pilot.`)}`}
-            data-cursor="Scope it"
+          <Link to={`/contact?message=${encodeURIComponent(`ROI estimate: ${hours}h/week × ${people} people at $${rate}/h, about ${money(automatable)}/yr automatable. We would like to scope a pilot.`)}`}
             className="group mt-9 inline-flex items-center gap-2 bg-signal px-7 py-4 font-kicker text-[13px] font-medium uppercase tracking-[0.12em] text-ink">
             Scope my pilot <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
           <p className="mt-5 font-kicker text-[11px] uppercase tracking-[0.14em] text-paper/45">
-            Estimate only — not a quote or a savings guarantee
+            Estimate only, not a quote or a savings guarantee
           </p>
         </div>
       </div>

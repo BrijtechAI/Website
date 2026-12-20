@@ -69,21 +69,21 @@ function Tag({ children, dark = false }: { children: React.ReactNode; dark?: boo
 export default function BentoFeatures() {
   return (
     <div className="grid gap-5 md:grid-cols-4">
-      {/* Lead follow-up — wide, with live-feeling log */}
+      {/* Lead follow up, wide, with live-feeling log */}
       <Cell className="md:col-span-2 md:row-span-2" dark>
-        <Tag dark>Lead follow-up</Tag>
+        <Tag dark>Lead follow up</Tag>
         <h3 className="mt-5 font-display text-4xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-5xl">
           Answered in<br />
           <span className="font-serif font-normal normal-case italic tracking-normal text-signal">minutes,</span> not days.
         </h3>
         <p className="mt-4 max-w-md leading-relaxed text-paper/70">
-          Every enquiry qualified, answered in your tone and booked into your calendar — while your team does the work only humans should.
+          Every enquiry qualified, answered in your tone and booked into your calendar, while your team does the work only humans should.
         </p>
         <div className="mt-auto pt-10 font-kicker text-[12.5px] leading-loose text-paper/65">
           <p><span className="text-signal">09:02</span> lead.received → qualify(budget, timeline)</p>
           <p><span className="text-signal">09:03</span> crm.create + owner.assign</p>
           <p><span className="text-signal">09:04</span> reply.draft → approval.requested</p>
-          <p><span className="text-signal">09:05</span> sent · booked · logged ✓</p>
+          <p><span className="text-signal">09:05</span> sent, booked, logged ✓</p>
         </div>
       </Cell>
 
@@ -132,10 +132,10 @@ export default function BentoFeatures() {
           <p>“Send me the quote”</p>
           <p className="text-signal">→ crm.note + quote.draft</p>
         </div>
-        <p className="mt-4 text-sm leading-relaxed text-ink/70">No copy-pasting between chat threads and spreadsheets.</p>
+        <p className="mt-4 text-sm leading-relaxed text-ink/70">No copy pasting between chat threads and spreadsheets.</p>
       </Cell>
 
-      {/* Guardrails — wide */}
+      {/* Guardrails, wide */}
       <Cell className="md:col-span-2" delay={0.08}>
         <Tag>Guardrails</Tag>
         <div className="mt-4 grid gap-6 sm:grid-cols-2">
@@ -167,7 +167,7 @@ export default function BentoFeatures() {
           Weekly numbers pulled from your systems, summarised in plain language, delivered where your team already looks.
         </p>
         <p className="mt-6 font-kicker text-[12px] text-paper/55">
-          mon 08:00 · report.compile → <span className="text-signal">delivered ✓</span>
+          mon 08:00, report.compile → <span className="text-signal">delivered ✓</span>
         </p>
       </Cell>
     </div>

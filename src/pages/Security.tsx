@@ -33,7 +33,7 @@ const Security: React.FC = () => {
       title: 'Infrastructure Security',
       description: 'Secure cloud infrastructure and hosting',
       features: [
-        'AWS/Azure enterprise-grade security',
+        'AWS/Azure enterprise grade security',
         'Network segmentation and firewalls',
         'DDoS protection and monitoring',
         'Regular security patches and updates',
@@ -45,7 +45,7 @@ const Security: React.FC = () => {
       title: 'Monitoring & Compliance',
       description: 'Monitoring and incident response appropriate to your deployment',
       features: [
-        'Real-time security monitoring',
+        'Real time security monitoring',
         'Automated threat detection',
         'Security incident response procedures',
         'Documented security practices',
@@ -56,7 +56,7 @@ const Security: React.FC = () => {
 
   const certifications = [
     { name: 'Encryption in Transit', description: 'TLS for data moving between users, apps and APIs' },
-    { name: 'Access Controls', description: 'Least-privilege access and strong authentication where supported' },
+    { name: 'Access Controls', description: 'Least privilege access and strong authentication where supported' },
     { name: 'Secure Development', description: 'Code review, dependency updates and vulnerability scanning' },
     { name: 'Privacy by Design', description: 'Data minimisation and clear retention choices for client projects' },
     { name: 'Backups & Recovery', description: 'Backup and recovery planning appropriate to each deployment' },
@@ -108,7 +108,7 @@ const Security: React.FC = () => {
               Security & <span className="gradient-text">Compliance</span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              How we approach security on client projects — practical controls, honest limits, and clear communication.
+              How we approach security on client projects, practical controls, honest limits, and clear communication.
             </p>
           </motion.div>
 
@@ -116,7 +116,7 @@ const Security: React.FC = () => {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
               { number: 'TLS', label: 'Encryption in transit' },
-              { number: 'Access', label: 'Least-privilege controls' },
+              { number: 'Access', label: 'Least privilege controls' },
               { number: 'Review', label: 'Code & dependency checks' },
               { number: '1 day', label: 'Security reply target' },
             ].map((stat, index) => (

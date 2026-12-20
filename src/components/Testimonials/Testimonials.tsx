@@ -13,19 +13,19 @@ const steps = [
     icon: Search,
     title: '1. Discovery call',
     description:
-      'A free 30-minute call to understand your product, timeline and budget. We reply within 1 business day and tell you honestly if we are not the right fit.',
+      'A free 30 minute call to understand your product, timeline and budget. We reply within 1 business day and tell you honestly if we are not the right fit.',
   },
   {
     icon: PenTool,
     title: '2. Scope & USD quote',
     description:
-      'A written scope with milestones, timeline and a clear price in USD — projects typically start from $8,000. No surprise line items later.',
+      'A written scope with milestones, timeline and a clear price in USD, projects typically start from $8,000. No surprise line items later.',
   },
   {
     icon: Code2,
     title: '3. Build with weekly demos',
     description:
-      'Agile, remote-first delivery with daily overlap with your working day. You see working software every week.',
+      'Agile, remote first delivery with daily overlap with your working day. You see working software every week.',
   },
   {
     icon: Rocket,
@@ -50,7 +50,7 @@ const Testimonials: React.FC = () => {
             How Working With <span className="gradient-text">BrijTech</span> Works
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
-            A remote-first studio working with clients across time zones worldwide —
+            A remote first studio working with clients across time zones worldwide, 
             clear scope, USD pricing and regular demos from first call to launch.
           </p>
         </motion.div>

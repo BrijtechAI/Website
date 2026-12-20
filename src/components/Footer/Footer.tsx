@@ -27,7 +27,7 @@ const Footer: React.FC = () => {
 
   return (
     <footer ref={ref} className="grain grain-dark relative overflow-hidden bg-ink text-paper">
-      <Link to="/contact" data-cursor="Start" aria-label="Start a project"
+      <Link to="/contact" aria-label="Start a project"
         className="relative z-10 block border-b border-paper/15 bg-signal py-3 text-ink transition-colors hover:bg-paper">
         <VelocityMarquee items={['Start a project', 'Book a free call', 'Automate the busywork', 'Reply within 1 business day']} />
       </Link>
@@ -35,12 +35,12 @@ const Footer: React.FC = () => {
         <div className="grid gap-12 border-b border-paper/15 pb-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Logo variant="paper" size={38} animate="hover" />
-            <p className="mt-6 font-kicker text-[11px] uppercase tracking-[0.2em] text-signal">AI-first development studio</p>
+            <p className="mt-6 font-kicker text-[11px] uppercase tracking-[0.2em] text-signal">AI first development studio</p>
             <p className="mt-5 max-w-md font-display text-3xl font-bold leading-[1.05] tracking-tight">
               One team.<br /><span className="font-serif font-normal italic text-signal">Working worldwide.</span>
             </p>
             <div className="mt-8 space-y-1.5 font-kicker text-[13px] text-paper/70">
-              <p>Remote-first · Working worldwide</p>
+              <p>Remote first · Working worldwide</p>
               <p><a className="underline decoration-signal underline-offset-4 hover:text-signal" href="mailto:support@brijtech.in">support@brijtech.in</a></p>
               <p><a className="hover:text-signal" href="tel:+919782174123">+91 9782174123</a> · Reply within 1 business day</p>
             </div>
@@ -71,7 +71,7 @@ const Footer: React.FC = () => {
         </div>
 
         <motion.div aria-hidden style={{ y: wordY, opacity: wordOpacity }}
-          className="flex select-none items-center gap-[2.5vw] whitespace-nowrap py-8 font-display text-[clamp(2.6rem,10vw,10rem)] font-extrabold leading-[0.85] tracking-[-0.05em] text-paper">
+          className="flex select-none items-center gap-[2.5vw] whitespace-nowrap pb-4 pt-8 font-display text-[clamp(2.6rem,10vw,10rem)] font-extrabold leading-[1.05] tracking-[-0.05em] text-paper">
           <motion.span
             initial={reduce ? false : { rotate: -14, scale: 0.7, opacity: 0 }}
             whileInView={{ rotate: 0, scale: 1, opacity: 1 }}
@@ -80,7 +80,7 @@ const Footer: React.FC = () => {
             className="shrink-0">
             <LogoMark variant="paper" size="clamp(2.6rem,10vw,10rem)" animate="idle" />
           </motion.span>
-          <span className="flex overflow-hidden">
+          <span className="-mb-[0.24em] flex overflow-hidden pb-[0.24em] pt-[0.06em]">
             {'brijtech'.split('').map((ch, i) => (
               <motion.span key={i} className={`inline-block ${ch === 'i' ? 'text-signal' : ''}`}
                 initial={reduce ? false : { y: '70%', opacity: 0 }}
@@ -91,9 +91,9 @@ const Footer: React.FC = () => {
               </motion.span>
             ))}
             <motion.span className="inline-block text-signal"
-              initial={reduce ? false : { y: '105%', scale: 0 }}
+              initial={reduce ? false : { y: '60%', scale: 0.4 }}
               whileInView={{ y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.15 }}
+              viewport={{ once: true, amount: 0 }}
               transition={{ type: 'spring', stiffness: 300, damping: 14, delay: 0.5 }}>
               .
             </motion.span>

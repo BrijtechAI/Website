@@ -2,7 +2,7 @@ import { useId, useRef } from "react";
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
 
 /* Adapted from a 21st.dev community component ("neon-script-partners").
- * Original invented partner brands are replaced with BrijTech capabilities —
+ * Original invented partner brands are replaced with BrijTech capabilities, 
  * nothing here claims to be a client or partner. The handwritten orange word
  * runs behind the type and past both edges; fine grain sits unscaled on top;
  * the typeset row drifts with scroll. */
@@ -46,7 +46,7 @@ export function NeonScriptPartners() {
       <span aria-hidden className="pointer-events-none absolute inset-0 z-[1] opacity-[0.22] mix-blend-multiply" style={{ backgroundImage: GRAIN, backgroundSize: "120px 120px" }} />
       <div className="mx-auto w-full max-w-6xl px-6">
         <p className="relative z-10 mb-8 font-kicker text-[11px] uppercase tracking-[0.2em] text-neutral-500">
-          <span className="text-[#ff6a13]">●</span> Capabilities, not logos — ask us for verifiable work
+          <span className="text-[#ff6a13]">●</span> Capabilities, not logos, ask us for verifiable work
         </p>
         <div className="relative z-10 grid gap-10 md:grid-cols-12 md:gap-8">
           <motion.h2 initial={reduce ? false : { opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.5 }} transition={{ duration: 0.7, ease: EASE }}
@@ -56,8 +56,8 @@ export function NeonScriptPartners() {
           </motion.h2>
           <motion.p initial={reduce ? false : { opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.5 }} transition={{ duration: 0.7, delay: 0.1, ease: EASE }}
             className="max-w-sm self-start font-body text-[15px] leading-relaxed text-neutral-700 md:col-span-4 md:col-start-9 md:text-[16px]">
-            One senior remote-first team, overlapping your working day wherever you are.
-            Agents and automation first — custom software when the workflow needs a product around it.
+            One senior remote first team, overlapping your working day wherever you are.
+            Agents and automation first, custom software when the workflow needs a product around it.
           </motion.p>
         </div>
         <Lettering write={reduce || inView} reduce={reduce} />

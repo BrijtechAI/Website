@@ -3,9 +3,9 @@ import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } f
 
 /* Exploded agent stack: scroll/drag separates the layers, an "autonomy"
    f-stop slider (Assist -> Copilot -> Autopilot) changes spacing + labels.
-   Original adaptation of a scroll-driven lens mechanic — not a lens. */
+   Original adaptation of a scroll-driven lens mechanic, not a lens. */
 const LAYERS = [
-  { name: 'Interface', desc: 'Chat, WhatsApp, dashboard — where your team talks to it', tag: 'you see this' },
+  { name: 'Interface', desc: 'Chat, WhatsApp, dashboard, where your team talks to it', tag: 'you see this' },
   { name: 'Agent', desc: 'Reasoning, planning, drafting in your tone', tag: 'the brain' },
   { name: 'Tools', desc: 'CRM, email, calendar, billing, your APIs', tag: 'the hands' },
   { name: 'Data', desc: 'Your docs and records, retrieved with citations', tag: 'the memory' },
@@ -15,7 +15,7 @@ const LAYERS = [
 const MODES = [
   { label: 'Assist', note: 'Agent drafts. Human does everything else.', max: 34 },
   { label: 'Copilot', note: 'Agent acts on low-risk steps, asks on the rest.', max: 66 },
-  { label: 'Autopilot', note: 'Agent runs end-to-end inside guardrails you set.', max: 100 },
+  { label: 'Autopilot', note: 'Agent runs end to end inside guardrails you set.', max: 100 },
 ];
 
 function Layer({ l, i, progress, autonomy }: { l: typeof LAYERS[number]; i: number; progress: MotionValue<number>; autonomy: number }) {
@@ -60,7 +60,7 @@ export default function ExplodedStack() {
         <h3 className="mt-3 font-display text-4xl font-extrabold uppercase tracking-tight md:text-5xl">
           {mode.label}<span className="text-signal">.</span>
         </h3>
-        <p className="mt-4 max-w-md text-lg leading-relaxed text-ink/70">{mode.note} You choose where the dial sits — per workflow, per action type. Guardrails and approvals never leave the stack.</p>
+        <p className="mt-4 max-w-md text-lg leading-relaxed text-ink/70">{mode.note} You choose where the dial sits, per workflow, per action type. Guardrails and approvals never leave the stack.</p>
         <label className="mt-8 block">
           <span className="sr-only">Autonomy level</span>
           <input type="range" min={0} max={100} value={autonomy} onChange={(e) => setAutonomy(Number(e.target.value))}

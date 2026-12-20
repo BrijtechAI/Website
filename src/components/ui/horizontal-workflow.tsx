@@ -5,12 +5,12 @@ import { ArrowUpRight } from 'lucide-react';
 
 /** Pinned horizontal-scroll process (21st.dev "scroll area" pattern).
  *  Vertical scroll drives translateX on desktop; mobile and reduced-motion
- *  get a plain vertical stack — no horizontal overflow anywhere. */
+ *  get a plain vertical stack, no horizontal overflow anywhere. */
 const PANELS = [
-  { n: '01', title: 'Map', serif: 'the workflow', when: 'Week 1', log: '$ audit --workflow lead-followup', body: 'We audit the workflow or product idea, find the highest-value automation, and scope a fixed pilot. No 80-page deck — a map you can argue with.' },
-  { n: '02', title: 'Build', serif: 'in the open', when: 'Weeks 2–6', log: '$ agent deploy --env staging', body: 'Weekly demos in your timezone. You see working software wired into your real tools, not status slides about working software.' },
-  { n: '03', title: 'Approve', serif: 'every step', when: 'Human-in-the-loop', log: '$ approval.request(customer-facing)', body: 'Humans approve anything customer-facing. Logs, tests and docs ship with the code, so you can see exactly what the agent did and why.' },
-  { n: '04', title: 'Scale', serif: 'what pays', when: 'Ongoing', log: '$ expand --next-workflow', body: 'Expand to the next workflow or product surface, with support and maintenance priced upfront — only once the pilot has paid for itself.' },
+  { n: '01', title: 'Map', serif: 'the workflow', when: 'Week 1', log: '$ audit --workflow lead-followup', body: 'We audit the workflow or product idea, find the highest-value automation, and scope a fixed pilot. No 80-page deck, a map you can argue with.' },
+  { n: '02', title: 'Build', serif: 'in the open', when: 'Weeks 2 to 6', log: '$ agent deploy --env staging', body: 'Weekly demos in your timezone. You see working software wired into your real tools, not status slides about working software.' },
+  { n: '03', title: 'Approve', serif: 'every step', when: 'Human in the loop', log: '$ approval.request(customer facing)', body: 'Humans approve anything customer facing. Logs, tests and docs ship with the code, so you can see exactly what the agent did and why.' },
+  { n: '04', title: 'Scale', serif: 'what pays', when: 'Ongoing', log: '$ expand --next-workflow', body: 'Expand to the next workflow or product surface, with support and maintenance priced upfront, only once the pilot has paid for itself.' },
 ];
 
 function Panel({ p }: { p: (typeof PANELS)[number] }) {
@@ -67,7 +67,7 @@ export default function HorizontalWorkflow() {
           <span className="font-serif font-normal normal-case italic tracking-normal text-signal">Proof before scale.</span>
         </h2>
         <p className="mt-6 max-w-sm leading-relaxed text-ink/70">
-          Four steps from busywork to a system that runs itself — keep scrolling, the process moves sideways.
+          Four steps from busywork to a system that runs itself, keep scrolling, the process moves sideways.
         </p>
       </div>
       <p className="mt-10 hidden font-kicker text-[11px] uppercase tracking-[0.18em] text-ink/50 md:block">

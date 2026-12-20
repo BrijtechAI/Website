@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 
 /**
  * Integrations wall: individually typeset tool names (not logos, not
- * partner claims) — tools we integrate with in client stacks.
+ * partner claims), tools we integrate with in client stacks.
  */
 const TOOLS: { name: string; style: string }[] = [
   { name: 'WhatsApp', style: 'font-display font-extrabold' },
@@ -35,7 +35,6 @@ export default function IntegrationsWall() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.45, delay: (i % 4) * 0.06, ease: [0.22, 1, 0.36, 1] }}
-            data-cursor="Integrate"
             className={`group flex h-24 items-center justify-center px-4 text-center text-2xl text-ink/45 transition-colors duration-300 hover:bg-ink hover:text-paper md:h-28 md:text-[1.7rem] ${
               i % 4 !== 3 ? 'sm:border-r sm:border-ink/15' : ''
             } ${i % 2 === 0 ? 'border-r border-ink/15 sm:border-r' : ''} ${i < 12 ? 'border-b border-ink/15' : ''}`}>
@@ -46,7 +45,7 @@ export default function IntegrationsWall() {
         ))}
       </div>
       <p className="mt-4 font-kicker text-[11px] uppercase tracking-[0.16em] text-ink/50">
-        Works with your stack — integrations we build, not partnerships we claim. Don’t see your tool? If it has an API, it connects.
+        Works with your stack, integrations we build, not partnerships we claim. Don’t see your tool? If it has an API, it connects.
       </p>
     </div>
   );

@@ -8,17 +8,17 @@ import { LogoMark } from '@/components/Logo/Logo';
 type Node = { id: string; label: string; ring: 0 | 1 | 2; detail: string };
 const RINGS = ['Models', 'Tools', 'Workflows'] as const;
 const NODES: Node[] = [
-  { id: 'llm', label: 'LLM', ring: 0, detail: 'Reasoning and drafting — replies, summaries, classification, in your tone.' },
+  { id: 'llm', label: 'LLM', ring: 0, detail: 'Reasoning and drafting, replies, summaries, classification, in your tone.' },
   { id: 'rag', label: 'RAG', ring: 0, detail: 'Your docs and knowledge base, retrieved with citations so answers stay grounded.' },
-  { id: 'vision', label: 'Vision', ring: 0, detail: 'Reads invoices, IDs, screenshots and forms — structured data out.' },
+  { id: 'vision', label: 'Vision', ring: 0, detail: 'Reads invoices, IDs, screenshots and forms, structured data out.' },
   { id: 'crm', label: 'CRM', ring: 1, detail: 'Records created, updated and assigned. No copy-paste, no stale pipelines.' },
-  { id: 'email', label: 'Email', ring: 1, detail: 'Triage, drafts and follow-ups from the inbox your team already lives in.' },
+  { id: 'email', label: 'Email', ring: 1, detail: 'Triage, drafts and follow ups from the inbox your team already lives in.' },
   { id: 'calendar', label: 'Calendar', ring: 1, detail: 'Real availability, timezone-aware proposals, reminders that actually fire.' },
   { id: 'billing', label: 'Billing', ring: 1, detail: 'Invoices issued, payments chased politely, exceptions flagged to a human.' },
-  { id: 'leads', label: 'Lead follow-up', ring: 2, detail: 'Qualify, reply, book — in minutes, with your approval before anything sends.' },
+  { id: 'leads', label: 'Lead follow up', ring: 2, detail: 'Qualify, reply, book, in minutes, with your approval before anything sends.' },
   { id: 'support', label: 'Support copilot', ring: 2, detail: 'Drafts grounded in your help centre; agents approve, edit, send.' },
   { id: 'docs', label: 'Document ops', ring: 2, detail: 'Extract, validate and file documents into the systems that need them.' },
-  { id: 'ops', label: 'Internal ops', ring: 2, detail: 'Reports, approvals and hand-offs between teams — logged to the last step.' },
+  { id: 'ops', label: 'Internal ops', ring: 2, detail: 'Reports, approvals and hand offs between teams, logged to the last step.' },
 ];
 const RADII = [24, 37, 48]; // % of half-size
 const SPEEDS = [0.05, -0.035, 0.022]; // rad/s
@@ -82,7 +82,7 @@ export default function OrchestrationOrbit() {
         })}
       </div>
       <div className="lg:col-span-5">
-        <p className="font-kicker text-[11px] uppercase tracking-[0.22em] text-ink/55">Ring 0{selected.ring + 1} — {RINGS[selected.ring]}</p>
+        <p className="font-kicker text-[11px] uppercase tracking-[0.22em] text-ink/55">Ring 0{selected.ring + 1}, {RINGS[selected.ring]}</p>
         <AnimatePresence mode="wait">
           <motion.div key={selected.id} initial={reduce ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, y: -10 }} transition={{ duration: 0.3 }}>
             <h3 className="mt-3 font-display text-4xl font-extrabold uppercase tracking-tight md:text-5xl">{selected.label}</h3>

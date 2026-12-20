@@ -24,7 +24,7 @@ const ServiceDetail: React.FC = () => {
             <Breadcrumb trail={[['Home', '/'], ['Services', '/services'], [s.title, `/services/${s.slug}`]]} />
           </div>
           <motion.div initial={reduce ? false : { opacity: 0, y: 34 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: EASE }}>
-            <Kicker n={`/${s.n}`} dark={s.dark}>Service — working worldwide</Kicker>
+            <Kicker n={`/${s.n}`} dark={s.dark}>Service, working worldwide</Kicker>
             <h1 className="mt-5 font-display text-[clamp(2.8rem,8vw,6.5rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.04em]">
               {s.title}<br />
               <span className="font-serif font-normal normal-case italic tracking-normal text-signal">{s.serif}</span>
@@ -35,7 +35,7 @@ const ServiceDetail: React.FC = () => {
                 <p className="font-kicker text-[11px] uppercase tracking-[0.18em] text-signal">Starting price</p>
                 <p className="mt-2 font-display text-4xl font-extrabold tracking-tight">From <Counter value={s.price} prefix="$" /></p>
                 <p className={`mt-2 font-kicker text-[12px] uppercase tracking-[0.12em] ${s.dark ? 'text-paper/60' : 'text-ink/60'}`}>{s.timeline} · USD · Fixed scope</p>
-                <Link to={`/contact?message=${encodeURIComponent(`I am interested in ${s.title} (${s.priceLabel}). `)}`} data-cursor="Start"
+                <Link to={`/contact?message=${encodeURIComponent(`I am interested in ${s.title} (${s.priceLabel}). `)}`}
                   className="group mt-6 inline-flex items-center gap-2 bg-signal px-6 py-3.5 font-kicker text-[13px] font-medium uppercase tracking-[0.12em] text-ink">
                   Start with this <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
@@ -125,7 +125,7 @@ const ServiceDetail: React.FC = () => {
           <Kicker n="●">Keep exploring</Kicker>
           <div className="mt-8 border-t border-ink">
             {others.map((o) => (
-              <Link key={o.slug} to={`/services/${o.slug}`} data-cursor="Open"
+              <Link key={o.slug} to={`/services/${o.slug}`}
                 className="group grid items-baseline gap-2 border-b border-ink/20 py-5 transition-colors hover:bg-ink hover:text-paper md:grid-cols-12 md:px-4">
                 <span className="font-kicker text-sm text-signal md:col-span-1">/{o.n}</span>
                 <span className="font-display text-3xl font-bold tracking-tight md:col-span-6">

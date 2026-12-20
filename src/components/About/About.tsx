@@ -7,12 +7,12 @@ const About: React.FC = () => {
     {
       icon: Target,
       title: 'Our Mission',
-      description: 'To innovate and empower businesses with next-generation technology solutions that drive sustainable growth and competitive advantage.'
+      description: 'To innovate and empower businesses with next generation technology solutions that drive sustainable growth and competitive advantage.'
     },
     {
       icon: Eye,
       title: 'Our Vision',
-      description: 'To be a trusted remote-first engineering partner for ambitious teams around the world.'
+      description: 'To be a trusted remote first engineering partner for ambitious teams around the world.'
     },
     {
       icon: Heart,
@@ -40,7 +40,7 @@ const About: React.FC = () => {
             About <span className="gradient-text">BrijTech</span>
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
-            BrijTech is a remote-first software development studio working
+            BrijTech is a remote first software development studio working
             with clients across time zones worldwide on AI, web and mobile products.
           </p>
         </motion.div>
@@ -86,7 +86,7 @@ const About: React.FC = () => {
         >
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {[
-              { number: 'Remote', label: 'Remote-first studio' },
+              { number: 'Remote', label: 'Remote first studio' },
               { number: 'Global', label: 'Clients across time zones' },
               { number: 'Overlap', label: 'Daily timezone overlap' },
               { number: 'USD', label: 'Transparent pricing' },

@@ -11,18 +11,18 @@ const Services: React.FC = () => {
     {
       icon: Code2,
       title: 'Custom Software Development',
-      description: 'Scalable enterprise solutions built with cutting-edge technologies and best practices for maximum performance and reliability.',
-      features: ['Full-stack Development', 'Microservices Architecture', 'API Integration', 'Performance Optimization'],
+      description: 'Scalable enterprise solutions built with cutting edge technologies and best practices for maximum performance and reliability.',
+      features: ['Full stack Development', 'Microservices Architecture', 'API Integration', 'Performance Optimization'],
       gradient: 'brand-gradient-primary',
       percentage: 'Custom'
     },
     {
       icon: Smartphone,
       title: 'Web & Mobile App Development',
-      description: 'Cross-platform applications using React, Next.js, React Native, and Flutter for seamless user experiences across all devices.',
-      features: ['Responsive Design', 'Cross-platform Apps', 'PWA Development', 'App Store Publishing'],
+      description: 'Cross platform applications using React, Next.js, React Native, and Flutter for seamless user experiences across all devices.',
+      features: ['Responsive Design', 'Cross platform Apps', 'PWA Development', 'App Store Publishing'],
       gradient: 'brand-gradient-secondary',
-      percentage: 'Cross-platform'
+      percentage: 'Cross platform'
     },
     {
       icon: Cloud,
@@ -38,12 +38,12 @@ const Services: React.FC = () => {
       description: 'Intelligent solutions including predictive analytics, chatbots, and automated workflows powered by machine learning algorithms.',
       features: ['Predictive Analytics', 'Natural Language Processing', 'Computer Vision', 'Process Automation'],
       gradient: 'brand-gradient-secondary',
-      percentage: 'AI-first'
+      percentage: 'AI first'
     },
     {
       icon: Palette,
       title: 'UI/UX Design & Strategy',
-      description: 'Futuristic design thinking and product strategy focused on user-centric experiences that drive engagement and conversion.',
+      description: 'Futuristic design thinking and product strategy focused on user centric experiences that drive engagement and conversion.',
       features: ['User Research', 'Design Systems', 'Prototyping', 'Usability Testing'],
       gradient: 'brand-gradient-primary',
       percentage: 'Design'
@@ -52,7 +52,7 @@ const Services: React.FC = () => {
       icon: BarChart3,
       title: 'Data Analytics',
       description: 'Transform your data into actionable insights with advanced analytics and visualization tools that drive business growth.',
-      features: ['Data Visualization', 'Business Intelligence', 'Real-time Analytics', 'Data Mining'],
+      features: ['Data Visualization', 'Business Intelligence', 'Real time Analytics', 'Data Mining'],
       gradient: 'brand-gradient-secondary',
       percentage: 'Data'
     }

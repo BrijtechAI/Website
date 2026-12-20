@@ -1,9 +1,9 @@
 import { motion, useReducedMotion } from 'framer-motion';
 
 /**
- * BrijTech logo — Aperture B + lowercase wordmark (samples 08 + 07).
+ * BrijTech logo, Aperture B + lowercase wordmark (samples 08 + 07).
  * Mark: two segmented aperture rings form the bowls of a B on a solid
- * stem; one segment is signal orange — the agent in the iris.
+ * stem; one segment is signal orange, the agent in the iris.
  * Wordmark: lowercase "brijtech." in Albert Sans extrabold, orange i
  * and full stop. Animations are transform/opacity only and respect
  * prefers-reduced-motion (see globals.css .bt-aperture-* rules).
@@ -46,14 +46,14 @@ export function LogoMark({
     >
       {/* stem */}
       <rect x="11" y="7" width="8.5" height="50" fill={c.main} />
-      {/* upper aperture bowl — 5 segments */}
+      {/* upper aperture bowl, 5 segments */}
       <g className="bt-bowl bt-bowl-top">
         <circle cx="34" cy="19" r="11" stroke={c.main} strokeWidth="7.5"
           strokeDasharray="9.8 4" transform="rotate(-18 34 19)" />
         {/* orange segment, upper right */}
         <path d="M41.8 11.2 A11 11 0 0 1 44.8 21.3" stroke={c.node} strokeWidth="7.5" />
       </g>
-      {/* lower aperture bowl — 5 segments, larger */}
+      {/* lower aperture bowl, 5 segments, larger */}
       <g className="bt-bowl bt-bowl-bottom">
         <circle cx="36" cy="43.5" r="12.5" stroke={c.main} strokeWidth="7.5"
           strokeDasharray="11.2 4.5" transform="rotate(14 36 43.5)" />
@@ -95,7 +95,7 @@ export function Logo({
       {wordmark && (
         <span
           aria-hidden
-          className={`font-display font-extrabold lowercase leading-none tracking-[-0.045em] ${textColor} ${wordmarkClassName}`}
+          className={`-mb-[0.16em] pb-[0.16em] font-display font-extrabold lowercase leading-[1.08] tracking-[-0.045em] ${textColor} ${wordmarkClassName}`}
           style={{ fontSize: size * 0.8 }}
         >
           {LETTERS.map((ch, i) => (
@@ -131,7 +131,7 @@ export function Wordmark({ variant = 'ink', fontSize, animate = 'none', classNam
   const stagger = !reduce && (animate === 'load' || animate === 'splash');
   const baseDelay = animate === 'splash' ? 0.35 : 0.15;
   return (
-    <span aria-label="brijtech." role="img" className={`font-display font-extrabold lowercase leading-none tracking-[-0.045em] ${textColor} ${className}`} style={fontSize ? { fontSize } : undefined}>
+    <span aria-label="brijtech." role="img" className={`-mb-[0.16em] inline-block pb-[0.16em] font-display font-extrabold lowercase leading-[1.08] tracking-[-0.045em] ${textColor} ${className}`} style={fontSize ? { fontSize } : undefined}>
       {LETTERS.map((ch, i) => (
         <motion.span key={i} aria-hidden className={`inline-block ${ch === 'i' ? 'text-signal' : ''}`}
           initial={stagger ? { y: '55%', opacity: 0 } : false} animate={{ y: 0, opacity: 1 }}
@@ -144,7 +144,7 @@ export function Wordmark({ variant = 'ink', fontSize, animate = 'none', classNam
   );
 }
 
-/** Animated logo lockup — props: size, variant, animate load|hover|idle|splash|none. */
+/** Animated logo lockup, props: size, variant, animate load|hover|idle|splash|none. */
 export function AnimatedLogo(props: {
   size?: number;
   variant?: LogoVariant;

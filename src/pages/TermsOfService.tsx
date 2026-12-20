@@ -82,8 +82,8 @@ const sections: LegalSection[] = [
         <p>Intellectual property rights are handled as follows:</p>
         <List
           items={[
-            'Client retains ownership of their pre-existing intellectual property',
-            'BrijTech retains ownership of our pre-existing tools and methodologies',
+            'Client retains ownership of their pre existing intellectual property',
+            'BrijTech retains ownership of our pre existing tools and methodologies',
             "Custom code developed specifically for client becomes client's property upon full payment",
             'Open source components remain subject to their respective licenses',
             'BrijTech may use general knowledge and experience gained from projects',
@@ -126,7 +126,7 @@ const sections: LegalSection[] = [
           items={[
             'Indirect, incidental, or consequential damages',
             'Loss of profits, data, or business opportunities',
-            'Third-party claims or actions',
+            'Third party claims or actions',
             'Force majeure events beyond our control',
             "Client's failure to follow our recommendations",
           ]}
@@ -164,7 +164,7 @@ const sections: LegalSection[] = [
           <strong>Email:</strong>{' '}
           <a href="mailto:support@brijtech.in">support@brijtech.in</a>
           <br />
-          <strong>Studio:</strong> Remote-first, working worldwide
+          <strong>Studio:</strong> Remote first, working worldwide
         </p>
       </>
     ),

@@ -59,7 +59,7 @@ export default function PaperPlaneSuccess({ active, message, onClose }: { active
               className="max-w-md border border-ink bg-ink p-8 text-center text-paper shadow-[12px_12px_0_#ff6a13]">
               <CheckCircle2 className="mx-auto h-12 w-12 text-signal" />
               <h3 className="mt-5 font-display text-3xl font-extrabold uppercase tracking-tight">Message <span className="font-serif font-normal normal-case italic text-signal">landed.</span></h3>
-              <p className="mt-3 leading-relaxed text-paper/75">{message || 'Thanks — we reply within 1 business day.'}</p>
+              <p className="mt-3 leading-relaxed text-paper/75">{message || 'Thanks, we reply within 1 business day.'}</p>
               <button type="button" onClick={onClose}
                 className="mt-6 bg-signal px-6 py-3.5 font-kicker text-[12px] font-medium uppercase tracking-[0.12em] text-ink">
                 Send another

@@ -77,7 +77,7 @@ const Contact: React.FC = () => {
     {
       icon: MapPin,
       title: 'How We Work',
-      value: 'Remote-first',
+      value: 'Remote first',
       description: 'Working with clients across time zones worldwide'
     }
   ];
@@ -96,7 +96,7 @@ const Contact: React.FC = () => {
             Let's Build the <span className="gradient-text">Future</span> Together
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
-            Ready to transform your business with cutting-edge technology? 
+            Ready to transform your business with cutting edge technology? 
             Let's discuss your project and create something extraordinary
           </p>
         </motion.div>
@@ -305,7 +305,7 @@ const Contact: React.FC = () => {
                 <span>Schedule Free Consultation</span>
               </motion.button>
               <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">
-                Book a 30-minute free consultation with our experts
+                Book a 30 minute free consultation with our experts
               </p>
             </motion.div>
 

@@ -59,17 +59,17 @@ const Contact: React.FC = () => {
   const contactInfo = [
     { icon: Mail, title: 'Email us', value: 'support@brijtech.in', description: 'Send us an email anytime', link: 'mailto:support@brijtech.in' },
     { icon: Phone, title: 'Call us', value: '+91 9782174123', description: 'We reply within 1 business day', link: 'tel:+919782174123' },
-    { icon: Globe, title: 'How we work', value: 'Remote-first, worldwide', description: 'Daily overlap with your working day, wherever you are', link: '#book' },
-    { icon: Clock, title: 'Response time', value: 'Within 1 business day', description: 'Usually faster — with honest next steps, not a pitch', link: '#book' },
+    { icon: Globe, title: 'How we work', value: 'Remote first, worldwide', description: 'Daily overlap with your working day, wherever you are', link: '#book' },
+    { icon: Clock, title: 'Response time', value: 'Within 1 business day', description: 'Usually faster, with honest next steps, not a pitch', link: '#book' },
   ];
 
   return (
     <>
       <PageHero
-        kicker="Contact — reply within 1 business day"
+        kicker="Contact, reply within 1 business day"
         title="Tell us what"
         serif="to automate."
-        body="Tell us about your project. BrijTech is a remote-first studio working with clients across time zones worldwide — we reply within 1 business day, with honest next steps."
+        body="Tell us about your project. BrijTech is a remote first studio working with clients across time zones worldwide, we reply within 1 business day, with honest next steps."
       />
 
       <section className="bg-paper px-5 py-14 md:px-10 md:py-20">
@@ -118,10 +118,10 @@ const Contact: React.FC = () => {
                   <div>
                     <label htmlFor="c-budget" className={labelCls}>Budget range</label>
                     <select id="c-budget" name="budget" value={formData.budget} onChange={handleChange} className={inputCls}>
-                      <option value="8k-15k">$8k - $15k</option>
-                      <option value="15k-25k">$15k - $25k</option>
-                      <option value="25k-50k">$25k - $50k</option>
-                      <option value="50k-100k">$50k - $100k</option>
+                      <option value="8k-15k">$8k to $15k</option>
+                      <option value="15k-25k">$15k to $25k</option>
+                      <option value="25k-50k">$25k to $50k</option>
+                      <option value="50k-100k">$50k to $100k</option>
                       <option value="100k+">$100k+</option>
                     </select>
                   </div>
@@ -150,7 +150,7 @@ const Contact: React.FC = () => {
                     <p className="text-sm">{submitStatus.message}</p>
                   </div>
                 )}
-                <button type="submit" disabled={isSubmitting} data-cursor="Send"
+                <button type="submit" disabled={isSubmitting}
                   className="btn-shine flex w-full items-center justify-center gap-3 bg-signal px-8 py-4 font-kicker text-[13px] font-medium uppercase tracking-[0.12em] text-ink transition-opacity disabled:opacity-50">
                   {isSubmitting
                     ? <><span className="h-5 w-5 animate-spin rounded-full border-2 border-ink border-t-transparent" /> Sending…</>
@@ -171,19 +171,19 @@ const Contact: React.FC = () => {
                   <LogoMark variant="paper" size={44} animate="idle" />
                 </div>
                 <h2 className="mt-4 font-display text-3xl font-extrabold leading-[1.02] tracking-tight md:text-4xl">
-                  Book a free<br /><span className="font-serif font-normal italic text-signal">30-minute call.</span>
+                  Book a free<br /><span className="font-serif font-normal italic text-signal">30 minute call.</span>
                 </h2>
                 <p className="mt-4 leading-relaxed text-paper/75">
-                  Discuss your project, get honest recommendations and a fixed-scope next step.
+                  Discuss your project, get honest recommendations and a fixed scope next step.
                   No pitch deck, no obligation.
                 </p>
-                <button type="button" onClick={() => setShowCalendly(true)} data-cursor="Book"
+                <button type="button" onClick={() => setShowCalendly(true)}
                   className="group mt-7 inline-flex items-center gap-2 bg-signal px-7 py-4 font-kicker text-[13px] font-medium uppercase tracking-[0.12em] text-ink">
                   <Calendar className="h-4 w-4" /> Schedule free consultation
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </button>
                 <ul className="mt-7 space-y-2.5 border-t border-paper/15 pt-6 font-kicker text-[12px] uppercase tracking-[0.12em] text-paper/65">
-                  <li>Mon–Fri · Overlap with your working day</li>
+                  <li>Mon to Fri · Overlap with your working day</li>
                   <li>Daily overlap, wherever you are</li>
                   <li className="text-signal">Reply within 1 business day</li>
                 </ul>
@@ -218,7 +218,7 @@ const Contact: React.FC = () => {
             <h2 className="mt-4 font-display text-4xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-5xl">
               Frequently<br /><span className="font-serif font-normal normal-case italic tracking-normal text-signal">asked.</span>
             </h2>
-            <p className="mt-5 max-w-xs text-ink/70">Quick answers about services and process — the rest, we cover on the call.</p>
+            <p className="mt-5 max-w-xs text-ink/70">Quick answers about services and process, the rest, we cover on the call.</p>
           </div>
           <div className="lg:col-span-8"><FaqAccordion faqs={FAQS} idPrefix="contact" /></div>
         </div>

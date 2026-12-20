@@ -43,7 +43,7 @@ export default function PageTransition() {
             </span>
           </div>
           <span className="absolute bottom-8 left-5 font-kicker text-[11px] uppercase tracking-[0.2em] text-paper/45 md:left-10">
-            brijtech. — AI-first studio
+            brijtech., AI first studio
           </span>
         </motion.div>
       )}

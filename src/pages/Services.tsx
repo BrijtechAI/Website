@@ -49,7 +49,7 @@ function ExpandingPanels() {
                         </li>
                       ))}
                     </ul>
-                    <Link to={`/services/${s.slug}`} data-cursor="Open"
+                    <Link to={`/services/${s.slug}`}
                       className="group mt-6 inline-flex items-center gap-2 font-kicker text-[12px] uppercase tracking-[0.14em] text-signal">
                       Explore {s.title} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                     </Link>
@@ -78,7 +78,7 @@ function StackCard({ s, i, total, progress }: { s: Service; i: number; total: nu
               {s.title} <span className="font-serif font-normal normal-case italic tracking-normal text-signal">{s.serif}</span>
             </h3>
             <p className={`mt-4 max-w-xl leading-relaxed md:text-lg ${s.dark ? 'text-paper/75' : 'text-ink/70'}`}>{s.short}</p>
-            <Link to={`/services/${s.slug}`} data-cursor="Open"
+            <Link to={`/services/${s.slug}`}
               className="group mt-6 inline-flex items-center gap-2 font-kicker text-[12px] uppercase tracking-[0.14em] text-signal">
               Full service page <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
@@ -107,10 +107,10 @@ const Services: React.FC = () => {
   return (
     <>
       <PageHero
-        kicker="Services — AI-first, end to end"
+        kicker="Services, AI first, end to end"
         title="Everything,"
-        serif="AI-first."
-        body="AI agents and automation first, with custom software, web, mobile, cloud and design in-house. Six practices, one team, fixed-scope pricing in USD — reply within 1 business day."
+        serif="AI first."
+        body="AI agents and automation first, with custom software, web, mobile, cloud and design in house. Six practices, one team, fixed scope pricing in USD, reply within 1 business day."
       >
         <div className="mt-8 flex flex-wrap gap-3">
           <Link to="/pricing" className="group inline-flex items-center gap-2 bg-ink px-6 py-3.5 font-kicker text-[12px] uppercase tracking-[0.12em] text-paper transition-colors hover:bg-signal hover:text-ink">

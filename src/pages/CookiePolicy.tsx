@@ -81,7 +81,7 @@ const CookiePolicy: React.FC = () => {
                 analyzing how you use our site, and enabling certain functionality.
               </p>
               <p>
-                We use both first-party cookies (set by our website) and third-party cookies 
+                We use both first-party cookies (set by our website) and third party cookies 
                 (set by external services we use). Cookies can be session cookies (deleted when 
                 you close your browser) or persistent cookies (remain on your device for a set period).
               </p>
@@ -180,7 +180,7 @@ const CookiePolicy: React.FC = () => {
                   <ul className="list-disc list-inside space-y-1 ml-4 mt-2">
                     <li>View and delete cookies</li>
                     <li>Block cookies from specific sites</li>
-                    <li>Block third-party cookies</li>
+                    <li>Block third party cookies</li>
                     <li>Clear all cookies when you close the browser</li>
                   </ul>
                 </div>
@@ -194,10 +194,10 @@ const CookiePolicy: React.FC = () => {
                 </div>
 
                 <div>
-                  <h3 className="font-semibold text-foreground mb-2">Opt-out Links</h3>
+                  <h3 className="font-semibold text-foreground mb-2">Opt out Links</h3>
                   <p>For specific services, you can opt out directly:</p>
                   <ul className="list-disc list-inside space-y-1 ml-4 mt-2">
-                    <li>Google Analytics: <a href="https://tools.google.com/dlpage/gaoptout" className="text-primary hover:underline">Google Analytics Opt-out</a></li>
+                    <li>Google Analytics: <a href="https://tools.google.com/dlpage/gaoptout" className="text-primary hover:underline">Google Analytics Opt out</a></li>
                     <li>Google Ads: <a href="https://adssettings.google.com" className="text-primary hover:underline">Google Ads Settings</a></li>
                   </ul>
                 </div>
@@ -217,7 +217,7 @@ const CookiePolicy: React.FC = () => {
               Third-Party Services
             </h2>
             <div className="text-muted-foreground leading-relaxed space-y-4">
-              <p>We use the following third-party services that may set cookies:</p>
+              <p>We use the following third party services that may set cookies:</p>
               
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-4">
@@ -263,7 +263,7 @@ const CookiePolicy: React.FC = () => {
               <div className="space-y-2">
                 <p><strong>Email:</strong> support@brijtech.in</p>
                 <p><strong>Phone:</strong> +91 9782174123</p>
-                <p><strong>Studio:</strong> Remote-first, working worldwide</p>
+                <p><strong>Studio:</strong> Remote first, working worldwide</p>
               </div>
             </div>
           </motion.div>

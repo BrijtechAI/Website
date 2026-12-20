@@ -35,7 +35,7 @@ const NotFound: React.FC = () => {
           <span className="font-serif font-normal normal-case italic tracking-normal text-signal">found nothing.</span>
         </h1>
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-paper/75">
-          This page does not exist — or it moved while the agent was reorganising.
+          This page does not exist, or it moved while the agent was reorganising.
           Search for what you wanted, or take a known-good path below.
         </p>
         <form onSubmit={submit} className="mt-9 flex w-full max-w-xl border border-paper/30 focus-within:border-signal">
@@ -49,7 +49,7 @@ const NotFound: React.FC = () => {
         </form>
         <nav aria-label="Popular pages" className="mt-12 w-full max-w-3xl border-t border-paper/20">
           {LINKS.map(([label, to], i) => (
-            <Link key={to} to={to} data-cursor="Go"
+            <Link key={to} to={to}
               className="group flex items-baseline justify-between border-b border-paper/15 py-3.5 transition-colors hover:text-signal">
               <span className="font-display text-2xl font-bold tracking-tight">{label}</span>
               <span className="flex items-center gap-3 font-kicker text-xs text-signal">

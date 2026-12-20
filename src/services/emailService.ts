@@ -1,6 +1,6 @@
 import emailjs from '@emailjs/browser';
 
-// EmailJS configuration — free tier allows 2 templates:
+// EmailJS configuration, free tier allows 2 templates:
 // 1) COMPANY: internal notifications (project, contact, newsletter)
 // 2) USER: confirmations to the submitter (same flows)
 const EMAILJS_SERVICE_ID = 'service_3t757me';
@@ -66,9 +66,9 @@ class EmailService {
       company: args.company,
       service: args.service,
       message: args.message,
-      phone: isProject ? args.phone || 'Not provided' : '—',
-      budget: isProject ? args.budget || 'Not specified' : '—',
-      timeline: isProject ? args.timeline || 'Not specified' : '—',
+      phone: isProject ? args.phone || 'Not provided' : ', ',
+      budget: isProject ? args.budget || 'Not specified' : ', ',
+      timeline: isProject ? args.timeline || 'Not specified' : ', ',
       submission_date: now.toLocaleDateString(),
       submission_time: now.toLocaleTimeString(),
     };
@@ -244,7 +244,7 @@ class EmailService {
         kind: 'newsletter',
         from_name: 'Newsletter subscriber',
         from_email: data.email,
-        company: '—',
+        company: ', ',
         service: 'Newsletter',
         message: `New newsletter subscription${sourceLabel}.`,
       });
@@ -287,7 +287,7 @@ class EmailService {
         this.sendContactConfirmationToUser({
           name: displayName,
           email,
-          company: '—',
+          company: ', ',
           message: 'Newsletter subscription',
           service: 'Newsletter',
         }),

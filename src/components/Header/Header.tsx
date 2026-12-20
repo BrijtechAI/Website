@@ -37,7 +37,7 @@ const Header: React.FC = () => {
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 md:px-10">
         <Link to="/" className="flex items-center gap-3" aria-label="BrijTech home">
           <Logo size={30} animate="load" />
-          <span className="hidden border-l border-ink/20 pl-3 font-kicker text-[10px] uppercase tracking-[0.18em] text-ink/60 xl:inline">Remote-first · Worldwide</span>
+          <span className="hidden border-l border-ink/20 pl-3 font-kicker text-[10px] uppercase tracking-[0.18em] text-ink/60 xl:inline">Remote first · Worldwide</span>
         </Link>
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
           <div className="group relative">
@@ -78,7 +78,7 @@ const Header: React.FC = () => {
                   {label}<span className="font-kicker text-xs text-signal">0{i + 1}</span>
                 </Link>
               ))}
-              <p className="py-3 font-kicker text-[11px] uppercase tracking-[0.14em] text-ink/60">Remote-first · Clients across time zones</p>
+              <p className="py-3 font-kicker text-[11px] uppercase tracking-[0.14em] text-ink/60">Remote first · Clients across time zones</p>
             </div>
           </motion.nav>
         )}

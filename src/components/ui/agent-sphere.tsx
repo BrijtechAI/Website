@@ -3,7 +3,7 @@ import { useReducedMotion, type MotionValue } from 'framer-motion';
 import * as THREE from 'three';
 
 /**
- * "Agent network" — plain Three.js, lazy-loaded by the parent section.
+ * "Agent network", plain Three.js, lazy loaded by the parent section.
  * Nodes on a sphere wired to their nearest neighbours (your tools), an
  * orange bridge arc orbiting it with a travelling agent node. Rotation and
  * scale are fed by Framer Motion scroll progress; the pointer adds parallax.

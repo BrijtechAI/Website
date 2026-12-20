@@ -22,13 +22,13 @@ const WhyChooseUs: React.FC = () => {
     {
       icon: Brain,
       title: 'AI-Driven Innovation',
-      description: 'Leverage cutting-edge artificial intelligence and machine learning to create intelligent solutions.',
-      stat: 'AI-first',
+      description: 'Leverage cutting edge artificial intelligence and machine learning to create intelligent solutions.',
+      stat: 'AI first',
       color: 'accent'
     },
     {
       icon: Cloud,
-      title: 'Cloud-Native & Future-Ready',
+      title: 'Cloud native & Future-Ready',
       description: 'Built for the cloud with auto-scaling, high availability, and future-proof architecture.',
       stat: 'Cloud',
       color: 'primary'
@@ -36,7 +36,7 @@ const WhyChooseUs: React.FC = () => {
     {
       icon: TrendingUp,
       title: 'Transparent Delivery',
-      description: 'Clear scope, milestones and regular demos — you always know what is built, what is next and what it costs in USD.',
+      description: 'Clear scope, milestones and regular demos, you always know what is built, what is next and what it costs in USD.',
       stat: 'USD pricing',
       color: 'secondary'
     },
@@ -76,8 +76,8 @@ const WhyChooseUs: React.FC = () => {
             Why Choose <span className="brand-text-gradient">BrijTech</span>
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
-            A remote-first team with daily overlap with your working day,
-            wherever you are — without big-agency overhead.
+            A remote first team with daily overlap with your working day,
+            wherever you are, without big agency overhead.
           </p>
         </motion.div>
 

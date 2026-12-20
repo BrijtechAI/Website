@@ -18,7 +18,7 @@ const PRINCIPLES = [
   {
     n: '01',
     title: 'Ship working software',
-    body: 'Demos over decks. We build in small, visible increments so you can see — and use — what is taking shape, not just hear about it.',
+    body: 'Demos over decks. We build in small, visible increments so you can see, and use, what is taking shape, not just hear about it.',
     span: 'md:col-span-3',
     dark: true,
   },
@@ -32,21 +32,21 @@ const PRINCIPLES = [
   {
     n: '03',
     title: 'Written clarity',
-    body: 'Clear USD pricing, written milestones and regular demos — so you always know where your project stands and what comes next.',
+    body: 'Clear USD pricing, written milestones and regular demos, so you always know where your project stands and what comes next.',
     span: 'md:col-span-2',
     dark: false,
   },
   {
     n: '04',
     title: 'Honest scope',
-    body: 'We would rather narrow a first release and ship it well than promise everything and deliver late. Trade-offs are stated up front.',
+    body: 'We would rather narrow a first release and ship it well than promise everything and deliver late. Trade offs are stated up front.',
     span: 'md:col-span-2',
     dark: false,
   },
   {
     n: '05',
     title: 'Built to be handed over',
-    body: 'Readable code, sensible architecture and documentation as we go — your product should never be hostage to whoever built it.',
+    body: 'Readable code, sensible architecture and documentation as we go, your product should never be hostage to whoever built it.',
     span: 'md:col-span-2',
     dark: false,
   },
@@ -56,7 +56,7 @@ const STEPS = [
   {
     n: '01',
     title: 'Listen first',
-    body: 'Tell us what you are building. We reply within 1 business day with honest next steps — including if we are not the right fit.',
+    body: 'Tell us what you are building. We reply within 1 business day with honest next steps, including if we are not the right fit.',
   },
   {
     n: '02',
@@ -71,12 +71,12 @@ const STEPS = [
   {
     n: '04',
     title: 'Launch, then improve',
-    body: 'We ship, measure what real users do, and iterate on what matters — with maintenance and support if you want it.',
+    body: 'We ship, measure what real users do, and iterate on what matters, with maintenance and support if you want it.',
   },
 ];
 
 const STRIP = [
-  { value: 'Remote-first', label: 'How we work, by default' },
+  { value: 'Remote first', label: 'How we work, by default' },
   { value: 'Global', label: 'Clients across time zones' },
   { value: 'USD', label: 'Transparent pricing' },
   { value: '1 business day', label: 'Reply to every enquiry' },
@@ -97,9 +97,9 @@ const About: React.FC = () => {
       <section className="grain relative overflow-hidden border-b border-ink/15">
         <div className="relative mx-auto w-full max-w-[1440px] px-5 pb-16 pt-16 md:px-10 md:pb-24 md:pt-24">
           <div className="flex flex-wrap items-baseline justify-between gap-4">
-            <Kicker n="/ About">BrijTech — AI &amp; software studio</Kicker>
+            <Kicker n="/ About">BrijTech, AI &amp; software studio</Kicker>
             <p className="hidden font-kicker text-[11px] uppercase tracking-[0.18em] text-ink/55 md:block">
-              Remote-first · Working worldwide
+              Remote first · Working worldwide
             </p>
           </div>
           <motion.h1
@@ -119,13 +119,13 @@ const About: React.FC = () => {
             className="mt-12 grid gap-8 border-t border-ink/15 pt-8 md:grid-cols-2"
           >
             <p className="max-w-xl text-lg leading-relaxed text-ink/70 md:text-xl">
-              BrijTech is a remote-first AI and software development studio. We help founders
+              BrijTech is a remote first AI and software development studio. We help founders
               and businesses around the world turn ambitious ideas into working web, mobile
               and AI products.
             </p>
             <p className="max-w-xl text-base leading-relaxed text-ink/60 md:justify-self-end">
-              Our focus areas are AI/ML and automation, cloud-native architecture, and modern
-              web and mobile applications — delivered with written milestones, regular demos
+              Our focus areas are AI/ML and automation, cloud native architecture, and modern
+              web and mobile applications, delivered with written milestones, regular demos
               and clear USD pricing.
             </p>
           </motion.div>
@@ -137,7 +137,7 @@ const About: React.FC = () => {
         <Kicker n="/ 01">Manifesto</Kicker>
         <ScrollTextReveal
           className="mt-10 max-w-5xl font-display text-3xl font-bold uppercase leading-[1.15] tracking-tight sm:text-4xl md:text-6xl"
-          text="Most software fails quietly — late, over budget, and *unused.* We would rather ship something *smaller,* sooner, that people actually rely on, then earn the right to build the rest."
+          text="Most software fails quietly, late, over budget, and *unused.* We would rather ship something *smaller,* sooner, that people actually rely on, then earn the right to build the rest."
         />
       </section>
 
@@ -154,7 +154,7 @@ const About: React.FC = () => {
               </h2>
             </div>
             <p className="max-w-sm text-[15px] leading-relaxed text-ink/60">
-              Trust, speed, scalability and innovation — expressed as working habits, not
+              Trust, speed, scalability and innovation, expressed as working habits, not
               wall posters.
             </p>
           </div>
@@ -255,7 +255,7 @@ const About: React.FC = () => {
             </Link>
           </div>
           <p className="mt-10 font-kicker text-[11px] uppercase tracking-[0.16em] text-paper/50">
-            Remote-first · Working worldwide · Reply within 1 business day
+            Remote first · Working worldwide · Reply within 1 business day
           </p>
         </div>
       </section>

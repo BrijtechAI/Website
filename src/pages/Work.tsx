@@ -16,11 +16,11 @@ interface Project {
 const PROJECTS: Project[] = [
   {
     title: 'FinTech AI Dashboard', sector: 'Financial technology', category: 'AI',
-    body: 'Real-time market data, ML pipelines and dashboards a trading team can read at a glance.',
+    body: 'Real time market data, ML pipelines and dashboards a trading team can read at a glance.',
     stack: 'React · Python · TensorFlow · AWS',
     challenge: 'Analysts were stitching together feeds by hand before they could even start analysing.',
     build: 'Streaming ingestion, ML signal pipelines and a dashboard designed for glanceability under pressure.',
-    outcome: 'Illustrative scope: the pattern we would propose — measure analyst hours saved, not vanity metrics.',
+    outcome: 'Illustrative scope: the pattern we would propose, measure analyst hours saved, not vanity metrics.',
   },
   {
     title: 'Healthcare IoT Platform', sector: 'Healthcare', category: 'Enterprise',
@@ -31,24 +31,24 @@ const PROJECTS: Project[] = [
     outcome: 'Illustrative scope: alert latency and false-alarm rate are the numbers that matter here.',
   },
   {
-    title: 'E-Commerce Mobile App', sector: 'Retail', category: 'Mobile',
-    body: 'Cross-platform shopping with AR product preview and secure payments.',
+    title: 'Ecommerce Mobile App', sector: 'Retail', category: 'Mobile',
+    body: 'Cross platform shopping with AR product preview and secure payments.',
     stack: 'React Native · ARKit/ARCore · Stripe',
-    challenge: 'Returns driven by “it looked different in the room” — a visualisation problem, not a catalogue problem.',
-    build: 'AR preview in the product flow, one-tap checkout and store publishing handled end to end.',
+    challenge: 'Returns driven by “it looked different in the room”, a visualisation problem, not a catalogue problem.',
+    build: 'AR preview in the product flow, one tap checkout and store publishing handled end to end.',
     outcome: 'Illustrative scope: we would judge it on conversion and return rate, agreed before build.',
   },
   {
     title: 'Smart City Management', sector: 'Public sector', category: 'Web',
     body: 'Traffic, energy and citizen services in one operations platform.',
     stack: 'React · Node.js · PostgreSQL · Maps API',
-    challenge: 'Three departments, three systems, one city — and no shared picture of what was happening.',
+    challenge: 'Three departments, three systems, one city, and no shared picture of what was happening.',
     build: 'A unified operations console with role-based views and live map layers.',
     outcome: 'Illustrative scope: response coordination time is the metric we would baseline first.',
   },
   {
     title: 'AI Content Generator', sector: 'Marketing', category: 'AI',
-    body: 'On-brand content generation with custom-tuned models and approval workflows.',
+    body: 'On brand content generation with custom tuned models and approval workflows.',
     stack: 'Python · OpenAI · React · PostgreSQL',
     challenge: 'A small team, a large content calendar, and brand voice that generic tools kept flattening.',
     build: 'Retrieval over brand assets, draft generation and a human approval queue with edit tracking.',
@@ -81,10 +81,10 @@ const Work: React.FC = () => {
   return (
     <>
       <PageHero
-        kicker="Work — illustrative examples"
+        kicker="Work, illustrative examples"
         title="The kind of"
         serif="things we ship."
-        body="These are illustrative examples of our delivery range, labelled as such — not client case studies. Ask on a call and we will walk you through verifiable work relevant to your industry."
+        body="These are illustrative examples of our delivery range, labelled as such, not client case studies. Ask on a call and we will walk you through verifiable work relevant to your industry."
       />
       <section className="bg-paper px-5 py-14 md:px-10 md:py-20">
         <div className="mx-auto max-w-[1440px]">
@@ -103,7 +103,6 @@ const Work: React.FC = () => {
                     animate={{ opacity: 1, y: 0 }}
                     exit={reduce ? undefined : { opacity: 0, y: -12 }}
                     transition={{ duration: 0.4, delay: reduce ? 0 : i * 0.05, ease: EASE }}
-                    data-cursor="Open"
                     className="group grid w-full gap-2 border-b border-ink/20 py-6 text-left transition-colors hover:bg-ink hover:text-paper md:grid-cols-12 md:items-baseline md:px-4">
                     <span className="font-kicker text-sm text-signal md:col-span-1">0{i + 1}</span>
                     <span className="font-display text-3xl font-bold tracking-tight md:col-span-5 md:text-4xl">{p.title}</span>
@@ -120,7 +119,7 @@ const Work: React.FC = () => {
           </TracingBeam>
           <p className="mt-8 max-w-2xl text-ink/65">
             Want the real thing? <Link to="/contact" className="font-medium text-ink underline decoration-signal underline-offset-4 hover:text-signal">Book a call</Link> and
-            we will share verifiable, relevant work directly — with permission from the people it belongs to.
+            we will share verifiable, relevant work directly, with permission from the people it belongs to.
           </p>
         </div>
       </section>
@@ -140,7 +139,7 @@ const Work: React.FC = () => {
               <div className="relative z-10">
                 <div className="flex items-start justify-between gap-6">
                   <div>
-                    <Kicker n="●">Illustrative example — {selected.sector}</Kicker>
+                    <Kicker n="●">Illustrative example, {selected.sector}</Kicker>
                     <h2 className="mt-3 font-display text-4xl font-extrabold tracking-tight md:text-5xl">{selected.title}</h2>
                   </div>
                   <button type="button" onClick={() => setSelected(null)} aria-label="Close"

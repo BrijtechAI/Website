@@ -6,7 +6,7 @@ import { Rocket } from 'lucide-react';
    as it passes, then it launches. Scroll-driven. Original adaptation. */
 const STEPS = [
   { n: '01', title: 'Map', body: 'We shadow the workflow, find the repeatable 80%, and scope a fixed-price pilot.' },
-  { n: '02', title: 'Build', body: 'Agent, integrations and approval steps — demoed weekly, in your real tools.' },
+  { n: '02', title: 'Build', body: 'Agent, integrations and approval steps, demoed weekly, in your real tools.' },
   { n: '03', title: 'Approve', body: 'You test on live cases. Guardrails tuned until you trust it with customers.' },
   { n: '04', title: 'Launch', body: 'Go-live with audit logs, a kill switch, and us on call while it beds in.' },
 ];

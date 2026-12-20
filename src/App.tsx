@@ -22,7 +22,6 @@ import Work from './pages/Work';
 import NotFound from './pages/NotFound';
 import Preloader from './components/ui/preloader';
 import PageTransition from './components/ui/page-transition';
-import CustomCursor from './components/ui/custom-cursor';
 import './styles/globals.css';
 import { getRouterBasename } from './utils/routerBasename';
 
@@ -34,7 +33,6 @@ function App() {
           <Seo />
           <Preloader />
           <PageTransition />
-          <CustomCursor />
           <Header />
           <main className="pt-16">
             <Routes>
